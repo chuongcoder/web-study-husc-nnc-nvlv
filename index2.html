@@ -1,0 +1,2079 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mapstudy - Hệ thống đào tạo Đại cương & Ngoại ngữ trực tuyến</title>
+    <link rel="icon" type="image/webp" href="assets/image/Logo-DH-Khoa-Hoc-Hue-HUSC.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/index2.css" />
+    <style>
+        /* Giữ nguyên kích thước khung logo 42x42 để không làm lệch Header */
+        
+        .brand-box {
+            width: 42px !important;
+            height: 42px !important;
+            padding: 0 !important;
+            background: transparent !important;
+            display: inline-flex !important;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+        
+        .brand-logo-img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+            display: block;
+        }
+        /* Bổ sung giao diện thẻ giá tiền, nút Mua ngay và Modal thanh toán */
+        
+        .course-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
+        }
+        
+        .course-card-body {
+            padding: 12px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        
+        .course-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #1e293b;
+            line-height: 1.4;
+            margin: 0;
+        }
+        
+        .course-author {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 4px;
+        }
+        
+        .course-author svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+        }
+        
+        .course-buy-footer {
+            border-top: 1px dashed #e2e8f0;
+            padding-top: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .course-price-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 6px;
+        }
+        
+        .course-price-current {
+            font-size: 15px;
+            font-weight: 800;
+            color: #dc2626;
+        }
+        
+        .course-price-old {
+            font-size: 11.5px;
+            color: #94a3b8;
+            text-decoration: line-through;
+        }
+        
+        .btn-buy-course {
+            width: 100%;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #165b9c, #0f467a);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 700;
+            padding: 8px 10px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: background 0.18s, transform 0.12s;
+        }
+        
+        .btn-buy-course:hover {
+            background: linear-gradient(135deg, #0f467a, #092f54);
+        }
+        
+        .btn-buy-course:active {
+            transform: scale(0.98);
+        }
+        
+        .btn-buy-course.combo-btn {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+        }
+        
+        .btn-buy-course.combo-btn:hover {
+            background: linear-gradient(135deg, #b91c1c, #991b1b);
+        }
+        
+        .lang-section-block {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 20px 22px;
+            margin-top: 22px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+        }
+        
+        .lang-section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        
+        .lang-section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 17px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+        
+        .title-bar-emerald {
+            width: 5px;
+            height: 22px;
+            border-radius: 4px;
+            background: #16a34a;
+            display: inline-block;
+        }
+        
+        .title-bar-purple {
+            width: 5px;
+            height: 22px;
+            border-radius: 4px;
+            background: #7c3aed;
+            display: inline-block;
+        }
+        
+        .lang-badge-pill {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: #eff6ff;
+            color: #165b9c;
+        }
+        /* Nav link Đơn hàng trên header */
+        
+        .header-order-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #fef3c7;
+            color: #b45309;
+            font-weight: 700;
+            font-size: 12.5px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            transition: background 0.18s;
+        }
+        
+        .header-order-link:hover {
+            background: #fde68a;
+        }
+        
+        .header-order-link svg {
+            width: 15px;
+            height: 15px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+        }
+        
+        .order-count-pill {
+            background: #d97706;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: 999px;
+        }
+        /* ================= RIGHT SIDEBAR: ĐẾM NGƯỢC KỲ THI & TƯ VẤN ================= */
+        
+        .right-widget-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        
+        .countdown-heading {
+            font-size: 15.5px;
+            font-weight: 800;
+            color: #15538a;
+            margin: 0 0 2px;
+        }
+        
+        .exam-countdown-card {
+            position: relative;
+            border-radius: 14px;
+            padding: 14px 12px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            overflow: hidden;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+        }
+        
+        .exam-countdown-card.tsa-card {
+            background: linear-gradient(120deg, #d62447 0%, #f45c51 55%, #ff7a68 100%);
+        }
+        
+        .exam-countdown-card.vact-card {
+            background: linear-gradient(120deg, #0284c7 0%, #3b82f6 55%, #6366f1 100%);
+        }
+        
+        .exam-countdown-card.thpt-card {
+            background: linear-gradient(120deg, #d97706 0%, #ea8c15 55%, #f59e0b 100%);
+        }
+        
+        .exam-card-bg-svg {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 115px;
+            height: 100%;
+            opacity: 0.16;
+            pointer-events: none;
+        }
+        
+        .exam-name-col {
+            position: relative;
+            z-index: 1;
+            min-width: 54px;
+            text-align: center;
+            font-size: 14.5px;
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+        
+        .exam-timer-boxes {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            flex: 1;
+        }
+        
+        .timer-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .timer-num-box {
+            width: 100%;
+            min-width: 40px;
+            height: 40px;
+            background: #ffffff;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16.5px;
+            font-weight: 800;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+        }
+        
+        .tsa-card .timer-num-box {
+            color: #dc2626;
+        }
+        
+        .vact-card .timer-num-box {
+            color: #0284c7;
+        }
+        
+        .thpt-card .timer-num-box {
+            color: #d97706;
+        }
+        
+        .timer-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.95);
+        }
+        
+        .btn-activate-card {
+            width: 100%;
+            border: none;
+            border-radius: 11px;
+            background: #145b96;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 12px 16px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(20, 91, 150, 0.22);
+            transition: background 0.18s, transform 0.12s;
+        }
+        
+        .btn-activate-card:hover {
+            background: #0f4777;
+        }
+        
+        .btn-activate-card:active {
+            transform: scale(0.99);
+        }
+        
+        .consult-box {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 16px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+        }
+        
+        .consult-box h4 {
+            font-size: 15px;
+            font-weight: 800;
+            color: #0f3c68;
+            margin: 0 0 12px;
+        }
+        
+        .consult-input-wrap {
+            position: relative;
+            margin-bottom: 10px;
+        }
+        
+        .consult-input-wrap .req-star {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #ef4444;
+            font-weight: 700;
+            font-size: 13px;
+            pointer-events: none;
+        }
+        
+        .consult-input {
+            width: 100%;
+            box-sizing: border-box;
+            background: #f1f5f9;
+            border: 1px solid transparent;
+            border-radius: 9px;
+            padding: 10px 12px 10px 24px;
+            font-family: inherit;
+            font-size: 13px;
+            color: #1e293b;
+            outline: none;
+            transition: border-color 0.18s, background 0.18s;
+        }
+        
+        .consult-input:focus {
+            background: #ffffff;
+            border-color: #145b96;
+        }
+        
+        .btn-consult-submit {
+            width: 100%;
+            border: none;
+            border-radius: 9px;
+            background: #145b96;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 10px 14px;
+            cursor: pointer;
+            margin-top: 2px;
+            transition: background 0.18s;
+        }
+        
+        .btn-consult-submit:hover {
+            background: #0f4777;
+        }
+        /* ================= FOOTER MAPSTUDY ================= */
+        
+        .site-footer {
+            background: #135b96;
+            color: #ffffff;
+            margin-top: 36px;
+            padding: 40px 20px 22px;
+            font-size: 13.5px;
+        }
+        
+        .footer-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 0.9fr 1.1fr 1.25fr;
+            gap: 28px;
+            padding-bottom: 28px;
+        }
+        
+        @media (max-width: 992px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .footer-col-title {
+            font-size: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin: 0 0 16px;
+            color: #ffffff;
+        }
+        
+        .footer-contact-list,
+        .footer-link-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .footer-contact-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            line-height: 1.45;
+            color: rgba(255, 255, 255, 0.93);
+        }
+        
+        .footer-contact-list svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            margin-top: 2px;
+            stroke: #ffffff;
+            fill: none;
+            stroke-width: 1.8;
+        }
+        
+        .footer-link-list a {
+            color: rgba(255, 255, 255, 0.92);
+            text-decoration: none;
+            transition: opacity 0.18s;
+        }
+        
+        .footer-link-list a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+        
+        .footer-socials {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 18px;
+        }
+        
+        .footer-social-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+            transition: transform 0.15s;
+        }
+        
+        .footer-social-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .footer-newsletter-title {
+            font-size: 14.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin: 20px 0 12px;
+            color: #ffffff;
+        }
+        
+        .footer-newsletter-form {
+            display: flex;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            border-radius: 8px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.06);
+            max-width: 280px;
+        }
+        
+        .footer-newsletter-form input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 10px 12px;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+        }
+        
+        .footer-newsletter-form input::placeholder {
+            color: rgba(255, 255, 255, 0.75);
+        }
+        
+        .footer-newsletter-form button {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            padding: 8px 12px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .footer-company-text {
+            margin: 0 0 12px;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.93);
+        }
+        
+        .bct-badge {
+            display: inline-flex;
+            align-items: center;
+            background: #ffffff;
+            border-radius: 999px;
+            padding: 4px 14px 4px 6px;
+            gap: 8px;
+            margin-top: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        .bct-badge-circle {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #0ea5e9;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 18px;
+        }
+        
+        .bct-badge-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+            color: #0284c7;
+        }
+        
+        .bct-badge-text strong {
+            font-size: 11.5px;
+            font-weight: 800;
+        }
+        
+        .bct-badge-text span {
+            font-size: 8.5px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.35);
+            padding-top: 18px;
+            text-align: center;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.92);
+        }
+        /* Floating quick menu button góc phải dưới */
+        
+        .floating-quick-btn {
+            position: fixed;
+            right: 20px;
+            bottom: 24px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            background: linear-gradient(135deg, #38bdf8, #0284c7);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(2, 132, 199, 0.38);
+            cursor: pointer;
+            z-index: 2500;
+            transition: transform 0.18s;
+        }
+        
+        .floating-quick-btn:hover {
+            transform: scale(1.06);
+        }
+        /* Checkout Modal */
+        
+        .checkout-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 3000;
+        }
+        
+        .checkout-backdrop.open {
+            display: flex;
+        }
+        
+        .checkout-modal {
+            width: 100%;
+            max-width: 460px;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 24px 48px rgba(15, 23, 42, 0.25);
+        }
+        
+        .checkout-modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .checkout-modal-head h3 {
+            font-size: 17px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+        
+        .btn-close-checkout {
+            border: none;
+            background: #f1f5f9;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        .checkout-summary-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 16px;
+        }
+        
+        .checkout-course-name {
+            font-size: 14.5px;
+            font-weight: 800;
+            color: #165b9c;
+            margin-bottom: 6px;
+        }
+        
+        .checkout-meta-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #475569;
+            margin-top: 4px;
+        }
+        
+        .checkout-total-price {
+            font-size: 18px;
+            font-weight: 800;
+            color: #dc2626;
+        }
+        
+        .checkout-field {
+            margin-bottom: 14px;
+        }
+        
+        .checkout-field label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+        
+        .checkout-field select,
+        .checkout-field input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 9px 12px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-family: inherit;
+            font-size: 13.5px;
+        }
+        
+        .checkout-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+        
+        .btn-checkout-cancel {
+            flex: 1;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #334155;
+            font-weight: 700;
+            padding: 10px;
+            border-radius: 9px;
+            cursor: pointer;
+        }
+        
+        .btn-checkout-confirm {
+            flex: 2;
+            border: none;
+            background: #16a34a;
+            color: #ffffff;
+            font-weight: 700;
+            padding: 10px;
+            border-radius: 9px;
+            cursor: pointer;
+        }
+        
+        .btn-checkout-confirm:hover {
+            background: #15803d;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= TOP HEADER (ĐÃ ĐĂNG NHẬP) ================= -->
+    <header class="top-header">
+        <div class="header-inner">
+            <div class="header-left">
+                <a href="index2.html" class="brand-box" aria-label="Trang chủ">
+                    <img src="assets/image/Logo-DH-Khoa-Hoc-Hue-HUSC.webp" alt="Logo HUSC" class="brand-logo-img" onerror="if(!this.dataset.step){this.dataset.step='1';this.src='Logo-DH-Khoa-Hoc-Hue-HUSC.webp';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='assets/image/Logo-DH-Khoa-Hoc-Hue-HUSC.webp';}else if(this.dataset.step==='2'){this.dataset.step='3';this.src='Logo-DH-Khoa-Hoc-Hue-HUSC.webp';}"
+                    />
+                </a>
+                <form class="header-search" action="khoa-hoc-cua-toi.html" method="get">
+                    <input type="text" name="q" placeholder="Tìm kiếm khóa học ngoại ngữ, tín chỉ..." aria-label="Tìm kiếm" />
+                    <button type="submit" class="search-btn" aria-label="Tìm">
+                        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                    </button>
+                </form>
+            </div>
+
+            <nav class="header-center-nav" aria-label="Điều hướng chính">
+                <a href="index2.html" class="nav-icon-btn active" data-tooltip="Trang chủ">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 7.5v10a1.5 1.5 0 01-1.5 1.5h-5v-6h-5v6h-5A1.5 1.5 0 013 20.5v-10L12 3z"/></svg>
+                </a>
+                <a href="khoa-hoc-cua-toi.html" class="nav-icon-btn" data-tooltip="Khóa học của tôi">
+                    <svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12.5v5c0 1.8 2.7 3.2 6 3.2s6-1.4 6-3.2v-5"/></svg>
+                </a>
+                <a href="thi-online.html" class="nav-icon-btn" data-tooltip="Thi online">
+                    <svg viewBox="0 0 24 24"><rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="6" width="4" height="14" rx="1"/><rect x="16" y="10" width="4" height="10" rx="1"/></svg>
+                </a>
+                <a href="don-hang.html" class="nav-icon-btn" data-tooltip="Đơn hàng đã mua">
+                    <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                </a>
+                <a href="sach-map.html" class="nav-icon-btn" data-tooltip="Sách Map">
+                    <svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 016.5 4H18v15H6.5A2.5 2.5 0 004 21.5v-15z"/><path d="M8 4v15"/></svg>
+                </a>
+            </nav>
+
+            <div class="header-right">
+                <a href="don-hang.html" class="header-order-link" title="Xem đơn hàng &amp; hóa đơn đã mua">
+                    <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                    <span>Đơn hàng</span>
+                    <span class="order-count-pill" id="headerOrderCount">6</span>
+                </a>
+                <span class="divider-v"></span>
+
+                <a href="thong-tin-ca-nhan.html" class="header-user-pill" title="Xem thông tin cá nhân">
+                    <span class="header-avatar-circle" id="headerAvatarLetter">N</span>
+                    <span class="header-user-name" id="headerFullName">Nguyễn Ngọc Chương</span>
+                </a>
+
+                <button type="button" class="btn-logout-header" id="headerLogoutBtn">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" />
+                        <path d="M16 17l5-5-5-5" />
+                        <path d="M21 12H9" />
+                    </svg>
+                    <span>Đăng xuất</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= MAIN 3-COLUMN WORKSPACE ================= -->
+    <div class="app-layout">
+
+        <!-- ===== LEFT SIDEBAR ===== -->
+        <aside class="left-sidebar">
+            <div class="sidebar-group sidebar-user-box">
+                <a href="thong-tin-ca-nhan.html" class="sidebar-profile-card" title="Xem thông tin cá nhân">
+                    <div class="sidebar-avatar-circle" id="sidebarAvatarLetter">N</div>
+                    <div class="sidebar-profile-info">
+                        <div class="sidebar-user-fullname" id="sidebarFullName">Nguyễn Ngọc Chương</div>
+                        <div class="sidebar-user-handle" id="sidebarUsername">@26t1050011</div>
+                    </div>
+                </a>
+
+                <a href="thong-tin-ca-nhan.html" class="side-item">
+                    <span class="side-icon blue-badge">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+                    </span>
+                    <span>Thông tin cá nhân</span>
+                </a>
+
+                <a href="khoa-hoc-cua-toi.html" class="side-item">
+                    <span class="side-icon sky-badge">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5a2 2 0 012-2h12a2 2 0 012 2v14a1 1 0 01-1.5.86L12 16l-6.5 3.86A1 1 0 014 19V5z"/></svg>
+                    </span>
+                    <span>Khóa học của tôi</span>
+                </a>
+
+                <a href="don-hang.html" class="side-item">
+                    <span class="side-icon amber-badge">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4H6zm6 11a3 3 0 01-3-3h2a1 1 0 002 0h2a3 3 0 01-3 3z"/></svg>
+                    </span>
+                    <span>Đơn hàng đã mua</span>
+                </a>
+
+                <a href="khoa-hoc-da-luu.html" class="side-item">
+                    <span class="side-icon amber-badge">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12a1 1 0 011 1v17l-7-4-7 4V4a1 1 0 011-1z"/></svg>
+                    </span>
+                    <span>Khóa học đã lưu</span>
+                </a>
+
+                <a href="cau-hoi-da-luu.html" class="side-item">
+                    <span class="side-icon forum-badge">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+                    </span>
+                    <span>Câu hỏi đã lưu</span>
+                </a>
+
+                <a href="kho-vat-pham.html" class="side-item">
+                    <span class="side-icon purple-badge">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="8" width="18" height="13" rx="2"/></svg>
+                    </span>
+                    <span>Kho vật phẩm</span>
+                </a>
+
+                <button type="button" class="side-item side-logout-btn" id="sidebarLogoutBtn">
+                    <span class="side-icon red-badge">
+                        <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+                    </span>
+                    <span>Đăng xuất</span>
+                </button>
+            </div>
+
+            <div class="sidebar-divider"></div>
+
+            <nav class="sidebar-group">
+                <a href="khoa-hoc-cua-toi.html" class="side-item">
+                    <span class="side-icon coral-badge">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="10,8 16,12 10,16"/></svg>
+                    </span>
+                    <span>Khóa học</span>
+                </a>
+                <a href="thi-online.html" class="side-item">
+                    <span class="side-icon chart-badge">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="6" width="4" height="14" rx="1"/><rect x="16" y="10" width="4" height="10" rx="1"/></svg>
+                    </span>
+                    <span>Thi online</span>
+                </a>
+                <a href="sach-map.html" class="side-item">
+                    <span class="side-icon sky-badge">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6l9 3 9-3v12l-9 3-9-3V6z"/></svg>
+                    </span>
+                    <span>Sách Map</span>
+                </a>
+                <a href="tai-lieu.html" class="side-item">
+                    <span class="side-icon amber-badge">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>
+                    </span>
+                    <span>Tài liệu</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-divider"></div>
+
+            <div class="sidebar-group">
+                <h4 class="sidebar-heading">Liên kết</h4>
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="side-item">
+                    <span class="social-circle fb">f</span>
+                    <span>Facebook </span>
+                </a>
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="side-item">
+                    <span class="social-circle yt">▶</span>
+                    <span></span>
+                </a>
+                <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="side-item">
+                    <span class="social-circle tt">♪</span>
+                    <span>Tiktok </span>
+                </a>
+                <a href="https://messenger.com" target="_blank" rel="noopener noreferrer" class="side-item">
+                    <span class="social-circle ms">⚡</span>
+                    <span>Messenger</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- ===== CENTER CONTENT ===== -->
+        <main class="center-content">
+            <div class="mode-switcher">
+                <a href="index2.html" class="mode-tab active">
+                    <span class="tab-m-icon">M.</span>
+                    <span>Trang chủ</span>
+                </a>
+                <a href="don-hang.html" class="mode-tab">
+                    <span>🧾 Đơn hàng &amp; Hóa đơn đã mua</span>
+                </a>
+            </div>
+
+            <!-- ================= KHUNG XIN CHÀO HỌC VIÊN ================= -->
+            <section class="user-welcome-card">
+                <div class="welcome-top-row">
+                    <div class="welcome-greeting">
+                        Xin chào <strong id="welcomeFullName">Nguyễn Ngọc Chương</strong> !
+                    </div>
+                    <div class="welcome-date" id="welcomeCurrentDate">THỨ SÁU - 06/12/2026</div>
+                </div>
+
+                <div class="welcome-stats-grid">
+                    <a href="khoa-hoc-cua-toi.html" class="stat-box stat-blue">
+                        <div class="stat-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4" width="18" height="16" rx="3"/><polygon points="10,8.5 16,12 10,15.5" fill="#e8f3fe"/></svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-num">7</span>
+                            <span class="stat-label">Khoá tín chỉ đang học</span>
+                        </div>
+                    </a>
+
+                    <a href="don-hang.html" class="stat-box stat-orange">
+                        <div class="stat-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4H6z"/></svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-num" id="welcomeOrderStatNum">6</span>
+                            <span class="stat-label">Đơn hàng &amp; Bill đã mua</span>
+                        </div>
+                    </a>
+
+                    <a href="thi-online.html" class="stat-box stat-purple">
+                        <div class="stat-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6" stroke="#f2ebfe" stroke-width="2" stroke-linecap="round"/></svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-num">21</span>
+                            <span class="stat-label">Đề thi online học phần</span>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- ================= BANNER SLIDER ================= -->
+            <section class="hero-banner-card">
+                <div class="banner-slides" id="bannerSlides">
+                    <div class="banner-slide active">
+                        <div class="banner-video-box banner-placeholder-1">
+                            <div class="banner-overlay-text">
+                                <span class="banner-badge">LỘ TRÌNH NGOẠI NGỮ QUỐC TẾ 2026</span>
+                                <h2>TIẾNG NHẬT JLPT • TIẾNG TRUNG HSK • IELTS • HÀN • ĐỨC</h2>
+                                <p>Học bài bản theo từng cấp độ chuẩn đầu ra - Tặng kèm bộ đề thực chiến &amp; giáo trình số</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="banner-slide">
+                        <div class="banner-video-box banner-placeholder-2">
+                            <div class="banner-overlay-text">
+                                <span class="banner-badge">ƯU ĐÃI COMBO TIẾT KIỆM ĐẾN 25%</span>
+                                <h2>CHINH PHỤC CHỨNG CHỈ NGOẠI NGỮ &amp; HỌC PHẦN ĐẠI CƯƠNG</h2>
+                                <p>Đăng ký trực tuyến nhận mã kích hoạt và hóa đơn điện tử tức thì trong mục Đơn hàng</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="banner-dots">
+                    <button type="button" class="dot active" data-slide="0" aria-label="Slide 1"></button>
+                    <button type="button" class="dot" data-slide="1" aria-label="Slide 2"></button>
+                </div>
+            </section>
+
+            <!-- ================= GIÁO VIÊN MAPSTUDY ================= -->
+            <section class="teachers-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="title-bar"></span> ĐỘI NGŨ GIẢNG VIÊN NGOẠI NGỮ &amp; ĐẠI CƯƠNG
+                    </h2>
+                    <a href="khoa-hoc-cua-toi.html" class="view-all-link">Xem tất cả</a>
+                </div>
+
+                <div class="teachers-grid">
+                    <a href="#sec-japanese" class="teacher-card">
+                        <div class="teacher-photo">
+                            <img src="assets/image/gv-vungocanh.png" alt="Sensei Minh Nhật" onerror="this.src='https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80'" />
+                        </div>
+                        <div class="teacher-gradient"></div>
+                        <div class="teacher-name">Sensei Trần Minh Nhật (JLPT)</div>
+                    </a>
+
+                    <a href="#sec-chinese" class="teacher-card">
+                        <div class="teacher-photo">
+                            <img src="assets/image/gv-thanhnam.png" alt="Lão sư Vương Hạo" onerror="this.src='https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80'" />
+                        </div>
+                        <div class="teacher-gradient"></div>
+                        <div class="teacher-name">Lão sư Vương Hạo (HSK)</div>
+                    </a>
+
+                    <a href="#sec-english" class="teacher-card">
+                        <div class="teacher-photo">
+                            <img src="assets/image/gv-hoanglan.png" alt="Thầy Hoàng Lân IELTS" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80'" />
+                        </div>
+                        <div class="teacher-gradient"></div>
+                        <div class="teacher-name">Thầy Hoàng Lân (8.5 IELTS)</div>
+                    </a>
+
+                    <a href="#sec-korean-german" class="teacher-card">
+                        <div class="teacher-photo">
+                            <img src="assets/image/gv-chinhan.png" alt="Thầy Park Ji-hoon" onerror="this.src='https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80'" />
+                        </div>
+                        <div class="teacher-gradient"></div>
+                        <div class="teacher-name">Thầy Park Ji-hoon (TOPIK)</div>
+                    </a>
+
+                    <a href="#sec-korean-german" class="teacher-card">
+                        <div class="teacher-photo">
+                            <img src="assets/image/gv-lamtruong.png" alt="Cô Anna Müller" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80'" />
+                        </div>
+                        <div class="teacher-gradient"></div>
+                        <div class="teacher-name">Cô Anna Müller (Tiếng Đức)</div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- ================= 1. COMBO & KHÓA HỌC TIẾNG NHẬT JLPT N5 - N1 ================= -->
+            <section class="hot-courses-section" id="sec-japanese">
+                <div class="hot-courses-header">
+                    <span class="flame-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M12.9 2.3C13.3 5.2 11.4 7.3 9.8 8.9C8.1 10.6 6.5 12.4 6.5 15.1C6.5 18.6 9.3 21.5 12.8 21.5C16.7 21.5 19.5 18.4 19.5 14.3C19.5 10.6 17.3 7.4 15.3 5.4C15.1 7.1 14.2 8.2 13.1 8.8C13.9 6.6 13.8 4.1 12.9 2.3Z" fill="url(#flameGrad)"/>
+                            <defs>
+                                <linearGradient id="flameGrad" x1="13" y1="2.3" x2="13" y2="21.5" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#FF8A3D"/>
+                                    <stop offset="1" stop-color="#FF3B2F"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </span>
+                    <h2 class="hot-courses-title">LỘ TRÌNH &amp; COMBO TIẾNG NHẬT JLPT (N5 - N1)</h2>
+                </div>
+
+                <div class="hot-courses-grid">
+                    <!-- N5 -->
+                    <div class="course-card">
+                        <div class="course-thumb" style="--fallback-bg: linear-gradient(135deg, #ef4444, #991b1b);">
+                            <div class="course-fallback" style="display:flex;">
+                                <span class="fb-tag">JLPT SƠ CẤP</span>
+                                <strong class="fb-subj">TIẾNG NHẬT N5</strong>
+                                <span class="fb-roman">N5</span>
+                                <span class="fb-sub">NHẬP MÔN &amp; NỀN TẢNG N5</span>
+                            </div>
+                        </div>
+                        <div class="course-card-body">
+                            <div>
+                                <h3 class="course-title">KHÓA HỌC TIẾNG NHẬT SƠ CẤP JLPT N5</h3>
+                                <div class="course-author"><span>Sensei Trần Minh Nhật</span></div>
+                            </div>
+                            <div class="course-buy-footer">
+                                <div class="course-price-row">
+                                    <span class="course-price-current">1.200.000đ</span>
+                                    <span class="course-price-old">1.600.000đ</span>
+                                </div>
+                                <button type="button" class="btn-buy-course" data-course="Khóa học Tiếng Nhật Sơ cấp JLPT N5" data-category="Ngoại ngữ" data-price="1200000" data-price-text="1.200.000đ">
+                                    🛒 Mua ngay - 1.200.000đ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- N4 -->
+                    <div class="course-card">
+                        <div class="course-thumb" style="--fallback-bg: linear-gradient(135deg, #f97316, #9a3412);">
+                            <div class="course-fallback" style="display:flex;">
+                                <span class="fb-tag">JLPT SƠ TRUNG CẤP</span>
+                                <strong class="fb-subj">TIẾNG NHẬT N4</strong>
+                                <span class="fb-roman">N4</span>
+                                <span class="fb-sub">NGỮ PHÁP &amp; KAIWA N4</span>
+                            </div>
+                        </div>
+                        <div class="course-card-body">
+                            <div>
+                                <h3 class="course-title">KHÓA HỌC TIẾNG NHẬT JLPT N4 TOÀN DIỆN</h3>
+                                <div class="course-author"><span>Sensei Trần Minh Nhật</span></div>
+                            </div>
+                            <div class="course-buy-footer">
+                                <div class="course-price-row">
+                                    <span class="course-price-current">2.000.000đ</span>
+                                    <span class="course-price-old">2.500.000đ</span>
+                                </div>
+                                <button type="button" class="btn-buy-course" data-course="Khóa học Tiếng Nhật JLPT N4 Toàn diện" data-category="Ngoại ngữ" data-price="2000000" data-price-text="2.000.000đ">
+                                    🛒 Mua ngay - 2.000.000đ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- N3 -->
+                    <div class="course-card">
+                        <div class="course-thumb" style="--fallback-bg: linear-gradient(135deg, #2563eb, #1e3a8a);">
+                            <div class="course-fallback" style="display:flex;">
+                                <span class="fb-tag">JLPT TRUNG CẤP</span>
+                                <strong class="fb-subj">TIẾNG NHẬT N3</strong>
+                                <span class="fb-roman">N3</span>
+                                <span class="fb-sub">BỨT PHÁ TRUNG CẤP N3</span>
+                            </div>
+                        </div>
+                        <div class="course-card-body">
+                            <div>
+                                <h3 class="course-title">KHÓA HỌC TIẾNG NHẬT TRUNG CẤP JLPT N3</h3>
+                                <div class="course-author"><span>Sensei Trần Minh Nhật</span></div>
+                            </div>
+                            <div class="course-buy-footer">
+                                <div class="course-price-row">
+                                    <span class="course-price-current">2.800.000đ</span>
+                                    <span class="course-price-old">3.400.000đ</span>
+                                </div>
+                                <button type="button" class="btn-buy-course" data-course="Khóa học Tiếng Nhật Trung cấp JLPT N3" data-category="Ngoại ngữ" data-price="2800000" data-price-text="2.800.000đ">
+                                    🛒 Mua ngay - 2.800.000đ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- COMBO N5 - N3 -->
+                    <div class="course-card">
+                        <div class="course-thumb" style="--fallback-bg: linear-gradient(135deg, #dc2626, #7f1d1d);">
+                            <div class="course-fallback" style="display:flex;">
+                                <span class="fb-tag">COMBO TIẾT KIỆM 25%</span>
+                                <strong class="fb-subj">COMBO N5 → N3</strong>
+                                <span class="fb-roman">JLPT</span>
+                                <span class="fb-sub">TỪ CON SỐ 0 ĐẾN N3</span>
+                            </div>
+                        </div>
+                        <div class="course-card-body">
+                            <div>
+                                <h3 class="course-title">COMBO TRỌN GÓI TIẾNG NHẬT JLPT N5 - N4 - N3</h3>
+                                <div class="course-author"><span>Sensei Trần Minh Nhật</span></div>
+                            </div>
+                            <div class="course-buy-footer">
+                                <div class="course-price-row">
+                                    <span class="course-price-current">4.500.000đ</span>
+                                    <span class="course-price-old">6.000.000đ</span>
+                                </div>
+                                <button type="button" class="btn-buy-course combo-btn" data-course="Combo Trọn gói Tiếng Nhật JLPT N5 - N4 - N3" data-category="Combo Ngoại ngữ" data-price="4500000" data-price-text="4.500.000đ">
+                                    🔥 Mua Combo - 4.500.000đ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= 2. LỘ TRÌNH TIẾNG TRUNG HSK (HSK 1 - HSK 5) ================= -->
+            <section class="lang-section-block" id="sec-chinese">
+                <div class="lang-section-header">
+                    <div class="lang-section-title">
+                        <span class="title-bar-emerald"></span>
+                        <span>LỘ TRÌNH TIẾNG TRUNG QUỐC TẾ HSK (HSK 1 - HSK 5)</span>
+                    </div>
+                    <span class="lang-badge-pill">Chuẩn đầu ra Ngoại ngữ</span>
+                </div>
+
+                <div class="hot-courses-grid">
+                    <div class="course-card">
+                        <div class="course-thumb" style="--fallback-bg: linear-gradient(135deg, #059669, #064e3b);">
+                            <div class="course-fallback" style="display:flex;">
+                                <span class="fb-tag">HSK SƠ CẤP</span>
+                                <strong class="fb-subj">HSK 1 &amp; HSK 2</strong>
+                                <span class="fb-roman">HSK</span>
+                                <span class="fb-sub">GIAO TIẾP CƠ BẢN</span>
+                            </div>
+                        </div>
+                        <div class="course-card-body">
+                            <div>
+                                <h3 class="course-title">TIẾNG TRUNG SƠ CẤP HSK 1 - HSK 2 CẤP TỐC</h3>
+                                <div class="course-author"><span>Lão sư Vương Hạo</span></div>
+                            </div>
+                            <div class="course-buy-footer">
+                                <div class="course-price-row">
+                                    <span class="course-price-current">1.350.000đ</span>
+                                    <span class="course-price-old">1.800.000đ</span>
+                                </div>
+                                <button type="button" class="btn-buy-course" data-course="Tiếng Trung Sơ cấp HSK 1 - HSK 2 Cấp tốc" data-category="Ngoại ngữ" data-price="1350000" data-price-text="1.350.000đ">
+                                    🛒 Mua ngay - 1.350.000đ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-thumb" style="--fallback-bg: linear-gradient(135deg, #0d9488, #115e59);">
+                            <div class="course-fallback" style="display:flex;">
+                                <span class="fb-tag">HSK TRUNG CẤP</span>
+                                <strong class="fb-subj">HSK 3 &amp; HSKK</strong>
+                                <span class="fb-roman">HSK 3</span>
+                                <span class="fb-sub">600 TỪ VỰNG &amp; KHẨU NGỮ</span>
+                            </div>
+                        </div>
+                        <div class="course-card-body">
+                            <div>
+                                <h3 class="course-title">TIẾNG TRUNG HSK 3 + LUYỆN THI KHẨU NGỮ HSKK</h3>
+                                <div class="course-author"><span>Lão sư Vương Hạo</span></div>
+                            </div>
+                            <div class="course-buy-footer">
+                                <div class="course-price-row">
+                                    <span class="course-price-current">1.950.000đ</span>
+                                    <span class="course-price-old">2.400.000đ</span>
+                                </div>
+                                <button type="button" class="btn-buy-course" data-course="Tiếng Trung HSK 3 + Luyện thi Khẩu ngữ HSKK" data-category="Ngoại ngữ" data-price="1950000" data-price-text="1.950.000đ">
+                                    🛒 Mua ngay - 1.950.000đ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-thumb" style="--fallback-bg: linear-gradient(135deg, #047857, #022c22);">
+                            <div class="course-fallback" style="display:flex;">
+                                <span class="fb-tag">CHUẨN ĐẦU RA ĐH</span>
+                                <strong class="fb-subj">HSK 4 TOÀN DIỆN</strong>
+                                <span class="fb-roman">HSK 4</span>
+                                <span class="fb-sub">CHINH PHỤC 1200 TỪ VỰNG</span>
+                            </div>
+                        </div>
+                        <div class="course-card-body">
+                            <div>
+                                <h3 class="course-title">LUYỆN THI CHỨNG CHỈ TIẾNG TRUNG HSK 4</h3>
+                                <div class="course-author"><span>Lão sư Vương Hạo</span></div>
+                            </div>
+                            <div class="course-buy-footer">
+                                <div class="course-price-row">
+                                    <span class="course-price-current">2.500.000đ</span>
+                                    <span class="course-price-old">3.100.000đ</span>
+                                </div>
+                                <button type="button" class="btn-buy-course" data-course="Luyện thi Chứng chỉ Tiếng Trung HSK 4" data-category="Ngoại ngữ" data-price="2500000" data-price-text="2.500.000đ">
+                                    🛒 Mua ngay - 2.500.000đ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-thumb" style="--fallback-bg: linear-gradient(135deg, #b91c1c, #450a0a);">
+                            <div class="course-fallback" style="display:flex;">
+                                <span class="fb-tag">COMBO HSK 1 → 4</span>
+                                <strong class="fb-subj">COMBO HSK 4</strong>
+                                <span class="fb-roman">VIP</span>
+                                <span class="fb-sub">CAM KẾT ĐẦU RA HSK 4</span>
+                            </div>
+                        </div>
+                        <div class="course-card-body">
+                            <div>
+                                <h3 class="course-title">COMBO TIẾNG TRUNG TỪ SỐ 0 ĐẾN HSK 4</h3>
+                                <div class="course-author"><span>Lão sư Vương Hạo</span></div>
+                            </div>
+                            <div class="course-buy-footer">
+                                <div class="course-price-row">
+                                    <span class="course-price-current">4.200.000đ</span>
+                                    <span class="course-price-old">5.600.000đ</span>
+                                </div>
+                                <button type="button" class="btn-buy-course combo-btn" data-course="Combo Tiếng Trung từ số 0 đến HSK 4" data-category="Combo Ngoại ngữ" data-price="4200000" data-price-text="4.200.000đ">
+                                    🔥 Mua Combo - 4.200.000đ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= 3. LỘ TRÌNH TIẾNG ANH IELTS & CHUẨN ĐẦU RA ================= -->
+            <section class="lang-section-block" id="sec-english">
+                <div class="lang-section-header">
+                    <div class="lang-section-title">
+                        <span class="title-bar-purple"></span>
+                        <span>TIẾNG ANH IELTS &amp; CHUẨN B1/B2 VSTEP</span>
+                    </div>
+                    <span class="lang-badge-pill">Cam kết đầu ra 4 kỹ năng</span>
+                </div>
+
+                <div class="hot-courses-grid">
+                    <div class="course-card">
+                        <div class="course-thumb" style="--fallback-bg: linear-gradient(135deg, #6d28d9, #2e1065);">
+                            <div class="course-fallback" style="display:flex;">
+                                <span class="fb-tag">VSTEP B1 - B2</span>
+                                <strong class="fb-subj">TIẾNG ANH B1/B2</strong>
+                                <span class="fb-roman">VSTEP</span>
+                                <span class="fb-sub">CHUẨN ĐẦU RA ĐẠI HỌC</span>
+                            </div>
+                        </div>
+                        <div class="course-card-body">
+                            <div>
+                                <h3 class="course-title">LUYỆN THI CHUẨN ĐẦU RA TIẾNG ANH VSTEP B1 - B2</h3>
+                                <div class="course-author"><span>Thầy Hoàng Lân (8.5 IELTS)</span></div>
+                            </div>
+                            <div class="course-buy-footer">
+                                <div class="course-price-row">
+                                    <span class="course-price-current">1.500.000đ</span>
+                                    <span class="course-price-old">2.000.000đ</span>
+                                </div>
+                                <button type="button" class="btn-buy-course" data-course="Luyện thi Chuẩn đầu ra Tiếng Anh VSTEP B1 - B2" data-category="Ngoại ngữ" data-price="1500000" data-price-text="1.500.000đ">
+                                    🛒 Mua ngay - 1.500.000đ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-thumb" style="--fallback-bg: linear-gradient(135deg, #4f46e5, #1e1b4b);">
+                            <div class="course-fallback" style="display:flex;">
+                                <span class="fb-tag">IELTS FOUNDATION</span>
+                                <strong class="fb-subj">IELTS 5.0 - 5.5</strong>
+                                <span class="fb-roman">5.5</span>
+                                <span class="fb-sub">XÂY NỀN TẢNG 4 KỸ NĂNG</span>
+                            </div>
+                        </div>
+                        <div class="course-card-body">
+                            <div>
+                                <h3 class="course-title">KHÓA HỌC IELTS FOUNDATION MỤC TIÊU 5.5+</h3>
+                                <div class="course-author"><span>Thầy Hoàng Lân (8.5 IELTS)</span></div>
+                            </div>
+                            <div class="course-buy-footer">
+                                <div class="course-price-row">
+                                    <span class="course-price-current">2.400.000đ</span>
+                                    <span class="course-price-old">3.000.000đ</span>
+                                </div>
+                                <button type="button" class="btn-buy-course" data-course="Khóa học IELTS Foundation Mục tiêu 5.5+" data-category="Ngoại ngữ" data-price="2400000" data-price-text="2.400.000đ">
+                                    🛒 Mua ngay - 2.400.000đ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-thumb" style="--fallback-bg: linear-gradient(135deg, #1d4ed8, #172554);">
+                            <div class="course-fallback" style="display:flex;">
+                                <span class="fb-tag">IELTS INTENSIVE</span>
+                                <strong class="fb-subj">IELTS 6.5 - 7.0+</strong>
+                                <span class="fb-roman">7.0</span>
+                                <span class="fb-sub">CHỮA WRITING &amp; SPEAKING 1-1</span>
+                            </div>
+                        </div>
+                        <div class="course-card-body">
+                            <div>
+                                <h3 class="course-title">IELTS INTENSIVE BỨT PHÁ BAND 6.5 - 7.0+</h3>
+                                <div class="course-author"><span>Thầy Hoàng Lân (8.5 IELTS)</span></div>
+                            </div>
+                            <div class="course-buy-footer">
+                                <div class="course-price-row">
+                                    <span class="course-price-current">3.200.000đ</span>
+                                    <span class="course-price-old">3.900.000đ</span>
+                                </div>
+                                <button type="button" class="btn-buy-course" data-course="IELTS Intensive Bứt phá Band 6.5 - 7.0+" data-category="Ngoại ngữ" data-price="3200000" data-price-text="3.200.000đ">
+                                    🛒 Mua ngay - 3.200.000đ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-thumb" style="--fallback-bg: linear-gradient(135deg, #dc2626, #7f1d1d);">
+                            <div class="course-fallback" style="display:flex;">
+                                <span class="fb-tag">COMBO IELTS 0 → 7.0</span>
+                                <strong class="fb-subj">COMBO IELTS</strong>
+                                <span class="fb-roman">7.0+</span>
+                                <span class="fb-sub">TRỌN GÓI 4 KHÓA + CHẤM BÀI</span>
+                            </div>
+                        </div>
+                        <div class="course-card-body">
+                            <div>
+                                <h3 class="course-title">COMBO LỘ TRÌNH IELTS TỪ MẤT GỐC ĐẾN 7.0+</h3>
+                                <div class="course-author"><span>Thầy Hoàng Lân (8.5 IELTS)</span></div>
+                            </div>
+                            <div class="course-buy-footer">
+                                <div class="course-price-row">
+                                    <span class="course-price-current">4.900.000đ</span>
+                                    <span class="course-price-old">6.500.000đ</span>
+                                </div>
+                                <button type="button" class="btn-buy-course combo-btn" data-course="Combo Lộ trình IELTS từ mất gốc đến 7.0+" data-category="Combo Ngoại ngữ" data-price="4900000" data-price-text="4.900.000đ">
+                                    🔥 Mua Combo - 4.900.000đ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= 4. TIẾNG HÀN TOPIK & TIẾNG ĐỨC GOETHE ================= -->
+            <section class="lang-section-block" id="sec-korean-german">
+                <div class="lang-section-header">
+                    <div class="lang-section-title">
+                        <span class="title-bar"></span>
+                        <span>TIẾNG HÀN TOPIK &amp; TIẾNG ĐỨC DU HỌC NGHỀ (A1 - B1)</span>
+                    </div>
+                    <span class="lang-badge-pill">Mới khai giảng 2026</span>
+                </div>
+
+                <div class="hot-courses-grid">
+                    <div class="course-card">
+                        <div class="course-thumb" style="--fallback-bg: linear-gradient(135deg, #0284c7, #0c4a6e);">
+                            <div class="course-fallback" style="display:flex;">
+                                <span class="fb-tag">TIẾNG HÀN SƠ CẤP</span>
+                                <strong class="fb-subj">TOPIK I (CẤP 1-2)</strong>
+                                <span class="fb-roman">KR</span>
+                                <span class="fb-sub">BẢNG CHỮ CÁI &amp; GIAO TIẾP</span>
+                            </div>
+                        </div>
+                        <div class="course-card-body">
+                            <div>
+                                <h3 class="course-title">TIẾNG HÀN SƠ CẤP &amp; LUYỆN THI TOPIK I</h3>
+                                <div class="course-author"><span>Thầy Park Ji-hoon</span></div>
+                            </div>
+                            <div class="course-buy-footer">
+                                <div class="course-price-row">
+                                    <span class="course-price-current">1.650.000đ</span>
+                                    <span class="course-price-old">2.100.000đ</span>
+                                </div>
+                                <button type="button" class="btn-buy-course" data-course="Tiếng Hàn Sơ cấp &amp; Luyện thi TOPIK I" data-category="Ngoại ngữ" data-price="1650000" data-price-text="1.650.000đ">
+                                    🛒 Mua ngay - 1.650.000đ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-thumb" style="--fallback-bg: linear-gradient(135deg, #0369a1, #082f49);">
+                            <div class="course-fallback" style="display:flex;">
+                                <span class="fb-tag">TIẾNG HÀN TRUNG CẤP</span>
+                                <strong class="fb-subj">TOPIK II (CẤP 3-4)</strong>
+                                <span class="fb-roman">TOPIK</span>
+                                <span class="fb-sub">ĐỌC HIỂU &amp; VIẾT LUẬN</span>
+                            </div>
+                        </div>
+                        <div class="course-card-body">
+                            <div>
+                                <h3 class="course-title">LUYỆN THI TOPIK II MỤC TIÊU CẤP 3 - CẤP 4</h3>
+                                <div class="course-author"><span>Thầy Park Ji-hoon</span></div>
+                            </div>
+                            <div class="course-buy-footer">
+                                <div class="course-price-row">
+                                    <span class="course-price-current">2.450.000đ</span>
+                                    <span class="course-price-old">3.000.000đ</span>
+                                </div>
+                                <button type="button" class="btn-buy-course" data-course="Luyện thi TOPIK II Mục tiêu Cấp 3 - Cấp 4" data-category="Ngoại ngữ" data-price="2450000" data-price-text="2.450.000đ">
+                                    🛒 Mua ngay - 2.450.000đ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-thumb" style="--fallback-bg: linear-gradient(135deg, #d97706, #78350f);">
+                            <div class="course-fallback" style="display:flex;">
+                                <span class="fb-tag">TIẾNG ĐỨC CƠ BẢN</span>
+                                <strong class="fb-subj">TIẾNG ĐỨC A1 - A2</strong>
+                                <span class="fb-roman">DE</span>
+                                <span class="fb-sub">PHÁT ÂM &amp; NGỮ PHÁP ĐỨC</span>
+                            </div>
+                        </div>
+                        <div class="course-card-body">
+                            <div>
+                                <h3 class="course-title">TIẾNG ĐỨC SƠ CẤP A1 - A2 CHO NGƯỜI MỚI BẮT ĐẦU</h3>
+                                <div class="course-author"><span>Cô Anna Müller</span></div>
+                            </div>
+                            <div class="course-buy-footer">
+                                <div class="course-price-row">
+                                    <span class="course-price-current">2.200.000đ</span>
+                                    <span class="course-price-old">2.800.000đ</span>
+                                </div>
+                                <button type="button" class="btn-buy-course" data-course="Tiếng Đức Sơ cấp A1 - A2 cho người mới bắt đầu" data-category="Ngoại ngữ" data-price="2200000" data-price-text="2.200.000đ">
+                                    🛒 Mua ngay - 2.200.000đ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-thumb" style="--fallback-bg: linear-gradient(135deg, #b45309, #451a03);">
+                            <div class="course-fallback" style="display:flex;">
+                                <span class="fb-tag">CHUẨN DU HỌC ĐỨC</span>
+                                <strong class="fb-subj">TIẾNG ĐỨC B1</strong>
+                                <span class="fb-roman">B1</span>
+                                <span class="fb-sub">LUYỆN THI GOETHE / TELC B1</span>
+                            </div>
+                        </div>
+                        <div class="course-card-body">
+                            <div>
+                                <h3 class="course-title">LUYỆN THI CHỨNG CHỈ TIẾNG ĐỨC QUỐC TẾ B1</h3>
+                                <div class="course-author"><span>Cô Anna Müller</span></div>
+                            </div>
+                            <div class="course-buy-footer">
+                                <div class="course-price-row">
+                                    <span class="course-price-current">3.100.000đ</span>
+                                    <span class="course-price-old">3.800.000đ</span>
+                                </div>
+                                <button type="button" class="btn-buy-course combo-btn" data-course="Luyện thi Chứng chỉ Tiếng Đức Quốc tế B1" data-category="Ngoại ngữ" data-price="3100000" data-price-text="3.100.000đ">
+                                    🔥 Đăng ký - 3.100.000đ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- ===== RIGHT SIDEBAR (ĐẾM NGƯỢC KỲ THI + KÍCH HOẠT THẺ + LIÊN HỆ TƯ VẤN) ===== -->
+        <aside class="right-sidebar">
+            <div class="right-widget-wrap">
+                <h3 class="countdown-heading">Đếm ngược kỳ thi</h3>
+
+                <!-- 1. TSA -->
+                <div class="exam-countdown-card tsa-card" data-exam="tsa">
+                    <svg class="exam-card-bg-svg" viewBox="0 0 120 90" fill="currentColor">
+                        <rect x="8" y="34" width="22" height="56" rx="2"/>
+                        <rect x="34" y="18" width="28" height="72" rx="2"/>
+                        <rect x="66" y="42" width="24" height="48" rx="2"/>
+                        <path d="M4 72 Q48 54 96 72 L96 90 L4 90 Z"/>
+                    </svg>
+                    <div class="exam-name-col">IELTS</div>
+                    <div class="exam-timer-boxes">
+                        <div class="timer-unit">
+                            <div class="timer-num-box" id="tsa-days">40</div>
+                            <span class="timer-label">Ngày</span>
+                        </div>
+                        <div class="timer-unit">
+                            <div class="timer-num-box" id="tsa-hours">17</div>
+                            <span class="timer-label">Giờ</span>
+                        </div>
+                        <div class="timer-unit">
+                            <div class="timer-num-box" id="tsa-mins">53</div>
+                            <span class="timer-label">Phút</span>
+                        </div>
+                        <div class="timer-unit">
+                            <div class="timer-num-box" id="tsa-secs">26</div>
+                            <span class="timer-label">Giây</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. V-ACT -->
+                <div class="exam-countdown-card vact-card" data-exam="vact">
+                    <svg class="exam-card-bg-svg" viewBox="0 0 120 90" fill="currentColor">
+                        <rect x="12" y="26" width="76" height="64" rx="2"/>
+                        <rect x="20" y="36" width="8" height="40"/>
+                        <rect x="34" y="36" width="8" height="40"/>
+                        <rect x="48" y="36" width="8" height="40"/>
+                        <rect x="62" y="36" width="8" height="40"/>
+                    </svg>
+                    <div class="exam-name-col">V-<br>HSK</div>
+                    <div class="exam-timer-boxes">
+                        <div class="timer-unit">
+                            <div class="timer-num-box" id="vact-days">111</div>
+                            <span class="timer-label">Ngày</span>
+                        </div>
+                        <div class="timer-unit">
+                            <div class="timer-num-box" id="vact-hours">18</div>
+                            <span class="timer-label">Giờ</span>
+                        </div>
+                        <div class="timer-unit">
+                            <div class="timer-num-box" id="vact-mins">23</div>
+                            <span class="timer-label">Phút</span>
+                        </div>
+                        <div class="timer-unit">
+                            <div class="timer-num-box" id="vact-secs">26</div>
+                            <span class="timer-label">Giây</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. THPT QG -->
+                <div class="exam-countdown-card thpt-card" data-exam="thpt">
+                    <svg class="exam-card-bg-svg" viewBox="0 0 120 90" fill="currentColor">
+                        <polygon points="48,10 10,32 86,32"/>
+                        <rect x="16" y="32" width="64" height="58"/>
+                        <rect x="42" y="56" width="12" height="34" fill="rgba(0,0,0,0.2)"/>
+                    </svg>
+                    <div class="exam-name-col">N3<br>JPLT</div>
+                    <div class="exam-timer-boxes">
+                        <div class="timer-unit">
+                            <div class="timer-num-box" id="thpt-days">186</div>
+                            <span class="timer-label">Ngày</span>
+                        </div>
+                        <div class="timer-unit">
+                            <div class="timer-num-box" id="thpt-hours">18</div>
+                            <span class="timer-label">Giờ</span>
+                        </div>
+                        <div class="timer-unit">
+                            <div class="timer-num-box" id="thpt-mins">23</div>
+                            <span class="timer-label">Phút</span>
+                        </div>
+                        <div class="timer-unit">
+                            <div class="timer-num-box" id="thpt-secs">26</div>
+                            <span class="timer-label">Giây</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nút Kích hoạt thẻ -->
+                <button type="button" class="btn-activate-card" id="openActivateModalBtn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="15.5" cy="8.5" r="4.5"/>
+                        <path d="M12.2 11.8L4 20v-3h3v-3h3"/>
+                    </svg>
+                    <span>Kích hoạt thẻ</span>
+                </button>
+
+                <!-- Khung Liên hệ tư vấn -->
+                <div class="consult-box">
+                    <h4>Liên hệ tư vấn</h4>
+                    <form id="consultForm">
+                        <div class="consult-input-wrap">
+                            <span class="req-star">*</span>
+                            <input type="text" class="consult-input" id="consultName" placeholder="Họ và tên" required />
+                        </div>
+                        <div class="consult-input-wrap">
+                            <span class="req-star">*</span>
+                            <input type="tel" class="consult-input" id="consultPhone" placeholder="Số điện thoại" required />
+                        </div>
+                        <button type="submit" class="btn-consult-submit">Gửi thông tin tư vấn</button>
+                    </form>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ================= FOOTER MAPSTUDY ================= -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <!-- Cột 1: LIÊN HỆ -->
+                <div>
+                    <h4 class="footer-col-title">LIÊN HỆ</h4>
+                    <ul class="footer-contact-list">
+                        <li>
+                            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 13V9l2.5 2.5L12 9v4M15 13h2"/><path d="M8 21h8M12 18v3"/></svg>
+                            <span>husc.edu.vn - Định vị tri thức - dẫn lối tư duy</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M12 21s-6-5.4-6-10a6 6 0 1112 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                            <span>77 Nguyễn Huệ, Thành phố Huế, Thừa Thiên Huế, Việt Nam</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+                            <span>Chịu trách nhiệm nội dung: Nguyễn Ngọc Chương</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                            <span>info@husc.vn</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2A19.8 19.8 0 013.1 5.2 2 2 0 015.1 3h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.8a2 2 0 01-.5 2.1L9 10.9a16 16 0 006.1 6.1l1.3-1.3a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg>
+                            <span>0988.454.021</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Cột 2: THÔNG TIN -->
+                <div>
+                    <h4 class="footer-col-title">THÔNG TIN</h4>
+                    <ul class="footer-link-list">
+                        <li><a href="index2.html">Giới Thiệu</a></li>
+                        <li><a href="cau-hoi-da-luu.html">Câu Hỏi Thường Gặp</a></li>
+                        <li><a href="don-hang.html">Đơn Hàng</a></li>
+                        <li><a href="khoa-hoc-cua-toi.html">Khóa Học</a></li>
+                    </ul>
+                    <div class="footer-socials">
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="footer-social-btn" style="background:#1877f2;" aria-label="Facebook">f</a>
+                        <a href="https://messenger.com" target="_blank" rel="noopener noreferrer" class="footer-social-btn" style="background:linear-gradient(135deg,#00b2ff,#a033ff,#ff5280);" aria-label="Messenger">⚡</a>
+                        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="footer-social-btn" style="background:#0f172a;" aria-label="TikTok">♪</a>
+                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="footer-social-btn" style="background:#ff0000;" aria-label="YouTube">▶</a>
+                    </div>
+                </div>
+
+                <!-- Cột 3: ĐIỀU KHOẢN & ĐĂNG KÝ NHẬN BẢN TIN -->
+                <div>
+                    <h4 class="footer-col-title">ĐIỀU KHOẢN</h4>
+                    <ul class="footer-link-list">
+                        <li><a href="#openActivateModalBtn" id="footerActivateLink">Kích Hoạt Khóa Học</a></li>
+                        <li><a href="index2.html">Cộng Tác Viên</a></li>
+                    </ul>
+
+                    <h5 class="footer-newsletter-title">ĐĂNG KÝ NHẬN BẢN TIN</h5>
+                    <form class="footer-newsletter-form" id="newsletterForm">
+                        <input type="email" id="newsletterEmail" placeholder="Nhập email" required />
+                        <button type="submit" aria-label="Đăng ký nhận bản tin">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Cột 4: THÔNG TIN TRA CỨU -->
+                <div>
+                    <h4 class="footer-col-title">THÔNG TIN TRA CỨU</h4>
+                    <p class="footer-company-text">Công ty TNHH Đầu tư giáo dục Mapuni</p>
+                    <p class="footer-company-text">Mã số thuế: 0110747161 do Sở Kế hoạch và Đầu tư TP Hà Nội cấp lần đầu ngày 12/06/2024</p>
+                    <div class="bct-badge" title="Đã thông báo Bộ Công Thương">
+                        <div class="bct-badge-circle">✓</div>
+                        <div class="bct-badge-text">
+                            <strong>ĐÃ THÔNG BÁO</strong>
+                            <span>BỘ CÔNG THƯƠNG</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                © Bản quyền thuộc về HUSC STUDY
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Quick Scroll/Menu Button -->
+    <button type="button" class="floating-quick-btn" id="scrollTopBtn" title="Lên đầu trang" aria-label="Lên đầu trang">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="4" y="4" width="4" height="4" rx="1"/>
+            <rect x="10" y="4" width="4" height="4" rx="1"/>
+            <rect x="16" y="4" width="4" height="4" rx="1"/>
+            <rect x="4" y="10" width="4" height="4" rx="1"/>
+            <rect x="10" y="10" width="4" height="4" rx="1"/>
+            <rect x="16" y="10" width="4" height="4" rx="1"/>
+            <rect x="4" y="16" width="4" height="4" rx="1"/>
+            <rect x="10" y="16" width="4" height="4" rx="1"/>
+            <rect x="16" y="16" width="4" height="4" rx="1"/>
+        </svg>
+    </button>
+
+    <!-- ================= CHECKOUT MODAL THANH TOÁN KHÓA HỌC ================= -->
+    <div class="checkout-backdrop" id="checkoutBackdrop">
+        <div class="checkout-modal">
+            <div class="checkout-modal-head">
+                <h3>Xác nhận đăng ký khóa học</h3>
+                <button type="button" class="btn-close-checkout" id="closeCheckoutBtn">×</button>
+            </div>
+
+            <div class="checkout-summary-box">
+                <div class="checkout-course-name" id="checkoutCourseName">Tên khóa học</div>
+                <div class="checkout-meta-row">
+                    <span>Phân loại:</span>
+                    <strong id="checkoutCourseCategory">Ngoại ngữ</strong>
+                </div>
+                <div class="checkout-meta-row">
+                    <span>Học viên:</span>
+                    <strong id="checkoutStudentName">Nguyễn Ngọc Chương</strong>
+                </div>
+                <div class="checkout-meta-row" style="margin-top:10px; padding-top:8px; border-top:1px dashed #cbd5e1; align-items:center;">
+                    <span>Tổng thanh toán:</span>
+                    <span class="checkout-total-price" id="checkoutCoursePrice">1.200.000đ</span>
+                </div>
+            </div>
+
+            <div class="checkout-field">
+                <label for="checkoutPaymentMethod">Phương thức thanh toán</label>
+                <select id="checkoutPaymentMethod">
+                    <option value="Chuyển khoản QR Ngân hàng">Chuyển khoản QR Ngân hàng (Kích hoạt tự động)</option>
+                    <option value="Ví điện tử MoMo">Ví điện tử MoMo</option>
+                    <option value="Ví ZaloPay">Ví ZaloPay</option>
+                    <option value="Thẻ ATM / Visa / Mastercard">Thẻ ATM / Visa / Mastercard</option>
+                </select>
+            </div>
+
+            <div class="checkout-actions">
+                <button type="button" class="btn-checkout-cancel" id="cancelCheckoutBtn">Hủy bỏ</button>
+                <button type="button" class="btn-checkout-confirm" id="confirmCheckoutBtn">✔ Thanh toán &amp; Xuất hóa đơn</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL KÍCH HOẠT THẺ KHÓA HỌC ================= -->
+    <div class="checkout-backdrop" id="activateBackdrop">
+        <div class="checkout-modal">
+            <div class="checkout-modal-head">
+                <h3>🔑 Kích hoạt thẻ khóa học</h3>
+                <button type="button" class="btn-close-checkout" id="closeActivateBtn">×</button>
+            </div>
+            <div class="checkout-field">
+                <label for="cardActivationCode">Nhập mã thẻ cào / mã kích hoạt gồm 12 ký tự</label>
+                <input type="text" id="cardActivationCode" placeholder="Ví dụ: MAP-2026-8899" style="text-transform:uppercase; font-weight:700;" />
+            </div>
+            <div class="checkout-actions">
+                <button type="button" class="btn-checkout-cancel" id="cancelActivateBtn">Đóng</button>
+                <button type="button" class="btn-checkout-confirm" id="confirmActivateBtn">Kích hoạt ngay</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // 1. Đồng bộ thông tin học viên đăng nhập
+            const savedUser = localStorage.getItem("husc_logged_in_user") || "26t1050011@husc.edu.vn";
+            const handle = savedUser.includes("@") ? savedUser.split("@")[0] : savedUser;
+            const displayName = handle.toLowerCase() === "26t1050011" ? "Nguyễn Ngọc Chương" : savedUser;
+            const firstLetter = displayName.trim().charAt(0).toUpperCase() || "N";
+
+            document.getElementById("headerFullName").textContent = displayName;
+            document.getElementById("sidebarFullName").textContent = displayName;
+            document.getElementById("welcomeFullName").textContent = displayName;
+            document.getElementById("checkoutStudentName").textContent = displayName;
+            document.getElementById("sidebarUsername").textContent = "@" + handle;
+            document.getElementById("headerAvatarLetter").textContent = firstLetter;
+            document.getElementById("sidebarAvatarLetter").textContent = firstLetter;
+
+            function handleLogout() {
+                localStorage.removeItem("husc_logged_in_user");
+                window.location.href = "dang-nhap.html";
+            }
+            document.getElementById("headerLogoutBtn").addEventListener("click", handleLogout);
+            document.getElementById("sidebarLogoutBtn").addEventListener("click", handleLogout);
+
+            // 2. Banner Slider
+            const slides = document.querySelectorAll(".banner-slide");
+            const dots = document.querySelectorAll(".dot");
+            let currentSlide = 0;
+
+            function showSlide(idx) {
+                slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+                dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+                currentSlide = idx;
+            }
+
+            dots.forEach(dot => {
+                dot.addEventListener("click", () => showSlide(parseInt(dot.dataset.slide, 10)));
+            });
+
+            if (slides.length > 1) {
+                setInterval(() => showSlide((currentSlide + 1) % slides.length), 5000);
+            }
+
+            // 3. Đồng hồ đếm ngược kỳ thi (TSA, V-ACT, THPT QG) chạy thời gian thực
+            const examTimers = [{
+                prefix: "tsa",
+                remaining: 40 * 86400 + 17 * 3600 + 53 * 60 + 26
+            }, {
+                prefix: "vact",
+                remaining: 111 * 86400 + 18 * 3600 + 23 * 60 + 26
+            }, {
+                prefix: "thpt",
+                remaining: 186 * 86400 + 18 * 3600 + 23 * 60 + 26
+            }];
+
+            function renderCountdowns() {
+                examTimers.forEach(item => {
+                    if (item.remaining > 0) item.remaining--;
+                    const d = Math.floor(item.remaining / 86400);
+                    const h = Math.floor((item.remaining % 86400) / 3600);
+                    const m = Math.floor((item.remaining % 3600) / 60);
+                    const s = item.remaining % 60;
+
+                    document.getElementById(item.prefix + "-days").textContent = String(d).padStart(2, "0");
+                    document.getElementById(item.prefix + "-hours").textContent = String(h).padStart(2, "0");
+                    document.getElementById(item.prefix + "-mins").textContent = String(m).padStart(2, "0");
+                    document.getElementById(item.prefix + "-secs").textContent = String(s).padStart(2, "0");
+                });
+            }
+            setInterval(renderCountdowns, 1000);
+
+            // 4. Modal Kích hoạt thẻ
+            const activateBackdrop = document.getElementById("activateBackdrop");
+
+            function openActivateModal(e) {
+                if (e) e.preventDefault();
+                activateBackdrop.classList.add("open");
+            }
+
+            function closeActivateModal() {
+                activateBackdrop.classList.remove("open");
+            }
+            document.getElementById("openActivateModalBtn").addEventListener("click", openActivateModal);
+            document.getElementById("footerActivateLink").addEventListener("click", openActivateModal);
+            document.getElementById("closeActivateBtn").addEventListener("click", closeActivateModal);
+            document.getElementById("cancelActivateBtn").addEventListener("click", closeActivateModal);
+            activateBackdrop.addEventListener("click", (e) => {
+                if (e.target === activateBackdrop) closeActivateModal();
+            });
+            document.getElementById("confirmActivateBtn").addEventListener("click", () => {
+                const code = document.getElementById("cardActivationCode").value.trim();
+                if (!code) {
+                    alert("Vui lòng nhập mã kích hoạt thẻ!");
+                    return;
+                }
+                alert("Đã gửi yêu cầu kích hoạt mã thẻ: " + code.toUpperCase() + ". Hệ thống đang kiểm tra!");
+                document.getElementById("cardActivationCode").value = "";
+                closeActivateModal();
+            });
+
+            // 5. Form Liên hệ tư vấn & Bản tin Footer
+            document.getElementById("consultForm").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const name = document.getElementById("consultName").value.trim();
+                const phone = document.getElementById("consultPhone").value.trim();
+                alert("Cảm ơn " + name + "! Tư vấn viên sẽ liên hệ qua số " + phone + " trong ít phút.");
+                e.target.reset();
+            });
+
+            document.getElementById("newsletterForm").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const email = document.getElementById("newsletterEmail").value.trim();
+                alert("Đăng ký nhận bản tin thành công cho địa chỉ: " + email);
+                e.target.reset();
+            });
+
+            document.getElementById("scrollTopBtn").addEventListener("click", () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+            });
+
+            // 6. Đồng bộ số lượng đơn hàng & Modal Mua khóa học
+            function getOrdersList() {
+                try {
+                    const raw = localStorage.getItem("husc_orders");
+                    return raw ? JSON.parse(raw) : [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            function updateOrderCounters() {
+                const total = 6 + getOrdersList().length;
+                document.getElementById("headerOrderCount").textContent = total;
+                document.getElementById("welcomeOrderStatNum").textContent = total;
+            }
+            updateOrderCounters();
+
+            const backdrop = document.getElementById("checkoutBackdrop");
+            let selectedCourseData = null;
+
+            document.querySelectorAll(".btn-buy-course").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    selectedCourseData = {
+                        title: btn.dataset.course,
+                        category: btn.dataset.category || "Ngoại ngữ",
+                        price: parseInt(btn.dataset.price || "0", 10),
+                        priceText: btn.dataset.priceText || "0đ"
+                    };
+
+                    document.getElementById("checkoutCourseName").textContent = selectedCourseData.title;
+                    document.getElementById("checkoutCourseCategory").textContent = selectedCourseData.category;
+                    document.getElementById("checkoutCoursePrice").textContent = selectedCourseData.priceText;
+                    backdrop.classList.add("open");
+                });
+            });
+
+            function closeCheckout() {
+                backdrop.classList.remove("open");
+            }
+
+            document.getElementById("closeCheckoutBtn").addEventListener("click", closeCheckout);
+            document.getElementById("cancelCheckoutBtn").addEventListener("click", closeCheckout);
+            backdrop.addEventListener("click", (e) => {
+                if (e.target === backdrop) closeCheckout();
+            });
+
+            document.getElementById("confirmCheckoutBtn").addEventListener("click", () => {
+                if (!selectedCourseData) return;
+                const orders = getOrdersList();
+                const now = new Date();
+                const dateStr = now.toLocaleDateString("vi-VN") + " " + now.toLocaleTimeString("vi-VN", {
+                    hour: "2-digit",
+                    minute: "2-digit"
+                });
+
+                orders.unshift({
+                    id: "HD-" + Math.floor(100000 + Math.random() * 900000),
+                    course: selectedCourseData.title,
+                    category: selectedCourseData.category,
+                    price: selectedCourseData.price,
+                    priceText: selectedCourseData.priceText,
+                    method: document.getElementById("checkoutPaymentMethod").value,
+                    date: dateStr,
+                    status: "Đã thanh toán"
+                });
+
+                localStorage.setItem("husc_orders", JSON.stringify(orders));
+                updateOrderCounters();
+                closeCheckout();
+
+                if (confirm("Đăng ký thành công khóa học: " + selectedCourseData.title + "!\nBạn có muốn chuyển sang trang Đơn hàng & Hóa đơn để xem bill ngay không?")) {
+                    window.location.href = "don-hang.html";
+                }
+            });
+        })();
+    </script>
+    <script src="husc-ai-chatbot.js"></script>
+</body>
+
+</html>

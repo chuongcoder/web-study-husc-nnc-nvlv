@@ -1,0 +1,2372 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sách Map - Nhà sách Giáo trình Đại học &amp; Ngoại ngữ Trực tuyến</title>
+    <link rel="icon" type="image/webp" href="assets/image/Logo-DH-Khoa-Hoc-Hue-HUSC_2.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/index2.css" />
+    <style>
+        /* Giữ nguyên kích thước khung logo 42x42 */
+        
+        .brand-box {
+            width: 42px !important;
+            height: 42px !important;
+            padding: 0 !important;
+            background: transparent !important;
+            display: inline-flex !important;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+        
+        .brand-logo-img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+            display: block;
+        }
+        /* Bố cục 2 cột rộng rãi cho trang Nhà sách */
+        
+        .app-layout.bookstore-layout {
+            grid-template-columns: 260px minmax(0, 1fr);
+        }
+        
+        @media (max-width: 1024px) {
+            .app-layout.bookstore-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* Header Cart & Order Pills */
+        
+        .header-cart-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #eff6ff;
+            color: #165b9c;
+            border: 1px solid #bfdbfe;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 12.5px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+        
+        .header-cart-btn:hover {
+            background: #dbeafe;
+        }
+        
+        .cart-badge-pill {
+            background: #dc2626;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: 999px;
+        }
+        
+        .header-order-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #fef3c7;
+            color: #b45309;
+            font-weight: 700;
+            font-size: 12.5px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            transition: background 0.18s;
+        }
+        
+        .header-order-link:hover {
+            background: #fde68a;
+        }
+        
+        .header-order-link svg {
+            width: 15px;
+            height: 15px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+        }
+        
+        .order-count-pill {
+            background: #d97706;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: 999px;
+        }
+        /* Banner Nhà Sách */
+        
+        .bookstore-hero {
+            background: linear-gradient(125deg, #0f3c68 0%, #165b9c 55%, #0284c7 100%);
+            border-radius: 16px;
+            padding: 24px 26px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 10px 24px rgba(15, 60, 104, 0.18);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .bookstore-hero-text {
+            max-width: 640px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .bookstore-hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+            letter-spacing: 0.4px;
+        }
+        
+        .bookstore-hero h1 {
+            font-size: 22px;
+            font-weight: 800;
+            margin: 0 0 8px;
+            line-height: 1.3;
+        }
+        
+        .bookstore-hero p {
+            font-size: 13.5px;
+            color: rgba(255, 255, 255, 0.9);
+            margin: 0;
+            line-height: 1.5;
+        }
+        
+        .bookstore-hero-stats {
+            display: flex;
+            gap: 12px;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-mini-stat {
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 12px;
+            padding: 12px 16px;
+            text-align: center;
+            min-width: 96px;
+        }
+        
+        .hero-mini-stat strong {
+            display: block;
+            font-size: 20px;
+            font-weight: 800;
+            color: #fde047;
+        }
+        
+        .hero-mini-stat span {
+            font-size: 11.5px;
+            color: #ffffff;
+        }
+        
+        @media (max-width: 768px) {
+            .bookstore-hero {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .bookstore-hero-stats {
+                width: 100%;
+            }
+            .hero-mini-stat {
+                flex: 1;
+            }
+        }
+        /* Thanh tìm kiếm, lọc ngành và sắp xếp */
+        
+        .filter-toolbar {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 16px 18px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+        }
+        
+        .filter-top-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        
+        .book-search-box {
+            flex: 1;
+            min-width: 240px;
+            position: relative;
+        }
+        
+        .book-search-box input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px 14px 10px 38px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            font-family: inherit;
+            font-size: 13.5px;
+            outline: none;
+            transition: border-color 0.18s;
+        }
+        
+        .book-search-box input:focus {
+            border-color: #165b9c;
+        }
+        
+        .book-search-box svg {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 17px;
+            height: 17px;
+            stroke: #64748b;
+            fill: none;
+            stroke-width: 2;
+        }
+        
+        .book-select-control {
+            padding: 9px 14px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            outline: none;
+            cursor: pointer;
+        }
+        
+        .major-filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .major-tab-btn {
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            color: #475569;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 700;
+            padding: 7px 14px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.16s;
+        }
+        
+        .major-tab-btn:hover {
+            background: #eff6ff;
+            color: #165b9c;
+            border-color: #bfdbfe;
+        }
+        
+        .major-tab-btn.active {
+            background: #165b9c;
+            color: #ffffff;
+            border-color: #165b9c;
+            box-shadow: 0 3px 10px rgba(22, 91, 156, 0.22);
+        }
+        
+        .results-status-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            font-size: 13.5px;
+            color: #475569;
+        }
+        /* Grid Sách */
+        
+        .books-catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+        
+        @media (max-width: 1280px) {
+            .books-catalog-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .books-catalog-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .books-catalog-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* Thẻ Sách 3D đẹp mắt */
+        
+        .book-item-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .book-item-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 26px rgba(15, 23, 42, 0.1);
+        }
+        
+        .book-cover-stage {
+            position: relative;
+            padding: 18px 16px;
+            background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .book-discount-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #dc2626;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 999px;
+            z-index: 2;
+        }
+        
+        .book-code-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(15, 23, 42, 0.72);
+            color: #ffffff;
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+            z-index: 2;
+        }
+        /* Bìa sách giả lập 3D có gáy sách */
+        
+        .book-3d-cover {
+            width: 126px;
+            height: 172px;
+            border-radius: 4px 10px 10px 4px;
+            padding: 12px 10px 10px 14px;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            box-shadow: -5px 6px 14px rgba(15, 23, 42, 0.28), inset 4px 0 0 rgba(255, 255, 255, 0.25);
+            transition: transform 0.22s;
+        }
+        
+        .book-item-card:hover .book-3d-cover {
+            transform: scale(1.04) rotate(-1.5deg);
+        }
+        
+        .book-3d-cover::before {
+            content: "";
+            position: absolute;
+            left: 6px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: rgba(0, 0, 0, 0.22);
+        }
+        
+        .b3d-top-tag {
+            font-size: 9px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2px 6px;
+            border-radius: 4px;
+            align-self: flex-start;
+        }
+        
+        .b3d-title {
+            font-size: 12px;
+            font-weight: 800;
+            line-height: 1.25;
+            text-transform: uppercase;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .b3d-footer {
+            font-size: 9.5px;
+            font-weight: 600;
+            opacity: 0.9;
+            border-top: 1px solid rgba(255, 255, 255, 0.28);
+            padding-top: 5px;
+        }
+        
+        .book-card-info {
+            padding: 12px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        
+        .book-major-pill {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            color: #165b9c;
+            background: #eff6ff;
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin-bottom: 5px;
+        }
+        
+        .book-card-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.4;
+            margin: 0 0 4px;
+            cursor: pointer;
+        }
+        
+        .book-card-title:hover {
+            color: #165b9c;
+        }
+        
+        .book-card-author {
+            font-size: 11.5px;
+            color: #64748b;
+        }
+        
+        .book-rating-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11.5px;
+            color: #64748b;
+            margin-top: 6px;
+        }
+        
+        .book-stars {
+            color: #f59e0b;
+            font-weight: 700;
+        }
+        
+        .book-card-bottom {
+            border-top: 1px dashed #e2e8f0;
+            padding-top: 10px;
+        }
+        
+        .book-price-line {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        
+        .book-price-now {
+            font-size: 15.5px;
+            font-weight: 800;
+            color: #dc2626;
+        }
+        
+        .book-price-was {
+            font-size: 11.5px;
+            color: #94a3b8;
+            text-decoration: line-through;
+        }
+        
+        .book-action-btns {
+            display: grid;
+            grid-template-columns: 38px 38px 1fr;
+            gap: 6px;
+        }
+        
+        .btn-book-detail {
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #334155;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s;
+        }
+        
+        .btn-book-detail:hover {
+            background: #e2e8f0;
+        }
+        
+        .btn-book-cart {
+            border: 1px solid #93c5fd;
+            background: #eff6ff;
+            color: #165b9c;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s;
+        }
+        
+        .btn-book-cart:hover {
+            background: #dbeafe;
+        }
+        
+        .btn-book-buy {
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #165b9c, #0f467a);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 8px 10px;
+            cursor: pointer;
+            transition: background 0.18s;
+        }
+        
+        .btn-book-buy:hover {
+            background: linear-gradient(135deg, #0f467a, #092f54);
+        }
+        /* ================= MODALS: CHI TIẾT SÁCH & GIỎ HÀNG ================= */
+        
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.58);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 3200;
+        }
+        
+        .modal-backdrop.open {
+            display: flex;
+        }
+        
+        .detail-modal-box {
+            width: 100%;
+            max-width: 740px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 25px 50px rgba(15, 23, 42, 0.28);
+        }
+        
+        .modal-head-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 12px;
+            margin-bottom: 18px;
+        }
+        
+        .modal-head-row h3 {
+            font-size: 17px;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 0;
+        }
+        
+        .btn-modal-close {
+            border: none;
+            background: #f1f5f9;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 22px;
+        }
+        
+        @media (max-width: 640px) {
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .detail-cover-wrap {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        
+        .detail-cover-wrap .book-3d-cover {
+            width: 150px;
+            height: 205px;
+        }
+        
+        .detail-specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+            margin: 12px 0;
+        }
+        
+        .detail-specs-table td {
+            padding: 6px 8px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        
+        .detail-specs-table td:first-child {
+            color: #64748b;
+            width: 135px;
+            font-weight: 600;
+        }
+        
+        .detail-toc-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 12.5px;
+            color: #334155;
+            line-height: 1.55;
+            margin-bottom: 14px;
+        }
+        
+        .detail-toc-box ul {
+            margin: 6px 0 0;
+            padding-left: 18px;
+        }
+        
+        .format-selector-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        
+        .format-option-btn {
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            color: #334155;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 7px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        
+        .format-option-btn.active {
+            border-color: #165b9c;
+            background: #eff6ff;
+            color: #165b9c;
+        }
+        
+        .detail-cta-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+        
+        .btn-detail-add-cart {
+            flex: 1;
+            border: 1.5px solid #165b9c;
+            background: #eff6ff;
+            color: #165b9c;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 13.5px;
+            padding: 11px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        
+        .btn-detail-buy-now {
+            flex: 1.3;
+            border: none;
+            background: #dc2626;
+            color: #ffffff;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 13.5px;
+            padding: 11px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        /* Cart Modal */
+        
+        .cart-modal-box {
+            width: 100%;
+            max-width: 580px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 25px 50px rgba(15, 23, 42, 0.28);
+        }
+        
+        .cart-item-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .cart-item-info {
+            flex: 1;
+        }
+        
+        .cart-item-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        
+        .cart-item-sub {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 2px;
+        }
+        
+        .cart-qty-controls {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .cart-qty-controls button {
+            border: none;
+            background: #f8fafc;
+            width: 28px;
+            height: 28px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        
+        .cart-qty-controls span {
+            padding: 0 10px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        
+        .cart-form-group {
+            margin-top: 12px;
+        }
+        
+        .cart-form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 5px;
+        }
+        
+        .cart-form-group input,
+        .cart-form-group select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 9px 12px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-family: inherit;
+            font-size: 13px;
+        }
+        
+        .promo-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        
+        .promo-row input {
+            flex: 1;
+            padding: 9px 12px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-family: inherit;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+        
+        .promo-row button {
+            border: none;
+            background: #165b9c;
+            color: #ffffff;
+            font-weight: 700;
+            padding: 0 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        
+        .cart-summary-panel {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 14px;
+            margin-top: 14px;
+            font-size: 13px;
+        }
+        
+        .cart-sum-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            color: #475569;
+        }
+        
+        .cart-sum-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px dashed #cbd5e1;
+            padding-top: 8px;
+            margin-top: 8px;
+            font-weight: 800;
+            font-size: 16px;
+            color: #dc2626;
+        }
+        
+        .btn-confirm-book-order {
+            width: 100%;
+            border: none;
+            border-radius: 10px;
+            background: #16a34a;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 12px;
+            margin-top: 14px;
+            cursor: pointer;
+        }
+        
+        .btn-confirm-book-order:hover {
+            background: #15803d;
+        }
+        /* Footer đồng bộ */
+        
+        .site-footer {
+            background: #135b96;
+            color: #ffffff;
+            margin-top: 36px;
+            padding: 40px 20px 22px;
+            font-size: 13.5px;
+        }
+        
+        .footer-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 0.9fr 1.1fr 1.25fr;
+            gap: 28px;
+            padding-bottom: 28px;
+        }
+        
+        @media (max-width: 992px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .footer-col-title {
+            font-size: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin: 0 0 16px;
+        }
+        
+        .footer-contact-list,
+        .footer-link-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .footer-contact-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            line-height: 1.45;
+            color: rgba(255, 255, 255, 0.93);
+        }
+        
+        .footer-contact-list svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            margin-top: 2px;
+            stroke: #ffffff;
+            fill: none;
+            stroke-width: 1.8;
+        }
+        
+        .footer-link-list a {
+            color: rgba(255, 255, 255, 0.92);
+            text-decoration: none;
+        }
+        
+        .footer-link-list a:hover {
+            text-decoration: underline;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.35);
+            padding-top: 18px;
+            text-align: center;
+            font-size: 13px;
+        }
+        /* Toast thông báo thêm giỏ hàng */
+        
+        .book-toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: #0f172a;
+            color: #ffffff;
+            padding: 11px 20px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.3);
+            z-index: 4000;
+            opacity: 0;
+            transition: all 0.25s ease;
+        }
+        
+        .book-toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= TOP HEADER ================= -->
+    <header class="top-header">
+        <div class="header-inner">
+            <div class="header-left">
+                <a href="index2.html" class="brand-box" aria-label="Trang chủ">
+                    <img src="assets/image/Logo-DH-Khoa-Hoc-Hue-HUSC_2.webp" alt="Logo HUSC" class="brand-logo-img" onerror="if(!this.dataset.step){this.dataset.step='1';this.src='Logo-DH-Khoa-Hoc-Hue-HUSC_2.webp';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='assets/image/Logo-DH-Khoa-Hoc-Hue-HUSC.webp';}else if(this.dataset.step==='2'){this.dataset.step='3';this.src='Logo-DH-Khoa-Hoc-Hue-HUSC.webp';}"
+                    />
+                </a>
+                <div class="header-search">
+                    <input type="text" id="headerSearchInput" placeholder="Tìm nhanh giáo trình, sách ngoại ngữ, mã môn..." aria-label="Tìm kiếm sách" />
+                    <button type="button" class="search-btn" id="headerSearchBtn" aria-label="Tìm">
+                        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <nav class="header-center-nav" aria-label="Điều hướng chính">
+                <a href="index2.html" class="nav-icon-btn" data-tooltip="Trang chủ">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 7.5v10a1.5 1.5 0 01-1.5 1.5h-5v-6h-5v6h-5A1.5 1.5 0 013 20.5v-10L12 3z"/></svg>
+                </a>
+                <a href="khoa-hoc-cua-toi.html" class="nav-icon-btn" data-tooltip="Khóa học của tôi">
+                    <svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12.5v5c0 1.8 2.7 3.2 6 3.2s6-1.4 6-3.2v-5"/></svg>
+                </a>
+                <a href="thi-online.html" class="nav-icon-btn" data-tooltip="Thi online">
+                    <svg viewBox="0 0 24 24"><rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="6" width="4" height="14" rx="1"/><rect x="16" y="10" width="4" height="10" rx="1"/></svg>
+                </a>
+                <a href="don-hang.html" class="nav-icon-btn" data-tooltip="Đơn hàng đã mua">
+                    <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                </a>
+                <a href="sach-map.html" class="nav-icon-btn active" data-tooltip="Sách Map">
+                    <svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 016.5 4H18v15H6.5A2.5 2.5 0 004 21.5v-15z"/><path d="M8 4v15"/></svg>
+                </a>
+            </nav>
+
+            <div class="header-right">
+                <button type="button" class="header-cart-btn" id="openCartHeaderBtn" title="Mở giỏ hàng sách">
+                    <span>🛒 Giỏ sách</span>
+                    <span class="cart-badge-pill" id="headerCartCount">0</span>
+                </button>
+
+                <a href="don-hang.html" class="header-order-link" title="Xem đơn hàng &amp; hóa đơn đã mua">
+                    <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                    <span>Đơn hàng</span>
+                    <span class="order-count-pill" id="headerOrderCount">6</span>
+                </a>
+                <span class="divider-v"></span>
+
+                <a href="thong-tin-ca-nhan.html" class="header-user-pill" title="Thông tin tài khoản">
+                    <span class="header-avatar-circle" id="headerAvatarLetter">N</span>
+                    <span class="header-user-name" id="headerFullName">Nguyễn Ngọc Chương</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= MAIN WORKSPACE ================= -->
+    <div class="app-layout bookstore-layout">
+
+        <!-- ===== LEFT SIDEBAR ===== -->
+        <aside class="left-sidebar">
+            <div class="sidebar-group sidebar-user-box">
+                <a href="thong-tin-ca-nhan.html" class="sidebar-profile-card">
+                    <div class="sidebar-avatar-circle" id="sidebarAvatarLetter">N</div>
+                    <div class="sidebar-profile-info">
+                        <div class="sidebar-user-fullname" id="sidebarFullName">Nguyễn Ngọc Chương</div>
+                        <div class="sidebar-user-handle" id="sidebarUsername">@26t1050011</div>
+                    </div>
+                </a>
+
+                <a href="index2.html" class="side-item">
+                    <span class="side-icon blue-badge">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 7.5v10a1.5 1.5 0 01-1.5 1.5h-5v-6h-5v6h-5A1.5 1.5 0 013 20.5v-10L12 3z"/></svg>
+                    </span>
+                    <span>Trang chủ khóa học</span>
+                </a>
+
+                <a href="sach-map.html" class="side-item" style="background:#eff6ff; color:#165b9c; font-weight:700;">
+                    <span class="side-icon sky-badge">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6l9 3 9-3v12l-9 3-9-3V6z"/></svg>
+                    </span>
+                    <span>Nhà sách Giáo trình Map</span>
+                </a>
+
+                <a href="don-hang.html" class="side-item">
+                    <span class="side-icon amber-badge">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4H6z"/></svg>
+                    </span>
+                    <span>Đơn hàng &amp; Hóa đơn</span>
+                </a>
+            </div>
+
+            <div class="sidebar-divider"></div>
+
+            <!-- Danh mục Ngành học & Môn học nhanh -->
+            <div class="sidebar-group">
+                <h4 class="sidebar-heading">Danh mục Ngành &amp; Môn</h4>
+                <button type="button" class="side-item sidebar-cat-btn" data-cat="all" style="width:100%; border:none; background:transparent; cursor:pointer; text-align:left;">
+                    <span class="side-icon blue-badge">📚</span>
+                    <span>Tất cả đầu sách (24)</span>
+                </button>
+                <button type="button" class="side-item sidebar-cat-btn" data-cat="dai-cuong" style="width:100%; border:none; background:transparent; cursor:pointer; text-align:left;">
+                    <span class="side-icon coral-badge">📐</span>
+                    <span>Học phần Đại cương</span>
+                </button>
+                <button type="button" class="side-item sidebar-cat-btn" data-cat="cntt" style="width:100%; border:none; background:transparent; cursor:pointer; text-align:left;">
+                    <span class="side-icon sky-badge">💻</span>
+                    <span>Công nghệ thông tin</span>
+                </button>
+                <button type="button" class="side-item sidebar-cat-btn" data-cat="kinh-te" style="width:100%; border:none; background:transparent; cursor:pointer; text-align:left;">
+                    <span class="side-icon amber-badge">📊</span>
+                    <span>Kinh tế – Kế toán – Luật</span>
+                </button>
+                <button type="button" class="side-item sidebar-cat-btn" data-cat="y-ky-thuat" style="width:100%; border:none; background:transparent; cursor:pointer; text-align:left;">
+                    <span class="side-icon purple-badge">🔬</span>
+                    <span>Y Dược – Sinh – Kỹ thuật</span>
+                </button>
+                <button type="button" class="side-item sidebar-cat-btn" data-cat="ngoai-ngu" style="width:100%; border:none; background:transparent; cursor:pointer; text-align:left;">
+                    <span class="side-icon forum-badge">🌐</span>
+                    <span>Sách Ngoại ngữ Quốc tế</span>
+                </button>
+            </div>
+
+            <div class="sidebar-divider"></div>
+
+            <div class="sidebar-group" style="background:#f8fafc; border-radius:12px; padding:12px; font-size:12px; color:#475569;">
+                <strong style="color:#0f3c68; display:block; margin-bottom:4px;">🎁 Mã ưu đãi sinh viên</strong>
+                <div>• Nhập <strong>HUSC20</strong>: Giảm ngay 20%</div>
+                <div>• Nhập <strong>SINHVIEN</strong>: Giảm 30.000đ</div>
+                <div>• Miễn phí giao hàng cho đơn từ 300.000đ</div>
+            </div>
+        </aside>
+
+        <!-- ===== CENTER CONTENT ===== -->
+        <main class="center-content">
+            <!-- Hero Banner Nhà sách -->
+            <section class="bookstore-hero">
+                <div class="bookstore-hero-text">
+                    <span class="bookstore-hero-badge">NHÀ SÁCH ĐẠI HỌC &amp; NGOẠI NGỮ MAPSTUDY</span>
+                    <h1>GIÁO TRÌNH CHUYÊN NGÀNH • ĐẠI CƯƠNG • NGOẠI NGỮ</h1>
+                    <p>Đầy đủ giáo trình chuẩn học phần tín chỉ các ngành (CNTT, Kinh tế, Y Dược, Kỹ thuật, Luật, Sư phạm) và trọn bộ luyện thi JLPT, HSK, IELTS, TOPIK, Tiếng Đức kèm Audio &amp; Đề giải chi tiết.</p>
+                </div>
+                <div class="bookstore-hero-stats">
+                    <div class="hero-mini-stat">
+                        <strong>24+</strong>
+                        <span>Đầu sách chuẩn</span>
+                    </div>
+                    <div class="hero-mini-stat">
+                        <strong>6</strong>
+                        <span>Khối ngành học</span>
+                    </div>
+                    <div class="hero-mini-stat">
+                        <strong>-25%</strong>
+                        <span>Trợ giá SV</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Thanh công cụ tìm kiếm & lọc ngành -->
+            <section class="filter-toolbar">
+                <div class="filter-top-controls">
+                    <div class="book-search-box">
+                        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                        <input type="text" id="bookSearchInput" placeholder="Tìm theo tên sách, môn học (Giải tích, C++, JLPT N5, HSK 3, Kinh tế vi mô...) hoặc tác giả..." />
+                    </div>
+
+                    <select class="book-select-control" id="bookTypeFilter" aria-label="Loại sách">
+                        <option value="all">Tất cả hình thức sách</option>
+                        <option value="Giáo trình học phần">Giáo trình học phần</option>
+                        <option value="Sách bài tập & Đề thi">Sách bài tập &amp; Đề thi</option>
+                        <option value="Sách Ngoại ngữ + Audio">Sách Ngoại ngữ + Audio</option>
+                        <option value="Combo Trọn bộ">Combo Trọn bộ</option>
+                    </select>
+
+                    <select class="book-select-control" id="bookSortSelect" aria-label="Sắp xếp">
+                        <option value="featured">Sắp xếp: Nổi bật nhất</option>
+                        <option value="price-asc">Giá: Thấp đến Cao</option>
+                        <option value="price-desc">Giá: Cao đến Thấp</option>
+                        <option value="bestseller">Bán chạy nhất</option>
+                    </select>
+                </div>
+
+                <div class="major-filter-tabs" id="majorFilterTabs">
+                    <button type="button" class="major-tab-btn active" data-major="all">Tất cả ngành &amp; môn</button>
+                    <button type="button" class="major-tab-btn" data-major="dai-cuong">📐 Đại cương (Toán - Lý - Triết)</button>
+                    <button type="button" class="major-tab-btn" data-major="cntt">💻 Công nghệ thông tin</button>
+                    <button type="button" class="major-tab-btn" data-major="kinh-te">📊 Kinh tế – Kế toán – Luật</button>
+                    <button type="button" class="major-tab-btn" data-major="y-ky-thuat">🔬 Y Dược – Sinh – Kỹ thuật</button>
+                    <button type="button" class="major-tab-btn" data-major="ngoai-ngu">🌐 Ngoại ngữ (Nhật - Trung - Anh - Hàn - Đức)</button>
+                </div>
+            </section>
+
+            <!-- Thanh hiển thị số kết quả -->
+            <div class="results-status-bar">
+                <div id="resultsCountText">Hiển thị <strong>24</strong> đầu sách phù hợp</div>
+                <button type="button" id="openCartInlineBtn" style="border:none; background:#165b9c; color:#fff; font-weight:700; font-size:12.5px; padding:7px 14px; border-radius:8px; cursor:pointer;">
+                    🛒 Xem giỏ hàng (<span id="inlineCartCount">0</span>)
+                </button>
+            </div>
+
+            <!-- Danh sách sách -->
+            <section class="books-catalog-grid" id="booksCatalogGrid"></section>
+        </main>
+    </div>
+
+    <!-- ================= FOOTER MAPSTUDY ================= -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div>
+                    <h4 class="footer-col-title">LIÊN HỆ</h4>
+                    <ul class="footer-contact-list">
+                        <li>
+                            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 13V9l2.5 2.5L12 9v4M15 13h2"/><path d="M8 21h8M12 18v3"/></svg>
+                            <span>Mapstudy.edu.vn - Định vị tri thức - dẫn lối tư duy</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M12 21s-6-5.4-6-10a6 6 0 1112 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                            <span>LK29, KĐT Hạ Đình, phường Thanh Liệt, Hà Nội</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                            <span>info@mapstudy.vn</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2A19.8 19.8 0 013.1 5.2 2 2 0 015.1 3h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.8a2 2 0 01-.5 2.1L9 10.9a16 16 0 006.1 6.1l1.3-1.3a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg>
+                            <span>0965.625.966</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-col-title">DANH MỤC SÁCH</h4>
+                    <ul class="footer-link-list">
+                        <li><a href="#booksCatalogGrid" onclick="filterByMajor('dai-cuong')">Giáo trình Đại cương</a></li>
+                        <li><a href="#booksCatalogGrid" onclick="filterByMajor('cntt')">Sách Công nghệ thông tin</a></li>
+                        <li><a href="#booksCatalogGrid" onclick="filterByMajor('kinh-te')">Giáo trình Kinh tế – Luật</a></li>
+                        <li><a href="#booksCatalogGrid" onclick="filterByMajor('ngoai-ngu')">Sách Ngoại ngữ JLPT / HSK / IELTS</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-col-title">HỖ TRỢ SINH VIÊN</h4>
+                    <ul class="footer-link-list">
+                        <li><a href="don-hang.html">Tra cứu Đơn hàng &amp; Hóa đơn</a></li>
+                        <li><a href="index2.html">Khóa học Trực tuyến</a></li>
+                        <li><a href="thi-online.html">Luyện đề Thi Online</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-col-title">THÔNG TIN TRA CỨU</h4>
+                    <p style="margin:0 0 10px; line-height:1.5; color:rgba(255,255,255,0.93);">Công ty TNHH Đầu tư giáo dục Mapuni</p>
+                    <p style="margin:0; line-height:1.5; color:rgba(255,255,255,0.93);">Mã số thuế: 0110747161 do Sở Kế hoạch và Đầu tư TP Hà Nội cấp lần đầu ngày 12/06/2024</p>
+                </div>
+            </div>
+            <div class="footer-bottom">© Bản quyền thuộc về Mapstudy</div>
+        </div>
+    </footer>
+
+    <!-- ================= MODAL CHI TIẾT SÁCH ================= -->
+    <div class="modal-backdrop" id="bookDetailBackdrop">
+        <div class="detail-modal-box">
+            <div class="modal-head-row">
+                <h3>Chi tiết giáo trình &amp; tài liệu học phần</h3>
+                <button type="button" class="btn-modal-close" id="closeDetailModalBtn">×</button>
+            </div>
+            <div id="bookDetailContent"></div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL GIỎ HÀNG & THANH TOÁN SÁCH ================= -->
+    <div class="modal-backdrop" id="cartBackdrop">
+        <div class="cart-modal-box">
+            <div class="modal-head-row">
+                <h3>🛒 Giỏ hàng Sách &amp; Giáo trình</h3>
+                <button type="button" class="btn-modal-close" id="closeCartModalBtn">×</button>
+            </div>
+
+            <div id="cartItemsContainer"></div>
+
+            <div id="cartCheckoutSection">
+                <div class="promo-row">
+                    <input type="text" id="promoCodeInput" placeholder="Nhập mã giảm giá (VD: HUSC20, SINHVIEN)" />
+                    <button type="button" id="applyPromoBtn">Áp dụng</button>
+                </div>
+                <div id="promoStatusMsg" style="font-size:12px; margin-top:5px; color:#16a34a; font-weight:600;"></div>
+
+                <div class="cart-form-group">
+                    <label for="shippingDeliveryType">Hình thức nhận sách</label>
+                    <select id="shippingDeliveryType">
+                        <option value="Giao tận nơi toàn quốc (2-3 ngày)">Giao tận nơi toàn quốc (2-3 ngày)</option>
+                        <option value="Nhận trực tiếp tại quầy Sách Sinh viên HUSC">Nhận trực tiếp tại quầy Sách Sinh viên HUSC (Miễn phí ship)</option>
+                        <option value="Bản điện tử Ebook PDF + File nghe Audio qua Email">Bản điện tử Ebook PDF + File nghe Audio qua Email (Nhận ngay)</option>
+                    </select>
+                </div>
+
+                <div class="cart-form-group">
+                    <label for="shippingAddressInput">Địa chỉ nhận hàng / Số điện thoại liên hệ</label>
+                    <input type="text" id="shippingAddressInput" placeholder="Ví dụ: 77 Nguyễn Huệ, TP Huế - SĐT: 0912345678" required />
+                </div>
+
+                <div class="cart-form-group">
+                    <label for="bookPaymentMethod">Phương thức thanh toán</label>
+                    <select id="bookPaymentMethod">
+                        <option value="Chuyển khoản QR Ngân hàng">Chuyển khoản QR Ngân hàng</option>
+                        <option value="Thanh toán khi nhận sách (COD)">Thanh toán khi nhận sách (COD)</option>
+                        <option value="Ví điện tử MoMo / ZaloPay">Ví điện tử MoMo / ZaloPay</option>
+                    </select>
+                </div>
+
+                <div class="cart-summary-panel">
+                    <div class="cart-sum-line">
+                        <span>Tạm tính tiền sách:</span>
+                        <strong id="cartSubtotalText">0đ</strong>
+                    </div>
+                    <div class="cart-sum-line">
+                        <span>Phí vận chuyển:</span>
+                        <strong id="cartShippingText">25.000đ</strong>
+                    </div>
+                    <div class="cart-sum-line" style="color:#16a34a;">
+                        <span>Giảm giá ưu đãi:</span>
+                        <strong id="cartDiscountText">-0đ</strong>
+                    </div>
+                    <div class="cart-sum-total">
+                        <span>Tổng thanh toán:</span>
+                        <span id="cartGrandTotalText">0đ</span>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-confirm-book-order" id="confirmBookOrderBtn">
+                    ✔ Đặt mua sách &amp; Xuất hóa đơn
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="book-toast" id="bookToast">Đã thêm sách vào giỏ hàng!</div>
+
+    <script>
+        (function() {
+                // 1. Đồng bộ thông tin người dùng
+                const savedUser = localStorage.getItem("husc_logged_in_user") || "26t1050011@husc.edu.vn";
+                const handle = savedUser.includes("@") ? savedUser.split("@")[0] : savedUser;
+                const displayName = handle.toLowerCase() === "26t1050011" ? "Nguyễn Ngọc Chương" : savedUser;
+                const firstLetter = displayName.trim().charAt(0).toUpperCase() || "N";
+
+                document.getElementById("headerFullName").textContent = displayName;
+                document.getElementById("sidebarFullName").textContent = displayName;
+                document.getElementById("sidebarUsername").textContent = "@" + handle;
+                document.getElementById("headerAvatarLetter").textContent = firstLetter;
+                document.getElementById("sidebarAvatarLetter").textContent = firstLetter;
+
+                // 2. Cơ sở dữ liệu 24 đầu sách đầy đủ mọi ngành học, môn học & ngoại ngữ
+                const BOOKS_DB = [
+                    // --- KHỐI ĐẠI CƯƠNG ---
+                    {
+                        id: "BK-DC01",
+                        code: "TOAN101",
+                        major: "dai-cuong",
+                        majorLabel: "Đại cương • Toán học",
+                        type: "Giáo trình học phần",
+                        title: "Giáo trình Giải tích 1 & 2 (Kèm 300 bài tập có lời giải chi tiết)",
+                        author: "GS.TS Nguyễn Đình Trí (Chủ biên)",
+                        publisher: "NXB Giáo dục Việt Nam",
+                        pages: 412,
+                        year: 2025,
+                        rating: "4.9",
+                        sold: 1420,
+                        price: 115000,
+                        oldPrice: 150000,
+                        gradient: "linear-gradient(135deg, #1d4ed8, #1e3a8a)",
+                        shortTag: "ĐẠI CƯƠNG",
+                        desc: "Tài liệu chuẩn học phần Giải tích dành cho sinh viên khối ngành Khoa học tự nhiên, Công nghệ thông tin và Kỹ thuật.",
+                        toc: [
+                            "Chương 1: Giới hạn dãy số và hàm số một biến",
+                            "Chương 2: Phép tính vi phân và ứng dụng cực trị",
+                            "Chương 3: Tích phân bất định, tích phân xác định và suy rộng",
+                            "Chương 4: Chuỗi số, chuỗi lũy thừa và phương trình vi phân"
+                        ]
+                    }, {
+                        id: "BK-DC02",
+                        code: "TOAN102",
+                        major: "dai-cuong",
+                        majorLabel: "Đại cương • Toán học",
+                        type: "Giáo trình học phần",
+                        title: "Giáo trình Đại số tuyến tính & Hình học giải tích",
+                        author: "PGS.TS Lê Tuấn Hoa",
+                        publisher: "NXB Đại học Quốc gia",
+                        pages: 328,
+                        year: 2025,
+                        rating: "4.8",
+                        sold: 1180,
+                        price: 98000,
+                        oldPrice: 130000,
+                        gradient: "linear-gradient(135deg, #2563eb, #172554)",
+                        shortTag: "ĐẠI SỐ",
+                        desc: "Hệ thống đầy đủ lý thuyết Ma trận, Định thức, Hệ phương trình tuyến tính, Không gian vector và Ánh xạ tuyến tính.",
+                        toc: [
+                            "Chương 1: Ma trận, định thức và hạng của ma trận",
+                            "Chương 2: Hệ phương trình tuyến tính tổng quát",
+                            "Chương 3: Không gian vector và không gian Euclide",
+                            "Chương 4: Trị riêng, vector riêng và chéo hóa ma trận"
+                        ]
+                    }, {
+                        id: "BK-DC03",
+                        code: "VATLY101",
+                        major: "dai-cuong",
+                        majorLabel: "Đại cương • Vật lý",
+                        type: "Sách bài tập & Đề thi",
+                        title: "Vật lý Đại cương (Cơ - Nhiệt - Điện - Quang) & Tuyển tập đề thi",
+                        author: "Thầy Vũ Ngọc Anh & Nhóm biên soạn Mapstudy",
+                        publisher: "NXB Khoa học và Kỹ thuật",
+                        pages: 386,
+                        year: 2026,
+                        rating: "5.0",
+                        sold: 2350,
+                        price: 135000,
+                        oldPrice: 180000,
+                        gradient: "linear-gradient(135deg, #dc2626, #7f1d1d)",
+                        shortTag: "VẬT LÝ ĐC",
+                        desc: "Sách hệ thống công thức giải nhanh và 40 đề thi giữa kỳ, cuối kỳ Vật lý đại cương có video chữa từng câu.",
+                        toc: [
+                            "Phần 1: Động học và Động lực học chất điểm - vật rắn",
+                            "Phần 2: Nhiệt động lực học và Thuyết động học phân tử",
+                            "Phần 3: Trường tĩnh điện, từ trường và cảm ứng điện từ",
+                            "Phần 4: Quang học sóng và Lượng tử ánh sáng"
+                        ]
+                    }, {
+                        id: "BK-DC04",
+                        code: "TRIET101",
+                        major: "dai-cuong",
+                        majorLabel: "Đại cương • Lý luận chính trị",
+                        type: "Sách bài tập & Đề thi",
+                        title: "Sổ tay ôn thi Triết học Mác - Lênin & Kinh tế chính trị (500 câu trắc nghiệm)",
+                        author: "Bộ môn Lý luận Chính trị",
+                        publisher: "NXB Chính trị Quốc gia",
+                        pages: 264,
+                        year: 2026,
+                        rating: "4.9",
+                        sold: 1940,
+                        price: 79000,
+                        oldPrice: 105000,
+                        gradient: "linear-gradient(135deg, #b91c1c, #450a0a)",
+                        shortTag: "LÝ LUẬN CT",
+                        desc: "Tóm tắt sơ đồ tư duy trọng tâm thi kết thúc học phần Triết học Mác - Lênin và Kinh tế chính trị kèm ngân hàng đề.",
+                        toc: [
+                            "Phần 1: Chủ nghĩa duy vật biện chứng & Phép biện chứng duy vật",
+                            "Phần 2: Chủ nghĩa duy vật lịch sử",
+                            "Phần 3: Hàng hóa, thị trường và quy luật giá trị thặng dư",
+                            "Phần 4: 500 câu hỏi trắc nghiệm & câu hỏi tự luận mẫu"
+                        ]
+                    },
+
+                    // --- KHỐI CÔNG NGHỆ THÔNG TIN ---
+                    {
+                        id: "BK-IT01",
+                        code: "CNTT101",
+                        major: "cntt",
+                        majorLabel: "Công nghệ thông tin",
+                        type: "Giáo trình học phần",
+                        title: "Kỹ thuật Lập trình C / C++ Cơ bản & Nâng cao (Chuẩn tín chỉ CNTT)",
+                        author: "TS. Trần Văn Hùng & ThS. Lê Minh",
+                        publisher: "NXB Thông tin và Truyền thông",
+                        pages: 390,
+                        year: 2026,
+                        rating: "4.9",
+                        sold: 1680,
+                        price: 145000,
+                        oldPrice: 190000,
+                        gradient: "linear-gradient(135deg, #0284c7, #0c4a6e)",
+                        shortTag: "LẬP TRÌNH C++",
+                        desc: "Giáo trình thực hành lập trình C/C++ từ con số 0: Con trỏ, cấp phát động, Struct, File và Lập trình hướng đối tượng OOP.",
+                        toc: [
+                            "Chương 1: Kiểu dữ liệu, cấu trúc rẽ nhánh và vòng lặp",
+                            "Chương 2: Hàm, đệ quy, mảng 1 chiều và mảng 2 chiều",
+                            "Chương 3: Con trỏ, chuỗi ký tự và cấp phát bộ nhớ động",
+                            "Chương 4: Kiểu cấu trúc Struct, xử lý tệp tin và OOP cơ bản"
+                        ]
+                    }, {
+                        id: "BK-IT02",
+                        code: "CNTT202",
+                        major: "cntt",
+                        majorLabel: "Công nghệ thông tin",
+                        type: "Giáo trình học phần",
+                        title: "Cấu trúc Dữ liệu & Giải thuật (Data Structures & Algorithms)",
+                        author: "PGS.TS Đỗ Xuân Lôi",
+                        publisher: "NXB Đại học Quốc gia",
+                        pages: 440,
+                        year: 2025,
+                        rating: "5.0",
+                        sold: 1520,
+                        price: 165000,
+                        oldPrice: 210000,
+                        gradient: "linear-gradient(135deg, #0369a1, #082f49)",
+                        shortTag: "CTDL & GT",
+                        desc: "Phân tích độ phức tạp thuật toán, Danh sách liên kết, Ngăn xếp, Hàng đợi, Cây nhị phân tìm kiếm, Bảng băm và Đồ thị.",
+                        toc: [
+                            "Chương 1: Đánh giá độ phức tạp thuật toán Big-O",
+                            "Chương 2: Danh sách liên kết đơn, đôi, Stack và Queue",
+                            "Chương 3: Cây nhị phân, cây AVL và cây tìm kiếm",
+                            "Chương 4: Các thuật toán sắp xếp, tìm kiếm và duyệt đồ thị BFS/DFS"
+                        ]
+                    }, {
+                        id: "BK-IT03",
+                        code: "CNTT205",
+                        major: "cntt",
+                        majorLabel: "Công nghệ thông tin",
+                        type: "Giáo trình học phần",
+                        title: "Hệ Quản trị Cơ sở Dữ liệu & Thực hành SQL Server / MySQL",
+                        author: "TS. Phạm Quốc Dũng",
+                        publisher: "NXB Khoa học và Kỹ thuật",
+                        pages: 356,
+                        year: 2026,
+                        rating: "4.8",
+                        sold: 1120,
+                        price: 138000,
+                        oldPrice: 175000,
+                        gradient: "linear-gradient(135deg, #0d9488, #115e59)",
+                        shortTag: "CƠ SỞ DỮ LIỆU",
+                        desc: "Thiết kế mô hình thực thể liên kết ERD, chuẩn hóa dữ liệu 1NF-3NF, đại số quan hệ và truy vấn SQL nâng cao.",
+                        toc: [
+                            "Chương 1: Mô hình dữ liệu quan hệ và Đại số quan hệ",
+                            "Chương 2: Thiết kế CSDL với sơ đồ thực thể kết hợp ERD",
+                            "Chương 3: Ngôn ngữ truy vấn SQL (DDL, DML, DCL, Trigger, View)",
+                            "Chương 4: Các dạng chuẩn hóa dữ liệu và tối ưu truy vấn"
+                        ]
+                    }, {
+                        id: "BK-IT04",
+                        code: "CNTT308",
+                        major: "cntt",
+                        majorLabel: "Công nghệ thông tin • AI",
+                        type: "Combo Trọn bộ",
+                        title: "Combo Lập trình Python, Trí tuệ nhân tạo & Học máy (Machine Learning)",
+                        author: "TS. Nguyễn Hoàng Nam",
+                        publisher: "NXB Thế Giới",
+                        pages: 520,
+                        year: 2026,
+                        rating: "4.9",
+                        sold: 980,
+                        price: 245000,
+                        oldPrice: 320000,
+                        gradient: "linear-gradient(135deg, #4f46e5, #1e1b4b)",
+                        shortTag: "PYTHON & AI",
+                        desc: "Trọn bộ 2 cuốn phục vụ đồ án môn học Trí tuệ nhân tạo, Phân tích dữ liệu với Pandas, NumPy và Scikit-Learn.",
+                        toc: [
+                            "Cuốn 1: Lập trình Python từ cơ bản đến xử lý dữ liệu lớn",
+                            "Cuốn 2: Thuật toán tìm kiếm AI, Hồi quy, Phân lớp và Mạng nơ-ron",
+                            "Tặng kèm: Kho mã nguồn Jupyter Notebook thực hành"
+                        ]
+                    },
+
+                    // --- KHỐI KINH TẾ - KẾ TOÁN - LUẬT ---
+                    {
+                        id: "BK-KT01",
+                        code: "KTE101",
+                        major: "kinh-te",
+                        majorLabel: "Kinh tế • Quản trị",
+                        type: "Giáo trình học phần",
+                        title: "Giáo trình Kinh tế học Vi mô & Vĩ mô (Kèm Sách bài tập giải chi tiết)",
+                        author: "GS.TS Nguyễn Văn Công",
+                        publisher: "NXB Đại học Kinh tế Quốc dân",
+                        pages: 468,
+                        year: 2025,
+                        rating: "4.9",
+                        sold: 1750,
+                        price: 155000,
+                        oldPrice: 200000,
+                        gradient: "linear-gradient(135deg, #d97706, #78350f)",
+                        shortTag: "KINH TẾ HỌC",
+                        desc: "Giáo trình nền tảng cho toàn bộ sinh viên khối ngành Kinh tế, Quản trị kinh doanh, Tài chính - Ngân hàng và Thương mại điện tử.",
+                        toc: [
+                            "Phần 1: Cung - Cầu, độ co giãn và lý thuyết hành vi người tiêu dùng",
+                            "Phần 2: Cấu trúc thị trường cạnh tranh hoàn hảo và độc quyền",
+                            "Phần 3: Đo lường sản lượng quốc gia GDP, lạm phát và thất nghiệp",
+                            "Phần 4: Chính sách tài khóa, chính sách tiền tệ và mô hình IS-LM"
+                        ]
+                    }, {
+                        id: "BK-KT02",
+                        code: "KTO105",
+                        major: "kinh-te",
+                        majorLabel: "Kế toán • Tài chính",
+                        type: "Giáo trình học phần",
+                        title: "Nguyên lý Kế toán & Hệ thống Tài khoản Kế toán Doanh nghiệp (Thông tư 200)",
+                        author: "PGS.TS Đặng Thị Loan",
+                        publisher: "NXB Tài chính",
+                        pages: 372,
+                        year: 2026,
+                        rating: "4.8",
+                        sold: 1340,
+                        price: 128000,
+                        oldPrice: 165000,
+                        gradient: "linear-gradient(135deg, #b45309, #451a03)",
+                        shortTag: "KẾ TOÁN",
+                        desc: "Hướng dẫn hạch toán định khoản các nghiệp vụ kinh tế phát sinh, lập bảng cân đối kế toán và báo cáo kết quả kinh doanh.",
+                        toc: [
+                            "Chương 1: Bản chất, đối tượng và phương pháp chứng từ kế toán",
+                            "Chương 2: Hệ thống tài khoản kế toán và ghi sổ kép",
+                            "Chương 3: Kế toán các quá trình kinh doanh chủ yếu",
+                            "Chương 4: Hệ thống Báo cáo tài chính doanh nghiệp"
+                        ]
+                    }, {
+                        id: "BK-KT03",
+                        code: "LUAT101",
+                        major: "kinh-te",
+                        majorLabel: "Luật • Hành chính",
+                        type: "Sách bài tập & Đề thi",
+                        title: "Pháp luật Đại cương & Tuyển tập tình huống Luật Dân sự - Kinh tế",
+                        author: "TS. Lê Minh Tâm",
+                        publisher: "NXB Tư pháp",
+                        pages: 310,
+                        year: 2026,
+                        rating: "4.9",
+                        sold: 1610,
+                        price: 95000,
+                        oldPrice: 125000,
+                        gradient: "linear-gradient(135deg, #991b1b, #450a0a)",
+                        shortTag: "PHÁP LUẬT ĐC",
+                        desc: "Tổng hợp kiến thức Nhà nước và Pháp luật, Hiến pháp, Luật Dân sự, Luật Hình sự, Luật Lao động và 80 bài tập tình huống có đáp án.",
+                        toc: [
+                            "Chương 1: Nguồn gốc, bản chất của Nhà nước và Pháp luật",
+                            "Chương 2: Quy phạm pháp luật, quan hệ pháp luật và vi phạm pháp luật",
+                            "Chương 3: Nội dung cơ bản của các ngành luật trong hệ thống pháp luật VN",
+                            "Chương 4: 80 bài tập tình huống chia thừa kế, hợp đồng và trắc nghiệm ôn thi"
+                        ]
+                    }, {
+                        id: "BK-KT04",
+                        code: "QTR204",
+                        major: "kinh-te",
+                        majorLabel: "Quản trị • Marketing",
+                        type: "Giáo trình học phần",
+                        title: "Quản trị Học & Nguyên lý Marketing Hiện đại (Case Study Thực tế)",
+                        author: "PGS.TS Trương Đình Chiến",
+                        publisher: "NXB Đại học Kinh tế Quốc dân",
+                        pages: 405,
+                        year: 2025,
+                        rating: "4.8",
+                        sold: 890,
+                        price: 142000,
+                        oldPrice: 185000,
+                        gradient: "linear-gradient(135deg, #ea580c, #7c2d12)",
+                        shortTag: "MARKETING",
+                        desc: "Phân tích chiến lược 4P/7P, nghiên cứu hành vi khách hàng, phân khúc thị trường và quản trị vận hành doanh nghiệp.",
+                        toc: [
+                            "Chương 1: Tổng quan về quản trị và môi trường kinh doanh",
+                            "Chương 2: Chức năng hoạch định, tổ chức, lãnh đạo và kiểm soát",
+                            "Chương 3: Phân đoạn thị trường, lựa chọn thị trường mục tiêu STP",
+                            "Chương 4: Chiến lược sản phẩm, giá, phân phối và xúc tiến hỗn hợp"
+                        ]
+                    },
+
+                    // --- KHỐI Y DƯỢC - SINH - KỸ THUẬT ---
+                    {
+                        id: "BK-YK01",
+                        code: "YDUOC101",
+                        major: "y-ky-thuat",
+                        majorLabel: "Y Dược • Điều dưỡng",
+                        type: "Giáo trình học phần",
+                        title: "Atlas Giải phẫu Người & Sinh lý học Y khoa (In màu chất lượng cao)",
+                        author: "GS.TS Nguyễn Quang Quyền",
+                        publisher: "NXB Y học",
+                        pages: 495,
+                        year: 2026,
+                        rating: "5.0",
+                        sold: 1290,
+                        price: 260000,
+                        oldPrice: 340000,
+                        gradient: "linear-gradient(135deg, #059669, #064e3b)",
+                        shortTag: "Y DƯỢC",
+                        desc: "Tài liệu gối đầu giường cho sinh viên Y đa khoa, Dược học, Răng Hàm Mặt và Kỹ thuật xét nghiệm y học.",
+                        toc: [
+                            "Phần 1: Hệ xương, khớp và hệ cơ toàn thân",
+                            "Phần 2: Hệ tuần hoàn, hô hấp, tiêu hóa và tiết niệu",
+                            "Phần 3: Hệ thần kinh trung ương, thần kinh ngoại biên và giác quan",
+                            "Phần 4: Bảng thuật ngữ giải phẫu Việt - Anh - Latinh"
+                        ]
+                    }, {
+                        id: "BK-YK02",
+                        code: "HOA103",
+                        major: "y-ky-thuat",
+                        majorLabel: "Hóa học • Sinh học • Dược",
+                        type: "Giáo trình học phần",
+                        title: "Hóa học Đại cương, Hóa Phân tích & Hóa Sinh Học",
+                        author: "PGS.TS Đào Đình Thức",
+                        publisher: "NXB Khoa học và Kỹ thuật",
+                        pages: 380,
+                        year: 2025,
+                        rating: "4.8",
+                        sold: 960,
+                        price: 132000,
+                        oldPrice: 170000,
+                        gradient: "linear-gradient(135deg, #047857, #022c22)",
+                        shortTag: "HÓA - SINH",
+                        desc: "Cấu tạo nguyên tử, nhiệt động hóa học, cân bằng dung dịch điện ly, chuẩn độ thể tích và chuyển hóa chất trong cơ thể.",
+                        toc: [
+                            "Chương 1: Nhiệt hóa học và Động hóa học",
+                            "Chương 2: Dung dịch điện ly, pH và tích số tan",
+                            "Chương 3: Phương pháp phân tích thể tích và trắc quang",
+                            "Chương 4: Cấu trúc và chuyển hóa Glucid, Lipid, Protid"
+                        ]
+                    }, {
+                        id: "BK-YK03",
+                        code: "KTH201",
+                        major: "y-ky-thuat",
+                        majorLabel: "Kỹ thuật • Cơ khí • Xây dựng",
+                        type: "Giáo trình học phần",
+                        title: "Cơ học Kỹ thuật & Sức bền Vật liệu (Kèm hướng dẫn giải đồ án)",
+                        author: "GS.TS Đỗ Sanh",
+                        publisher: "NXB Giáo dục Việt Nam",
+                        pages: 364,
+                        year: 2025,
+                        rating: "4.8",
+                        sold: 840,
+                        price: 125000,
+                        oldPrice: 160000,
+                        gradient: "linear-gradient(135deg, #475569, #0f172a)",
+                        shortTag: "KỸ THUẬT",
+                        desc: "Tĩnh học, động học, động lực học cơ hệ và tính toán kéo nén đúng tâm, uốn ngang phẳng, xoắn thuần túy thanh.",
+                        toc: [
+                            "Chương 1: Hệ lực phẳng, cân bằng vật rắn và ma sát",
+                            "Chương 2: Kéo nén đúng tâm và đặc trưng hình học mặt cắt ngang",
+                            "Chương 3: Xoắn thuần túy thanh tròn và Uốn ngang phẳng",
+                            "Chương 4: Trạng thái ứng suất và các thuyết bền"
+                        ]
+                    }, {
+                        id: "BK-YK04",
+                        code: "DIEN204",
+                        major: "y-ky-thuat",
+                        majorLabel: "Điện • Điện tử • Tự động hóa",
+                        type: "Giáo trình học phần",
+                        title: "Kỹ thuật Điện – Điện tử Cơ bản & Vi điều khiển Arduino / STM32",
+                        author: "TS. Hoàng Minh Sơn",
+                        publisher: "NXB Bách Khoa Hà Nội",
+                        pages: 348,
+                        year: 2026,
+                        rating: "4.9",
+                        sold: 915,
+                        price: 148000,
+                        oldPrice: 190000,
+                        gradient: "linear-gradient(135deg, #2563eb, #1e1b4b)",
+                        shortTag: "ĐIỆN TỬ",
+                        desc: "Mạch điện xoay chiều 1 pha & 3 pha, linh kiện bán dẫn, mạch khuếch đại thuật toán và lập trình nhúng cơ bản.",
+                        toc: [
+                            "Chương 1: Các phương pháp phân tích mạch điện tuyến tính",
+                            "Chương 2: Mạch điện xoay chiều hình sin một pha và ba pha",
+                            "Chương 3: Diode, Transistor BJT, MOSFET và Op-Amp",
+                            "Chương 4: Thực hành lập trình vi điều khiển và cảm biến"
+                        ]
+                    },
+
+                    // --- KHỐI SÁCH NGOẠI NGỮ QUỐC TẾ (NHẬT - TRUNG - ANH - HÀN - ĐỨC) ---
+                    {
+                        id: "BK-NN01",
+                        code: "JLPT-N5N4",
+                        major: "ngoai-ngu",
+                        majorLabel: "Ngoại ngữ • Tiếng Nhật JLPT",
+                        type: "Combo Trọn bộ",
+                        title: "Combo Trọn bộ Minna no Nihongo I & II (Sơ cấp N5 - N4) Bản dịch & Giải thích",
+                        author: "3A Corporation & Sensei Trần Minh Nhật",
+                        publisher: "NXB Trẻ",
+                        pages: 680,
+                        year: 2026,
+                        rating: "5.0",
+                        sold: 3120,
+                        price: 295000,
+                        oldPrice: 390000,
+                        gradient: "linear-gradient(135deg, #ef4444, #991b1b)",
+                        shortTag: "JLPT N5-N4",
+                        desc: "Trọn bộ 4 cuốn (Quyển chính 1-2 + Bản dịch ngữ pháp 1-2) kèm mã QR tải toàn bộ file nghe Audio chuẩn giọng Tokyo.",
+                        toc: [
+                            "Bài 1 - Bài 25: Toàn bộ từ vựng, mẫu câu, hội thoại và bài tập N5",
+                            "Bài 26 - Bài 50: Ngữ pháp thể khả năng, bị động, sai khiến, kính ngữ N4",
+                            "Phụ lục: Bảng 512 chữ Kanji sơ cấp và 10 đề thi thử JLPT"
+                        ]
+                    }, {
+                        id: "BK-NN02",
+                        code: "JLPT-N3",
+                        major: "ngoai-ngu",
+                        majorLabel: "Ngoại ngữ • Tiếng Nhật JLPT",
+                        type: "Sách Ngoại ngữ + Audio",
+                        title: "Combo Shinkanzen Master JLPT N3 (Ngữ pháp - Từ vựng - Đọc hiểu - Nghe hiểu)",
+                        author: "Sensei Trần Minh Nhật hiệu đính",
+                        publisher: "NXB Đại học Quốc gia",
+                        pages: 610,
+                        year: 2026,
+                        rating: "4.9",
+                        sold: 1890,
+                        price: 340000,
+                        oldPrice: 440000,
+                        gradient: "linear-gradient(135deg, #2563eb, #1e3a8a)",
+                        shortTag: "JLPT N3",
+                        desc: "Bộ giáo trình luyện thi JLPT N3 kinh điển giúp học viên đạt điểm tối đa phần Ngữ pháp và Đọc hiểu trung cấp.",
+                        toc: [
+                            "Cuốn 1: Ngữ pháp N3 phân theo chức năng và sắc thái",
+                            "Cuốn 2: Từ vựng N3 theo chủ đề đời sống - công sở",
+                            "Cuốn 3 & 4: Chiến thuật Đọc hiểu trung/trường văn & Nghe hiểu + Audio"
+                        ]
+                    }, {
+                        id: "BK-NN03",
+                        code: "HSK-123",
+                        major: "ngoai-ngu",
+                        majorLabel: "Ngoại ngữ • Tiếng Trung HSK",
+                        type: "Combo Trọn bộ",
+                        title: "Combo Giáo trình Chuẩn HSK 1 - HSK 2 - HSK 3 (Sách bài học + Sách bài tập + Audio)",
+                        author: "Khương Lệ Bình & Lão sư Vương Hạo",
+                        publisher: "NXB Tổng hợp TP.HCM",
+                        pages: 640,
+                        year: 2026,
+                        rating: "5.0",
+                        sold: 2740,
+                        price: 325000,
+                        oldPrice: 420000,
+                        gradient: "linear-gradient(135deg, #059669, #064e3b)",
+                        shortTag: "HSK 1-3",
+                        desc: "Bộ giáo trình chính thức của Hanban bám sát 100% cấu trúc đề thi HSK quốc tế và chuẩn đầu ra đại học.",
+                        toc: [
+                            "HSK 1 & 2: Hệ thống ngữ âm Pinyin, quy tắc viết nét chữ Hán và 300 từ vựng",
+                            "HSK 3: 600 từ vựng, cấu trúc câu phức và luyện phản xạ khẩu ngữ HSKK",
+                            "Kèm theo: File nghe MP3 chuẩn Bắc Kinh và đáp án giải thích"
+                        ]
+                    }, {
+                        id: "BK-NN04",
+                        code: "HSK-4",
+                        major: "ngoai-ngu",
+                        majorLabel: "Ngoại ngữ • Tiếng Trung HSK",
+                        type: "Sách Ngoại ngữ + Audio",
+                        title: "Giáo trình Chuẩn HSK 4 (Tập 1 & Tập 2) + Bộ 15 Đề thi thật HSK 4",
+                        author: "Lão sư Vương Hạo biên soạn",
+                        publisher: "NXB Đại học Sư phạm",
+                        pages: 520,
+                        year: 2026,
+                        rating: "4.9",
+                        sold: 1640,
+                        price: 280000,
+                        oldPrice: 360000,
+                        gradient: "linear-gradient(135deg, #0d9488, #115e59)",
+                        shortTag: "HSK 4",
+                        desc: "Chinh phục 1.200 từ vựng HSK 4, phân biệt từ gần nghĩa và luyện kỹ năng sắp xếp câu, viết đoạn văn đạt điểm cao.",
+                        toc: [
+                            "20 chủ đề giao tiếp và văn hóa Trung Quốc hiện đại",
+                            "Phân tích 120 cặp từ dễ nhầm lẫn trong đề thi HSK 4",
+                            "15 đề thi thử chuẩn thời gian thực kèm file nghe và transcript"
+                        ]
+                    }, {
+                        id: "BK-NN05",
+                        code: "IELTS-CAM",
+                        major: "ngoai-ngu",
+                        majorLabel: "Ngoại ngữ • Tiếng Anh IELTS",
+                        type: "Combo Trọn bộ",
+                        title: "Trọn bộ Cambridge IELTS 15 - 19 Academic (Kèm Giải chi tiết & Audio)",
+                        author: "Cambridge University Press & Thầy Hoàng Lân",
+                        publisher: "NXB Thế Giới",
+                        pages: 720,
+                        year: 2026,
+                        rating: "5.0",
+                        sold: 3450,
+                        price: 360000,
+                        oldPrice: 480000,
+                        gradient: "linear-gradient(135deg, #4f46e5, #1e1b4b)",
+                        shortTag: "IELTS 15-19",
+                        desc: "Bộ đề thi thật chuẩn nhất từ Đại học Cambridge kèm sách giải thích từ vựng Reading/Listening và bài mẫu Writing Band 8.0+.",
+                        toc: [
+                            "20 bài Test đầy đủ 4 kỹ năng Listening, Reading, Writing, Speaking",
+                            "Giải thích chi tiết từ khóa paraphrase trong bài đọc Academic",
+                            "Bài mẫu Writing Task 1 & Task 2 band 8.0+ cho từng đề"
+                        ]
+                    }, {
+                        id: "BK-NN06",
+                        code: "VSTEP-B1B2",
+                        major: "ngoai-ngu",
+                        majorLabel: "Ngoại ngữ • VSTEP B1-B2",
+                        type: "Sách Ngoại ngữ + Audio",
+                        title: "Cẩm nang Luyện thi Chuẩn đầu ra Tiếng Anh VSTEP B1 - B2 (4 Kỹ năng)",
+                        author: "Thầy Hoàng Lân (8.5 IELTS)",
+                        publisher: "NXB Đại học Quốc gia",
+                        pages: 340,
+                        year: 2026,
+                        rating: "4.9",
+                        sold: 2280,
+                        price: 165000,
+                        oldPrice: 220000,
+                        gradient: "linear-gradient(135deg, #6d28d9, #2e1065)",
+                        shortTag: "VSTEP B1-B2",
+                        desc: "Chuyên biệt cho sinh viên cần chứng chỉ B1/B2 xét tốt nghiệp đại học: Khung viết thư, viết luận và bộ trả lời Speaking 3 phần.",
+                        toc: [
+                            "Phần 1: Chiến thuật làm bài Listening & Reading VSTEP",
+                            "Phần 2: 20 khung mẫu Writing Email/Letter và Essay B1-B2",
+                            "Phần 3: 30 chủ đề Speaking Part 1, 2, 3 kèm Audio luyện phát âm"
+                        ]
+                    }, {
+                        id: "BK-NN07",
+                        code: "TOPIK-12",
+                        major: "ngoai-ngu",
+                        majorLabel: "Ngoại ngữ • Tiếng Hàn TOPIK",
+                        type: "Combo Trọn bộ",
+                        title: "Combo Giáo trình Tiếng Hàn Tổng hợp Sơ cấp 1 - 2 & Luyện thi TOPIK I",
+                        author: "Thầy Park Ji-hoon & Nhóm giảng viên Hàn ngữ",
+                        publisher: "NXB Đại học Quốc gia",
+                        pages: 560,
+                        year: 2026,
+                        rating: "4.9",
+                        sold: 1410,
+                        price: 275000,
+                        oldPrice: 350000,
+                        gradient: "linear-gradient(135deg, #0284c7, #0c4a6e)",
+                        shortTag: "TOPIK I",
+                        desc: "Giáo trình chuẩn dành cho người Việt học tiếng Hàn từ bảng chữ cái Hangul đến đạt chứng chỉ TOPIK cấp 2.",
+                        toc: [
+                            "Quyển 1 & 2: 30 bài học từ vựng, ngữ pháp, nghe - nói - đọc - viết",
+                            "Sách bài tập thực hành và 8 đề thi TOPIK I kèm Audio"
+                        ]
+                    }, {
+                        id: "BK-NN08",
+                        code: "GER-A1B1",
+                        major: "ngoai-ngu",
+                        majorLabel: "Ngoại ngữ • Tiếng Đức",
+                        type: "Combo Trọn bộ",
+                        title: "Combo Giáo trình Tiếng Đức Menschen A1 - A2 - B1 (Chuẩn Goethe & Du học nghề)",
+                        author: "Hueber Verlag & Cô Anna Müller",
+                        publisher: "NXB Ngoại ngữ",
+                        pages: 620,
+                        year: 2026,
+                        rating: "4.9",
+                        sold: 950,
+                        price: 380000,
+                        oldPrice: 490000,
+                        gradient: "linear-gradient(135deg, #d97706, #78350f)",
+                        shortTag: "TIẾNG ĐỨC",
+                        desc: "Trọn bộ giáo trình học tiếng Đức giao tiếp chuẩn châu Âu CEFR kèm đĩa nghe, từ điển hình ảnh và đề thi thử Goethe B1.",
+                        toc: [
+                            "Trình độ A1 & A2: Phát âm chuẩn Đức, chia động từ, giống danh từ và giao tiếp đời sống",
+                            "Trình độ B1: Ngữ pháp nâng cao, viết thư trang trọng và luyện 4 kỹ năng thi Goethe/TELC"
+                        ]
+                    }
+                ];
+
+                // 3. State quản lý lọc & Giỏ hàng
+                let currentMajor = "all";
+                let currentType = "all";
+                let currentSearch = "";
+                let currentSort = "featured";
+                let cart = JSON.parse(localStorage.getItem("husc_book_cart") || "[]");
+                let appliedDiscount = {
+                    code: "",
+                    amount: 0,
+                    percent: 0
+                };
+
+                function formatVND(num) {
+                    return Number(num || 0).toLocaleString("vi-VN") + "đ";
+                }
+
+                function showToast(msg) {
+                    const toast = document.getElementById("bookToast");
+                    toast.textContent = msg;
+                    toast.classList.add("show");
+                    clearTimeout(window._toastTimer);
+                    window._toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+                }
+
+                function saveCart() {
+                    localStorage.setItem("husc_book_cart", JSON.stringify(cart));
+                    updateCartCounters();
+                }
+
+                function updateCartCounters() {
+                    const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+                    document.getElementById("headerCartCount").textContent = totalQty;
+                    document.getElementById("inlineCartCount").textContent = totalQty;
+
+                    let extraOrders = 0;
+                    try {
+                        extraOrders = JSON.parse(localStorage.getItem("husc_orders") || "[]").length;
+                    } catch (e) {}
+                    document.getElementById("headerOrderCount").textContent = 6 + extraOrders;
+                }
+
+                // 4. Render Danh sách Sách
+                function renderBooks() {
+                    const grid = document.getElementById("booksCatalogGrid");
+                    const q = currentSearch.trim().toLowerCase();
+
+                    let filtered = BOOKS_DB.filter(b => {
+                        const matchMajor = currentMajor === "all" || b.major === currentMajor;
+                        const matchType = currentType === "all" || b.type === currentType;
+                        const matchSearch = !q ||
+                            b.title.toLowerCase().includes(q) ||
+                            b.majorLabel.toLowerCase().includes(q) ||
+                            b.author.toLowerCase().includes(q) ||
+                            b.code.toLowerCase().includes(q);
+                        return matchMajor && matchType && matchSearch;
+                    });
+
+                    if (currentSort === "price-asc") {
+                        filtered.sort((a, b) => a.price - b.price);
+                    } else if (currentSort === "price-desc") {
+                        filtered.sort((a, b) => b.price - a.price);
+                    } else if (currentSort === "bestseller") {
+                        filtered.sort((a, b) => b.sold - a.sold);
+                    }
+
+                    document.getElementById("resultsCountText").innerHTML =
+                        `Hiển thị <strong>${filtered.length}</strong> đầu sách giáo trình &amp; tài liệu phù hợp`;
+
+                    if (filtered.length === 0) {
+                        grid.innerHTML = `
+                        <div style="grid-column:1/-1; background:#fff; border-radius:14px; padding:36px; text-align:center; color:#64748b;">
+                            <div style="font-size:32px; margin-bottom:8px;">🔍</div>
+                            <strong>Không tìm thấy đầu sách phù hợp với từ khóa của bạn.</strong>
+                            <p style="margin:6px 0 0; font-size:13px;">Hãy thử tìm với tên môn học khác như "Giải tích", "C++", "Kinh tế", "JLPT", "HSK" hoặc "IELTS".</p>
+                        </div>
+                    `;
+                        return;
+                    }
+
+                    grid.innerHTML = filtered.map(book => {
+                        const discountPct = Math.round((1 - book.price / book.oldPrice) * 100);
+                        return `
+                        <article class="book-item-card">
+                            <div class="book-cover-stage" onclick="openBookDetail('${book.id}')">
+                                <span class="book-code-badge">${book.code}</span>
+                                <span class="book-discount-badge">-${discountPct}%</span>
+                                <div class="book-3d-cover" style="background:${book.gradient};">
+                                    <span class="b3d-top-tag">${book.shortTag}</span>
+                                    <div class="b3d-title">${book.title}</div>
+                                    <div class="b3d-footer">MAPSTUDY BOOK • ${book.year}</div>
+                                </div>
+                            </div>
+
+                            <div class="book-card-info">
+                                <div>
+                                    <span class="book-major-pill">${book.majorLabel}</span>
+                                    <h3 class="book-card-title" onclick="openBookDetail('${book.id}')">${book.title}</h3>
+                                    <div class="book-card-author">Tác giả: ${book.author}</div>
+                                    <div class="book-rating-row">
+                                        <span class="book-stars">★ ${book.rating}</span>
+                                        <span>Đã bán ${book.sold.toLocaleString("vi-VN")}</span>
+                                    </div>
+                                </div>
+
+                                <div class="book-card-bottom">
+                                    <div class="book-price-line">
+                                        <span class="book-price-now">${formatVND(book.price)}</span>
+                                        <span class="book-price-was">${formatVND(book.oldPrice)}</span>
+                                    </div>
+                                    <div class="book-action-btns">
+                                        <button type="button" class="btn-book-detail" title="Xem chi tiết mục lục sách" onclick="openBookDetail('${book.id}')">👁</button>
+                                        <button type="button" class="btn-book-cart" title="Thêm vào giỏ sách" onclick="addToCart('${book.id}', 'Sách giấy bìa mềm', 0)">🛒</button>
+                                        <button type="button" class="btn-book-buy" onclick="buyBookNow('${book.id}')">Mua ngay</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                    }).join("");
+                }
+
+                // 5. Mở Modal Chi tiết Sách
+                window.openBookDetail = function(bookId) {
+                        const book = BOOKS_DB.find(b => b.id === bookId);
+                        if (!book) return;
+
+                        let selectedFormat = "Sách giấy bìa mềm";
+                        let extraFormatPrice = 0;
+
+                        const container = document.getElementById("bookDetailContent");
+                        container.innerHTML = `
+                    <div class="detail-grid">
+                        <div class="detail-cover-wrap">
+                            <div class="book-3d-cover" style="background:${book.gradient};">
+                                <span class="b3d-top-tag">${book.shortTag}</span>
+                                <div class="b3d-title">${book.title}</div>
+                                <div class="b3d-footer">MAPSTUDY BOOK • ${book.year}</div>
+                            </div>
+                            <span style="font-size:12px; font-weight:700; color:#16a34a;">✔ Còn hàng - Giao nhanh</span>
+                        </div>
+
+                        <div>
+                            <span class="book-major-pill">${book.majorLabel} • ${book.type}</span>
+                            <h2 style="font-size:18px; font-weight:800; color:#0f172a; margin:4px 0 8px; line-height:1.35;">${book.title}</h2>
+                            <p style="font-size:13px; color:#475569; line-height:1.55; margin:0 0 10px;">${book.desc}</p>
+
+                            <table class="detail-specs-table">
+                                <tr><td>Mã học phần / Sách:</td><td><strong>${book.code}</strong></td></tr>
+                                <tr><td>Tác giả / Biên soạn:</td><td>${book.author}</td></tr>
+                                <tr><td>Nhà xuất bản:</td><td>${book.publisher} (${book.year})</td></tr>
+                                <tr><td>Số trang:</td><td>${book.pages} trang • Khổ 19 x 27 cm</td></tr>
+                            </table>
+
+                            <div class="detail-toc-box">
+                                <strong>📑 Nội dung &amp; Mục lục trọng tâm:</strong>
+                                <ul>
+                                    ${book.toc.map(line => `<li>${line}</li>`).join("")}
+                                </ul>
+                            </div>
+
+                            <div style="font-size:12.5px; font-weight:700; color:#334155; margin-bottom:6px;">Chọn phiên bản sách:</div>
+                            <div class="format-selector-row" id="detailFormatRow">
+                                <button type="button" class="format-option-btn active" data-fmt="Sách giấy bìa mềm" data-extra="0">
+                                    Sách giấy bìa mềm (${formatVND(book.price)})
+                                </button>
+                                <button type="button" class="format-option-btn" data-fmt="Combo Sách giấy + Ebook & Audio giải đề" data-extra="35000">
+                                    Combo Sách giấy + Ebook &amp; Audio (+35.000đ)
+                                </button>
+                            </div>
+
+                            <div style="display:flex; align-items:baseline; gap:10px; margin-top:8px;">
+                                <span id="detailDynamicPrice" style="font-size:21px; font-weight:800; color:#dc2626;">${formatVND(book.price)}</span>
+                                <span style="font-size:13px; color:#94a3b8; text-decoration:line-through;">${formatVND(book.oldPrice)}</span>
+                            </div>
+
+                            <div class="detail-cta-row">
+                                <button type="button" class="btn-detail-add-cart" id="detailAddCartBtn">🛒 Thêm vào giỏ hàng</button>
+                                <button type="button" class="btn-detail-buy-now" id="detailBuyNowBtn">⚡ Đặt mua ngay</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                container.querySelectorAll(".format-option-btn").forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        container.querySelectorAll(".format-option-btn").forEach(b => b.classList.remove("active"));
+                        btn.classList.add("active");
+                        selectedFormat = btn.dataset.fmt;
+                        extraFormatPrice = parseInt(btn.dataset.extra || "0", 10);
+                        document.getElementById("detailDynamicPrice").textContent = formatVND(book.price + extraFormatPrice);
+                    });
+                });
+
+                document.getElementById("detailAddCartBtn").addEventListener("click", () => {
+                    addToCart(book.id, selectedFormat, extraFormatPrice);
+                    document.getElementById("bookDetailBackdrop").classList.remove("open");
+                });
+
+                document.getElementById("detailBuyNowBtn").addEventListener("click", () => {
+                    addToCart(book.id, selectedFormat, extraFormatPrice);
+                    document.getElementById("bookDetailBackdrop").classList.remove("open");
+                    openCartModal();
+                });
+
+                document.getElementById("bookDetailBackdrop").classList.add("open");
+            };
+
+            // 6. Chức năng Giỏ hàng & Thanh toán
+            window.addToCart = function (bookId, formatName, extraPrice) {
+                const book = BOOKS_DB.find(b => b.id === bookId);
+                if (!book) return;
+                const unitPrice = book.price + (extraPrice || 0);
+                const key = bookId + "::" + formatName;
+
+                const existing = cart.find(item => item.key === key);
+                if (existing) {
+                    existing.qty += 1;
+                } else {
+                    cart.push({
+                        key: key,
+                        id: book.id,
+                        code: book.code,
+                        title: book.title,
+                        format: formatName,
+                        unitPrice: unitPrice,
+                        qty: 1
+                    });
+                }
+                saveCart();
+                showToast("✔ Đã thêm \"" + book.title.slice(0, 34) + "...\" vào giỏ!");
+            };
+
+            window.buyBookNow = function (bookId) {
+                addToCart(bookId, "Sách giấy bìa mềm", 0);
+                openCartModal();
+            };
+
+            function renderCartModal() {
+                const container = document.getElementById("cartItemsContainer");
+                const checkoutSec = document.getElementById("cartCheckoutSection");
+
+                if (cart.length === 0) {
+                    container.innerHTML = `
+                        <div style="text-align:center; padding:28px 10px; color:#64748b;">
+                            <div style="font-size:36px; margin-bottom:8px;">🛒</div>
+                            <strong>Giỏ sách của bạn đang trống</strong>
+                            <p style="font-size:13px; margin:6px 0 0;">Hãy chọn thêm giáo trình môn học hoặc sách ngoại ngữ để đặt mua.</p>
+                        </div>
+                    `;
+                    checkoutSec.style.display = "none";
+                    return;
+                }
+
+                checkoutSec.style.display = "block";
+                container.innerHTML = cart.map((item, idx) => `
+                    <div class="cart-item-row">
+                        <div class="cart-item-info">
+                            <div class="cart-item-title">[${item.code}] ${item.title}</div>
+                            <div class="cart-item-sub">${item.format} • <strong>${formatVND(item.unitPrice)}</strong> / cuốn</div>
+                        </div>
+                        <div class="cart-qty-controls">
+                            <button type="button" onclick="changeCartQty(${idx}, -1)">-</button>
+                            <span>${item.qty}</span>
+                            <button type="button" onclick="changeCartQty(${idx}, 1)">+</button>
+                        </div>
+                    </div>
+                `).join("");
+
+                const subtotal = cart.reduce((sum, i) => sum + i.unitPrice * i.qty, 0);
+                const deliveryType = document.getElementById("shippingDeliveryType").value;
+                const isFreeShip = subtotal >= 300000 || !deliveryType.includes("Giao tận nơi");
+                const shippingFee = isFreeShip ? 0 : 25000;
+
+                let discount = 0;
+                if (appliedDiscount.percent > 0) {
+                    discount = Math.round(subtotal * appliedDiscount.percent / 100);
+                } else if (appliedDiscount.amount > 0) {
+                    discount = Math.min(subtotal, appliedDiscount.amount);
+                }
+
+                const grandTotal = Math.max(0, subtotal + shippingFee - discount);
+
+                document.getElementById("cartSubtotalText").textContent = formatVND(subtotal);
+                document.getElementById("cartShippingText").textContent = shippingFee === 0 ? "Miễn phí (0đ)" : formatVND(shippingFee);
+                document.getElementById("cartDiscountText").textContent = "-" + formatVND(discount);
+                document.getElementById("cartGrandTotalText").textContent = formatVND(grandTotal);
+            }
+
+            window.changeCartQty = function (index, delta) {
+                if (!cart[index]) return;
+                cart[index].qty += delta;
+                if (cart[index].qty <= 0) {
+                    cart.splice(index, 1);
+                }
+                saveCart();
+                renderCartModal();
+            };
+
+            function openCartModal() {
+                renderCartModal();
+                document.getElementById("cartBackdrop").classList.add("open");
+            }
+
+            // Sự kiện bộ lọc & tìm kiếm
+            window.filterByMajor = function (major) {
+                currentMajor = major;
+                document.querySelectorAll(".major-tab-btn").forEach(btn => {
+                    btn.classList.toggle("active", btn.dataset.major === major);
+                });
+                renderBooks();
+            };
+
+            document.querySelectorAll(".major-tab-btn").forEach(btn => {
+                btn.addEventListener("click", () => filterByMajor(btn.dataset.major));
+            });
+
+            document.querySelectorAll(".sidebar-cat-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    filterByMajor(btn.dataset.cat);
+                    document.getElementById("booksCatalogGrid").scrollIntoView({ behavior: "smooth" });
+                });
+            });
+
+            document.getElementById("bookSearchInput").addEventListener("input", (e) => {
+                currentSearch = e.target.value;
+                document.getElementById("headerSearchInput").value = currentSearch;
+                renderBooks();
+            });
+
+            document.getElementById("headerSearchInput").addEventListener("input", (e) => {
+                currentSearch = e.target.value;
+                document.getElementById("bookSearchInput").value = currentSearch;
+                renderBooks();
+            });
+
+            document.getElementById("bookTypeFilter").addEventListener("change", (e) => {
+                currentType = e.target.value;
+                renderBooks();
+            });
+
+            document.getElementById("bookSortSelect").addEventListener("change", (e) => {
+                currentSort = e.target.value;
+                renderBooks();
+            });
+
+            // Sự kiện Modal
+            document.getElementById("closeDetailModalBtn").addEventListener("click", () => {
+                document.getElementById("bookDetailBackdrop").classList.remove("open");
+            });
+            document.getElementById("bookDetailBackdrop").addEventListener("click", (e) => {
+                if (e.target.id === "bookDetailBackdrop") e.target.classList.remove("open");
+            });
+
+            document.getElementById("openCartHeaderBtn").addEventListener("click", openCartModal);
+            document.getElementById("openCartInlineBtn").addEventListener("click", openCartModal);
+            document.getElementById("closeCartModalBtn").addEventListener("click", () => {
+                document.getElementById("cartBackdrop").classList.remove("open");
+            });
+            document.getElementById("cartBackdrop").addEventListener("click", (e) => {
+                if (e.target.id === "cartBackdrop") e.target.classList.remove("open");
+            });
+
+            document.getElementById("shippingDeliveryType").addEventListener("change", renderCartModal);
+
+            document.getElementById("applyPromoBtn").addEventListener("click", () => {
+                const code = document.getElementById("promoCodeInput").value.trim().toUpperCase();
+                const statusEl = document.getElementById("promoStatusMsg");
+                if (code === "HUSC20") {
+                    appliedDiscount = { code: "HUSC20", amount: 0, percent: 20 };
+                    statusEl.style.color = "#16a34a";
+                    statusEl.textContent = "✔ Đã áp dụng mã HUSC20: Giảm 20% tổng giá trị sách!";
+                } else if (code === "SINHVIEN") {
+                    appliedDiscount = { code: "SINHVIEN", amount: 30000, percent: 0 };
+                    statusEl.style.color = "#16a34a";
+                    statusEl.textContent = "✔ Đã áp dụng mã SINHVIEN: Giảm trực tiếp 30.000đ!";
+                } else {
+                    appliedDiscount = { code: "", amount: 0, percent: 0 };
+                    statusEl.style.color = "#dc2626";
+                    statusEl.textContent = "Mã giảm giá chưa hợp lệ. Thử nhập HUSC20 hoặc SINHVIEN.";
+                }
+                renderCartModal();
+            });
+
+            // Xác nhận đặt mua sách & lưu sang trang Đơn hàng
+            document.getElementById("confirmBookOrderBtn").addEventListener("click", () => {
+                if (cart.length === 0) return;
+                const address = document.getElementById("shippingAddressInput").value.trim();
+                if (!address) {
+                    alert("Vui lòng nhập địa chỉ nhận sách và số điện thoại liên hệ!");
+                    document.getElementById("shippingAddressInput").focus();
+                    return;
+                }
+
+                const subtotal = cart.reduce((sum, i) => sum + i.unitPrice * i.qty, 0);
+                const deliveryType = document.getElementById("shippingDeliveryType").value;
+                const shippingFee = (subtotal >= 300000 || !deliveryType.includes("Giao tận nơi")) ? 0 : 25000;
+                let discount = 0;
+                if (appliedDiscount.percent > 0) discount = Math.round(subtotal * appliedDiscount.percent / 100);
+                else if (appliedDiscount.amount > 0) discount = Math.min(subtotal, appliedDiscount.amount);
+                const grandTotal = Math.max(0, subtotal + shippingFee - discount);
+
+                const totalBooksCount = cart.reduce((s, i) => s + i.qty, 0);
+                const summaryName = cart.length === 1
+                    ? `${cart[0].title} (x${cart[0].qty})`
+                    : `Đơn sách (${totalBooksCount} cuốn): ${cart[0].title} & ${cart.length - 1} đầu sách khác`;
+
+                let orders = [];
+                try {
+                    orders = JSON.parse(localStorage.getItem("husc_orders") || "[]");
+                } catch (e) {}
+
+                const now = new Date();
+                const dateStr = now.toLocaleDateString("vi-VN") + " " + now.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+
+                orders.unshift({
+                    id: "BOOK-" + Math.floor(100000 + Math.random() * 900000),
+                    course: summaryName,
+                    category: "Sách & Giáo trình",
+                    price: grandTotal,
+                    priceText: formatVND(grandTotal),
+                    method: document.getElementById("bookPaymentMethod").value + " • " + deliveryType,
+                    date: date

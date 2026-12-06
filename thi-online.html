@@ -1,0 +1,3168 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thi Online & Ôn tập học phần - Mapstudy</title>
+    <link rel="icon" type="image/webp" href="assets/image/Logo-DH-Khoa-Hoc-Hue-HUSC.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+         :root {
+            --primary: #165b9c;
+            --primary-hover: #0f467a;
+            --primary-light: #e8f2fc;
+            --bg-body: #f0f2f5;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --danger: #dc2626;
+            --danger-bg: #fee2e2;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 8px 20px rgba(15, 23, 42, 0.08);
+        }
+        
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-size: 14px;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        button,
+        input {
+            font-family: inherit;
+        }
+        /* ================= TOP HEADER ================= */
+        
+        .top-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: #ffffff;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            height: 62px;
+        }
+        
+        .header-inner {
+            max-width: 1400px;
+            height: 100%;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        
+        .brand-box {
+            position: relative;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #1d70b8, #12487d);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .brand-m {
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 21px;
+        }
+        
+        .brand-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #fbbf24;
+            position: absolute;
+            right: 6px;
+            bottom: 8px;
+        }
+        
+        .header-title-tag {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        
+        .header-center-nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            height: 100%;
+        }
+        
+        .nav-icon-btn {
+            width: 72px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            border-bottom: 3px solid transparent;
+            transition: color 0.2s, background 0.2s;
+        }
+        
+        .nav-icon-btn:hover {
+            background: #f8fafc;
+            color: var(--primary);
+        }
+        
+        .nav-icon-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        
+        .nav-icon-btn svg {
+            width: 22px;
+            height: 22px;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            fill: none;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .btn-back-parent {
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 13px;
+            padding: 7px 13px;
+            border-radius: 8px;
+            transition: background 0.18s;
+        }
+        
+        .btn-back-parent:hover {
+            background: #dbeafe;
+        }
+        
+        .avatar-sm {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 15px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        /* ================= PAGE WRAPPER ================= */
+        
+        .page-container {
+            max-width: 1340px;
+            margin: 0 auto;
+            padding: 20px 24px 60px;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+        
+        .breadcrumb a:hover {
+            color: var(--primary);
+        }
+        
+        .breadcrumb svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--primary);
+            stroke-width: 2;
+            fill: none;
+        }
+        
+        .breadcrumb .current {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        /* ================= CATALOG VIEW (CHỌN MÔN & CHƯƠNG) ================= */
+        
+        .exam-hero {
+            background: linear-gradient(135deg, #165b9c 0%, #0d3a66 100%);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 24px 28px;
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 18px;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .exam-hero h1 {
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+        
+        .exam-hero p {
+            font-size: 13.5px;
+            opacity: 0.9;
+        }
+        
+        .hero-badges {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .hero-stat-pill {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 10px 16px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .hero-stat-pill strong {
+            display: block;
+            font-size: 18px;
+            font-weight: 800;
+        }
+        
+        .hero-stat-pill span {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+        /* Subject filter tabs */
+        
+        .subject-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        
+        .subject-tab-btn {
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+        
+        .subject-tab-btn:hover,
+        .subject-tab-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+        /* Subject Cards */
+        
+        .subjects-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        
+        .subject-exam-card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+        
+        .subject-card-header {
+            padding: 16px 22px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .subj-title-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .subj-code-pill {
+            background: rgba(255, 255, 255, 0.22);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+        
+        .subj-card-name {
+            font-size: 16.5px;
+            font-weight: 800;
+        }
+        
+        .subj-meta-text {
+            font-size: 12.5px;
+            font-weight: 600;
+            opacity: 0.92;
+        }
+        
+        .chapters-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            padding: 18px 22px 22px;
+        }
+        
+        .chapter-box {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            transition: border-color 0.18s, transform 0.18s, background 0.18s;
+        }
+        
+        .chapter-box:hover {
+            border-color: var(--primary);
+            background: #ffffff;
+            transform: translateY(-2px);
+        }
+        
+        .chapter-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.4;
+        }
+        
+        .chapter-specs {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 12.5px;
+            color: var(--text-muted);
+            font-weight: 600;
+            flex-wrap: wrap;
+        }
+        
+        .best-score-badge {
+            background: var(--success-bg);
+            color: var(--success);
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+        
+        .btn-start-quiz {
+            width: 100%;
+            border: none;
+            background: var(--primary);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 13.5px;
+            padding: 9px 14px;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: background 0.18s;
+        }
+        
+        .btn-start-quiz:hover {
+            background: var(--primary-hover);
+        }
+        /* ================= EXAM WORKSPACE VIEW ================= */
+        
+        .exam-workspace {
+            display: none;
+            grid-template-columns: minmax(0, 1fr) 310px;
+            gap: 20px;
+            align-items: start;
+        }
+        
+        .exam-workspace.active {
+            display: grid;
+        }
+        
+        .exam-topbar-info {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 18px 22px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        
+        .exam-topbar-info h2 {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        
+        .exam-topbar-info p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+        
+        .btn-exit-exam {
+            border: 1px solid var(--border-color);
+            background: #f8fafc;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 13px;
+            padding: 7px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        
+        .btn-exit-exam:hover {
+            background: #e2e8f0;
+        }
+        /* Result Summary Card (hiện sau khi nộp bài) */
+        
+        .result-summary-card {
+            display: none;
+            background: #ffffff;
+            border: 2px solid var(--primary);
+            border-radius: 14px;
+            padding: 22px 24px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .result-summary-card.show {
+            display: block;
+        }
+        
+        .result-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 16px;
+        }
+        
+        .result-score-big {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        
+        .result-score-big span {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        
+        .result-stats-pills {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .r-pill {
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        
+        .r-pill-correct {
+            background: var(--success-bg);
+            color: var(--success);
+        }
+        
+        .r-pill-wrong {
+            background: var(--danger-bg);
+            color: var(--danger);
+        }
+        
+        .r-pill-time {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+        
+        .result-actions-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        
+        .review-filters {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .review-filter-btn {
+            border: 1px solid var(--border-color);
+            background: #f8fafc;
+            color: var(--text-main);
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        
+        .review-filter-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+        
+        .result-btns {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-retry-quiz {
+            border: none;
+            background: var(--primary);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 13px;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        /* Question Cards */
+        
+        .questions-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .q-card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 20px 22px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            scroll-margin-top: 82px;
+        }
+        
+        .q-card.is-correct-card {
+            border-color: var(--success);
+        }
+        
+        .q-card.is-wrong-card {
+            border-color: var(--danger);
+        }
+        
+        .q-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .q-number-badge {
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 12.5px;
+            padding: 4px 11px;
+            border-radius: 7px;
+        }
+        
+        .q-result-tag {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        
+        .q-result-tag.tag-ok {
+            background: var(--success-bg);
+            color: var(--success);
+        }
+        
+        .q-result-tag.tag-no {
+            background: var(--danger-bg);
+            color: var(--danger);
+        }
+        
+        .q-text {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 14px;
+            line-height: 1.55;
+        }
+        
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .option-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 11px 14px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.15s;
+            background: #ffffff;
+        }
+        
+        .option-item:hover {
+            border-color: #93c5fd;
+            background: #f8fafc;
+        }
+        
+        .option-item.selected {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+        
+        .option-item.opt-correct {
+            border-color: var(--success);
+            background: var(--success-bg);
+            color: #14532d;
+            font-weight: 600;
+        }
+        
+        .option-item.opt-wrong {
+            border-color: var(--danger);
+            background: var(--danger-bg);
+            color: #7f1d1d;
+        }
+        
+        .option-letter {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            color: var(--text-main);
+            font-weight: 800;
+            font-size: 12.5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .option-item.selected .option-letter {
+            background: var(--primary);
+            color: #ffffff;
+        }
+        
+        .option-item.opt-correct .option-letter {
+            background: var(--success);
+            color: #ffffff;
+        }
+        
+        .option-item.opt-wrong .option-letter {
+            background: var(--danger);
+            color: #ffffff;
+        }
+        
+        .option-content {
+            flex: 1;
+            padding-top: 2px;
+            font-size: 14px;
+        }
+        
+        .q-explain-box {
+            display: none;
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: #f8fafc;
+            border-left: 4px solid var(--primary);
+            font-size: 13.5px;
+            color: var(--text-main);
+        }
+        
+        .q-explain-box.show {
+            display: block;
+        }
+        /* Right Sticky Timer & Palette Sidebar */
+        
+        .exam-sidebar-sticky {
+            position: sticky;
+            top: 80px;
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .timer-panel {
+            text-align: center;
+            padding: 14px;
+            border-radius: 12px;
+            background: var(--primary-light);
+            margin-bottom: 16px;
+        }
+        
+        .timer-panel.warning {
+            background: var(--danger-bg);
+        }
+        
+        .timer-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        
+        .timer-clock {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+        
+        .timer-panel.warning .timer-clock {
+            color: var(--danger);
+        }
+        
+        .progress-summary-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 7px;
+            margin-bottom: 18px;
+        }
+        
+        .palette-btn {
+            height: 34px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            color: var(--text-main);
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        
+        .palette-btn:hover {
+            border-color: var(--primary);
+        }
+        
+        .palette-btn.answered {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+        
+        .palette-btn.p-correct {
+            background: var(--success);
+            color: #ffffff;
+            border-color: var(--success);
+        }
+        
+        .palette-btn.p-wrong {
+            background: var(--danger);
+            color: #ffffff;
+            border-color: var(--danger);
+        }
+        
+        .btn-submit-exam {
+            width: 100%;
+            border: none;
+            background: #16a34a;
+            color: #ffffff;
+            font-size: 14.5px;
+            font-weight: 800;
+            padding: 12px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.18s;
+        }
+        
+        .btn-submit-exam:hover {
+            background: #15803d;
+        }
+        
+        .btn-submit-exam:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+        /* Confirm Modal */
+        
+        .confirm-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 2500;
+        }
+        
+        .confirm-backdrop.open {
+            display: flex;
+        }
+        
+        .confirm-box {
+            width: 100%;
+            max-width: 410px;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+        }
+        
+        .confirm-box h3 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        
+        .confirm-box p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        
+        .confirm-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .btn-cancel-modal {
+            flex: 1;
+            border: 1px solid var(--border-color);
+            background: #f8fafc;
+            color: var(--text-main);
+            font-weight: 700;
+            padding: 10px;
+            border-radius: 9px;
+            cursor: pointer;
+        }
+        
+        .btn-confirm-modal {
+            flex: 1;
+            border: none;
+            background: var(--primary);
+            color: #ffffff;
+            font-weight: 700;
+            padding: 10px;
+            border-radius: 9px;
+            cursor: pointer;
+        }
+        
+        @media (max-width: 980px) {
+            .chapters-grid {
+                grid-template-columns: 1fr;
+            }
+            .exam-workspace.active {
+                grid-template-columns: 1fr;
+            }
+            .exam-sidebar-sticky {
+                position: static;
+            }
+            .header-center-nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= TOP HEADER ================= -->
+    <header class="top-header">
+        <div class="header-inner">
+            <div class="header-left">
+                <a href="index2.html" class="brand-box" title="Về trang chủ Mapstudy (index2)">
+                    <span class="brand-m">M</span>
+                    <span class="brand-dot"></span>
+                </a>
+                <span class="header-title-tag">THI ONLINE &amp; LUYỆN ĐỀ HỌC PHẦN</span>
+            </div>
+
+            <nav class="header-center-nav" aria-label="Điều hướng chính">
+                <a href="index2.html" class="nav-icon-btn" title="Trang chủ">
+                    <svg viewBox="0 0 24 24"><path d="M12 3l9 7.5v10a1.5 1.5 0 01-1.5 1.5h-5v-6h-5v6h-5A1.5 1.5 0 013 20.5v-10L12 3z"/></svg>
+                </a>
+                <a href="khoa-hoc-cua-toi.html" class="nav-icon-btn" title="Khóa học của tôi">
+                    <svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12.5v5c0 1.8 2.7 3.2 6 3.2s6-1.4 6-3.2v-5"/></svg>
+                </a>
+                <a href="thi-online.html" class="nav-icon-btn active" title="Thi online">
+                    <svg viewBox="0 0 24 24"><rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="6" width="4" height="14" rx="1"/><rect x="16" y="10" width="4" height="10" rx="1"/></svg>
+                </a>
+                <a href="thong-tin-ca-nhan.html" class="nav-icon-btn" title="Thông tin cá nhân">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+                </a>
+            </nav>
+
+            <div class="header-right">
+                <a href="index2.html" class="btn-back-parent">← Trang chủ (index2)</a>
+                <a href="thong-tin-ca-nhan.html" title="Thông tin cá nhân">
+                    <span class="avatar-sm" id="topAvatarInitial">N</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= MAIN CONTAINER ================= -->
+    <div class="page-container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index2.html" title="Về trang chủ index2">
+                <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
+            </a>
+            <span>&gt;</span>
+            <a href="index2.html">Trang chủ</a>
+            <span>&gt;</span>
+            <span class="current" id="breadcrumbCurrent">Thi online</span>
+        </nav>
+
+        <!-- ===== VIEW 1: DANH SÁCH MÔN HỌC & CHƯƠNG ÔN TẬP ===== -->
+        <div id="catalogView">
+            <section class="exam-hero">
+                <div>
+                    <h1>Hệ thống Thi Online Ôn tập Học phần Đại cương</h1>
+                    <p>Chọn môn học và chương tương ứng để làm bài kiểm tra trắc nghiệm 30 câu trong 45 phút, chấm điểm và xem đáp án chi tiết ngay sau khi nộp.</p>
+                </div>
+                <div class="hero-badges">
+                    <div class="hero-stat-pill">
+                        <strong>7</strong>
+                        <span>Môn học phần</span>
+                    </div>
+                    <div class="hero-stat-pill">
+                        <strong>21</strong>
+                        <span>Đề theo chương</span>
+                    </div>
+                    <div class="hero-stat-pill">
+                        <strong>30 câu / 45p</strong>
+                        <span>Cấu trúc mỗi đề</span>
+                    </div>
+                </div>
+            </section>
+
+            <div class="subject-tabs" id="subjectFilterTabs"></div>
+            <div class="subjects-list" id="subjectsCatalogList"></div>
+        </div>
+
+        <!-- ===== VIEW 2: PHÒNG THI TRẮC NGHIỆM 30 CÂU / 45 PHÚT ===== -->
+        <div class="exam-workspace" id="examWorkspace">
+            <div>
+                <div class="exam-topbar-info">
+                    <div>
+                        <h2 id="activeExamTitle">Tên đề thi</h2>
+                        <p id="activeExamSubtitle">30 câu hỏi trắc nghiệm • Thời gian làm bài: 45 phút</p>
+                    </div>
+                    <button type="button" class="btn-exit-exam" id="btnBackToCatalog">← Chọn môn / chương khác</button>
+                </div>
+
+                <!-- Bảng tổng kết điểm sau khi nộp -->
+                <div class="result-summary-card" id="resultSummaryCard">
+                    <div class="result-header-row">
+                        <div class="result-score-big" id="resultScoreText">0.00 <span>/ 10 điểm</span></div>
+                        <div class="result-stats-pills">
+                            <span class="r-pill r-pill-correct" id="resultCorrectCount">Đúng: 0/30 câu</span>
+                            <span class="r-pill r-pill-wrong" id="resultWrongCount">Sai / Chưa làm: 30 câu</span>
+                            <span class="r-pill r-pill-time" id="resultTimeSpent">Thời gian: 00:00</span>
+                        </div>
+                    </div>
+
+                    <div class="result-actions-bar">
+                        <div class="review-filters">
+                            <button type="button" class="review-filter-btn active" data-rfilter="all">Tất cả (30)</button>
+                            <button type="button" class="review-filter-btn" data-rfilter="correct">Câu đúng</button>
+                            <button type="button" class="review-filter-btn" data-rfilter="wrong">Câu sai / Chưa làm</button>
+                        </div>
+
+                        <div class="result-btns">
+                            <button type="button" class="btn-retry-quiz" id="btnRetryCurrentExam">Làm lại đề này</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Danh sách 30 câu hỏi -->
+                <div class="questions-feed" id="questionsFeed"></div>
+            </div>
+
+            <!-- Cột phải: Đồng hồ 45 phút + Bảng 30 câu + Nộp bài -->
+            <aside class="exam-sidebar-sticky">
+                <div class="timer-panel" id="timerPanel">
+                    <div class="timer-label">Thời gian còn lại</div>
+                    <div class="timer-clock" id="timerClock">45:00</div>
+                </div>
+
+                <div class="progress-summary-line">
+                    <span>Phiếu trả lời</span>
+                    <span id="answeredCounterText">0 / 30 câu</span>
+                </div>
+
+                <div class="palette-grid" id="paletteGrid"></div>
+
+                <button type="button" class="btn-submit-exam" id="btnSubmitExam">Nộp bài &amp; Chấm điểm</button>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Modal xác nhận nộp bài -->
+    <div class="confirm-backdrop" id="submitConfirmModal">
+        <div class="confirm-box">
+            <h3>Xác nhận nộp bài thi?</h3>
+            <p id="confirmModalDesc">Bạn đã hoàn thành 30/30 câu hỏi.</p>
+            <div class="confirm-actions">
+                <button type="button" class="btn-cancel-modal" id="btnCancelSubmit">Tiếp tục làm</button>
+                <button type="button" class="btn-confirm-modal" id="btnConfirmSubmit">Nộp bài ngay</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // 1. Hiển thị chữ cái đầu tên học viên
+            var savedUser = null;
+            try {
+                savedUser = JSON.parse(localStorage.getItem('mapstudy_user') || 'null');
+            } catch (e) {}
+            var fullName = (savedUser && savedUser.fullName) ? savedUser.fullName : 'Nguyễn Ngọc Chương';
+            var avatarEl = document.getElementById('topAvatarInitial');
+            if (avatarEl) avatarEl.textContent = fullName.trim().charAt(0).toUpperCase();
+
+            // 2. Ngân hàng học liệu 7 môn × 3 chương (mỗi chương tạo đủ 30 câu hỏi trắc nghiệm chuẩn nội dung môn)
+            var EXAM_BANK = [{
+                id: 'MLN101',
+                code: 'MLN101',
+                name: 'Triết học Mác - Lênin',
+                credits: '3 Tín chỉ',
+                gradient: 'linear-gradient(135deg, #dc2626, #991b1b)',
+                chapters: [{
+                    id: 'MLN101-C1',
+                    title: 'Chương 1: Triết học và vai trò của triết học trong đời sống xã hội',
+                    mcqs: [{
+                        q: 'Triết học ra đời vào khoảng thời gian nào?',
+                        options: ['Thế kỷ VIII - VI trước Công nguyên', 'Thế kỷ II - I trước Công nguyên', 'Thế kỷ I - III sau Công nguyên', 'Thế kỷ XV - XVI sau Công nguyên'],
+                        ans: 0,
+                        explain: 'Triết học ra đời gần như đồng thời ở cả phương Đông và phương Tây vào khoảng thế kỷ VIII đến thế kỷ VI TCN.'
+                    }, {
+                        q: 'Vấn đề cơ bản của triết học là mối quan hệ giữa yếu tố nào?',
+                        options: ['Tư duy và tồn tại (vật chất và ý thức)', 'Cá nhân và tập thể', 'Kinh tế và chính trị', 'Tự nhiên và công nghệ'],
+                        ans: 0,
+                        explain: 'Theo Ph. Ăngghen, vấn đề cơ bản lớn của mọi triết học là mối quan hệ giữa tư duy và tồn tại.'
+                    }, {
+                        q: 'Mặt thứ nhất trong vấn đề cơ bản của triết học trả lời câu hỏi nào?',
+                        options: ['Giữa vật chất và ý thức, cái nào có trước, cái nào quyết định?', 'Con người có khả năng nhận thức được thế giới hay không?', 'Thế giới vận động theo quy luật nào?', 'Lịch sử xã hội phát triển như thế nào?'],
+                        ans: 0,
+                        explain: 'Mặt thứ nhất (bản thể luận) giải quyết xem vật chất hay ý thức có trước và quyết định.'
+                    }, {
+                        q: 'Triết học Mác ra đời vào thập niên nào của thế kỷ XIX?',
+                        options: ['Thập niên 40 của thế kỷ XIX', 'Thập niên 10 của thế kỷ XIX', 'Thập niên 70 của thế kỷ XIX', 'Thập niên 90 của thế kỷ XIX'],
+                        ans: 0,
+                        explain: 'Triết học Mác ra đời vào những năm 40 của thế kỷ XIX (tiêu biểu là Tuyên ngôn của Đảng Cộng sản năm 1848).'
+                    }, {
+                        q: 'Nguồn gốc lý luận trực tiếp của triết học Mác là gì?',
+                        options: ['Triết học cổ điển Đức (Hêghen và Phoiơbắc)', 'Triết học Hy Lạp cổ đại', 'Triết học Trung Hoa cổ đại', 'Chủ nghĩa thực dụng Mỹ'],
+                        ans: 0,
+                        explain: 'C. Mác và Ph. Ăngghen kế thừa phép biện chứng của Hêghen và chủ nghĩa duy vật của Phoiơbắc.'
+                    }],
+                    concepts: [{
+                        term: 'Thế giới quan',
+                        def: 'toàn bộ những quan niệm của con người về thế giới, về bản thân con người, về cuộc sống và vị trí của con người trong thế giới đó',
+                        fact: 'hạt nhân lý luận của thế giới quan chính là triết học'
+                    }, {
+                        term: 'Chủ nghĩa duy vật',
+                        def: 'trường phái triết học khẳng định bản chất của thế giới là vật chất, vật chất có trước và quyết định ý thức',
+                        fact: 'đã phát triển qua ba hình thức cơ bản: chất phác, siêu hình và biện chứng'
+                    }, {
+                        term: 'Chủ nghĩa duy tâm',
+                        def: 'trường phái triết học cho rằng ý thức, tinh thần có trước và sản sinh ra giới tự nhiên',
+                        fact: 'bao gồm hai phái chính là chủ nghĩa duy tâm chủ quan và chủ nghĩa duy tâm khách quan'
+                    }, {
+                        term: 'Thuyết khả tri',
+                        def: 'học thuyết khẳng định con người về nguyên tắc có thể hiểu được bản chất của sự vật',
+                        fact: 'thừa nhận sự phù hợp giữa cảm giác, biểu tượng của con người với thực tại khách quan'
+                    }, {
+                        term: 'Thuyết bất khả tri',
+                        def: 'học thuyết phủ nhận khả năng nhận thức bản chất thế giới của con người',
+                        fact: 'cho rằng con người chỉ nhận biết được hiện tượng bề ngoài chứ không biết được vật tự nó'
+                    }, {
+                        term: 'Phương pháp biện chứng',
+                        def: 'phương pháp xem xét đối tượng trong các mối liên hệ phổ biến và trong sự vận động, biến đổi không ngừng',
+                        fact: 'thừa nhận nguồn gốc của sự phát triển nằm ở đấu tranh của các mặt đối lập bên trong sự vật'
+                    }, {
+                        term: 'Phương pháp siêu hình',
+                        def: 'phương pháp xem xét đối tượng ở trạng thái cô lập, tĩnh tại, tách rời khỏi các mối liên hệ',
+                        fact: 'thường chỉ thấy sự biến đổi về lượng mà phủ nhận sự chuyển hóa về chất'
+                    }, {
+                        term: 'Chủ nghĩa duy vật chất phác',
+                        def: 'hình thức chủ nghĩa duy vật thời cổ đại đồng nhất vật chất với một hay một vài dạng cụ thể như nước, lửa, không khí',
+                        fact: 'tuy mang tính trực quan cảm tính nhưng đã lấy bản thân giới tự nhiên để giải thích thế giới'
+                    }, {
+                        term: 'Chủ nghĩa duy vật siêu hình',
+                        def: 'hình thức chủ nghĩa duy vật thịnh hành ở thế kỷ XVII - XVIII chịu ảnh hưởng mạnh mẽ của cơ học cổ điển',
+                        fact: 'nhìn nhận thế giới như một cỗ máy khổng lồ mà các bộ phận ở trạng thái biệt lập, tĩnh tại'
+                    }, {
+                        term: 'Chủ nghĩa duy vật biện chứng',
+                        def: 'hình thức phát triển cao nhất của chủ nghĩa duy vật do C. Mác và Ph. Ăngghen sáng lập, V.I. Lênin phát triển',
+                        fact: 'khắc phục triệt để hạn chế của chủ nghĩa duy vật cũ và chủ nghĩa duy tâm'
+                    }]
+                }, {
+                    id: 'MLN101-C2',
+                    title: 'Chương 2: Chủ nghĩa duy vật biện chứng',
+                    mcqs: [{
+                        q: 'Theo định nghĩa vật chất của V.I. Lênin, thuộc tính cơ bản nhất để phân biệt vật chất với ý thức là gì?',
+                        options: ['Thực tại khách quan', 'Có khối lượng và kích thước', 'Tồn tại ở thể rắn, lỏng, khí', 'Có khả năng tự tư duy'],
+                        ans: 0,
+                        explain: 'Thuộc tính chung nhất của vật chất là thực tại khách quan - tồn tại độc lập với ý thức và được ý thức phản ánh.'
+                    }, {
+                        q: 'Theo quan điểm duy vật biện chứng, nguồn gốc tự nhiên của ý thức gồm những yếu tố nào?',
+                        options: ['Bộ óc người và thế giới khách quan tác động lên bộ óc', 'Lao động và ngôn ngữ', 'Giáo dục và môi trường gia đình', 'Kinh tế và văn hóa'],
+                        ans: 0,
+                        explain: 'Nguồn gốc tự nhiên của ý thức là bộ óc người cùng sự phản ánh thế giới khách quan vào bộ óc đó.'
+                    }, {
+                        q: 'Nguồn gốc xã hội trực tiếp và quan trọng nhất quyết định sự hình thành ý thức là gì?',
+                        options: ['Lao động và ngôn ngữ', 'Di truyền sinh học', 'Điều kiện khí hậu tự nhiên', 'Giao lưu thương mại'],
+                        ans: 0,
+                        explain: 'Lao động và ngôn ngữ là hai sức kích thích chủ yếu biến bộ não vượn thành bộ não người có ý thức.'
+                    }, {
+                        q: 'Trong phép biện chứng duy vật, quy luật nào vạch ra nguồn gốc, động lực của sự vận động và phát triển?',
+                        options: ['Quy luật thống nhất và đấu tranh của các mặt đối lập', 'Quy luật chuyển hóa từ những thay đổi về lượng thành chất', 'Quy luật phủ định của phủ định', 'Quy luật giá trị thặng dư'],
+                        ans: 0,
+                        explain: 'Quy luật mâu thuẫn (thống nhất và đấu tranh của các mặt đối lập) chỉ ra nguồn gốc, động lực bên trong của sự phát triển.'
+                    }, {
+                        q: 'Thực tiễn có bao nhiêu hình thức cơ bản?',
+                        options: ['3 hình thức (sản xuất vật chất, chính trị - xã hội, thực nghiệm khoa học)', '2 hình thức (tư duy và hành động)', '4 hình thức (kinh tế, văn hóa, giáo dục, nghệ thuật)', '5 hình thức'],
+                        ans: 0,
+                        explain: 'Ba hình thức cơ bản của thực tiễn là hoạt động sản xuất vật chất, hoạt động chính trị - xã hội và thực nghiệm khoa học.'
+                    }],
+                    concepts: [{
+                        term: 'Vận động',
+                        def: 'mọi sự biến đổi nói chung của các sự vật và hiện tượng trong giới tự nhiên và đời sống xã hội',
+                        fact: 'là phương thức tồn tại của vật chất và gắn liền không thể tách rời với vật chất'
+                    }, {
+                        term: 'Đứng im',
+                        def: 'trạng thái ổn định về chất của sự vật, hiện tượng trong những mối quan hệ và điều kiện cụ thể',
+                        fact: 'chỉ mang tính tương đối, tạm thời và là một trạng thái đặc biệt của vận động'
+                    }, {
+                        term: 'Không gian và thời gian',
+                        def: 'những hình thức tồn tại khách quan của vật chất vận động về quảng tính và trường tính',
+                        fact: 'gắn bó chặt chẽ với nhau và không tách rời khỏi vật chất'
+                    }, {
+                        term: 'Phản ánh ý thức',
+                        def: 'hình thức phản ánh cao nhất chỉ có ở bộ óc con người mang tính năng động, sáng tạo',
+                        fact: 'không sao chép máy móc mà cải biến cái vật chất thành cái tinh thần'
+                    }, {
+                        term: 'Mối liên hệ phổ biến',
+                        def: 'sự quy định, tác động và chuyển hóa lẫn nhau giữa các sự vật, hiện tượng hoặc giữa các mặt trong cùng sự vật',
+                        fact: 'mang tính khách quan, tính phổ biến và tính đa dạng, phong phú'
+                    }, {
+                        term: 'Sự phát triển',
+                        def: 'quá trình vận động đi lên từ thấp đến cao, từ đơn giản đến phức tạp, từ kém hoàn thiện đến hoàn thiện hơn',
+                        fact: 'diễn ra theo đường xoáy ốc chứ không theo đường thẳng tắp'
+                    }, {
+                        term: 'Chất của sự vật',
+                        def: 'tính quy định khách quan vốn có của sự vật, là sự thống nhất hữu cơ các thuộc tính làm cho sự vật là nó',
+                        fact: 'phân biệt sự vật này với sự vật khác'
+                    }, {
+                        term: 'Lượng của sự vật',
+                        def: 'tính quy định khách quan vốn có của sự vật về mặt số lượng, quy mô, trình độ, nhịp điệu vận động',
+                        fact: 'thường xuyên biến đổi và khi vượt qua điểm nút sẽ dẫn tới bước nhảy về chất'
+                    }, {
+                        term: 'Phủ định biện chứng',
+                        def: 'sự phủ định tự thân tạo tiền đề và điều kiện cho sự phát triển tiếp theo của sự vật',
+                        fact: 'mang tính khách quan và tính kế thừa những hạt nhân hợp lý của cái cũ'
+                    }, {
+                        term: 'Thực tiễn',
+                        def: 'toàn bộ hoạt động vật chất - cảm tính có tính lịch sử - xã hội của con người nhằm cải tạo tự nhiên và xã hội',
+                        fact: 'là cơ sở, động lực, mục đích của nhận thức và là tiêu chuẩn kiểm tra chân lý'
+                    }]
+                }, {
+                    id: 'MLN101-C3',
+                    title: 'Chương 3: Chủ nghĩa duy vật lịch sử',
+                    mcqs: [{
+                        q: 'Yếu tố nào giữ vai trò nền tảng và quyết định sự tồn tại, phát triển của xã hội loài người?',
+                        options: ['Sản xuất vật chất', 'Hoạt động nghệ thuật', 'Tín ngưỡng tôn giáo', 'Hoạt động thể thao'],
+                        ans: 0,
+                        explain: 'Sản xuất vật chất là cơ sở của sự tồn tại và phát triển xã hội loài người.'
+                    }, {
+                        q: 'Trong lực lượng sản xuất, yếu tố nào giữ vai trò quyết định nhất?',
+                        options: ['Người lao động', 'Đối tượng lao động', 'Nhà xưởng sản xuất', 'Nguồn vốn đầu tư'],
+                        ans: 0,
+                        explain: 'Người lao động với tri thức, kinh nghiệm và kỹ năng là chủ thể sáng tạo và sử dụng công cụ lao động.'
+                    }, {
+                        q: 'Yếu tố nào động nhất, cách mạng nhất trong lực lượng sản xuất?',
+                        options: ['Công cụ lao động', 'Tài nguyên khoáng sản', 'Đất đai canh tác', 'Khí hậu tự nhiên'],
+                        ans: 0,
+                        explain: 'Công cụ lao động luôn được con người cải tiến không ngừng nên là yếu tố động nhất, cách mạng nhất.'
+                    }, {
+                        q: 'Cơ sở hạ tầng theo quan điểm của chủ nghĩa duy vật lịch sử là gì?',
+                        options: ['Toàn bộ những quan hệ sản xuất hợp thành cơ cấu kinh tế của một xã hội', 'Hệ thống đường sá, cầu cống, điện nước', 'Các cơ quan hành chính nhà nước', 'Các trường học và bệnh viện'],
+                        ans: 0,
+                        explain: 'Trong triết học Mác - Lênin, cơ sở hạ tầng là tổng thể các quan hệ sản xuất tạo nên cơ cấu kinh tế xã hội.'
+                    }, {
+                        q: 'Nguyên nhân sâu xa dẫn đến sự ra đời của Nhà nước trong lịch sử là gì?',
+                        options: ['Sự phát triển của lực lượng sản xuất dẫn đến chế độ tư hữu và mâu thuẫn giai cấp không thể điều hòa', 'Nhu cầu tổ chức lễ hội cộng đồng', 'Sự gia tăng dân số tự nhiên', 'Thiên tai lũ lụt'],
+                        ans: 0,
+                        explain: 'Nhà nước ra đời khi xã hội phân chia thành các giai cấp có lợi ích đối kháng không thể điều hòa.'
+                    }],
+                    concepts: [{
+                        term: 'Phương thức sản xuất',
+                        def: 'cách thức con người tiến hành quá trình sản xuất vật chất ở những giai đoạn lịch sử nhất định',
+                        fact: 'là sự thống nhất biện chứng giữa lực lượng sản xuất và quan hệ sản xuất'
+                    }, {
+                        term: 'Lực lượng sản xuất',
+                        def: 'sự kết hợp giữa người lao động với tư liệu sản xuất tạo ra sức sản xuất và năng lực thực tiễn',
+                        fact: 'biểu hiện mối quan hệ giữa con người với giới tự nhiên trong quá trình sản xuất'
+                    }, {
+                        term: 'Quan hệ sản xuất',
+                        def: 'tổng hợp các quan hệ kinh tế - vật chất giữa người với người trong quá trình sản xuất vật chất',
+                        fact: 'gồm ba mặt: quan hệ sở hữu tư liệu sản xuất, quan hệ tổ chức quản lý và quan hệ phân phối sản phẩm'
+                    }, {
+                        term: 'Kiến trúc thượng tầng',
+                        def: 'toàn bộ những quan điểm tư tưởng xã hội cùng những thiết chế chính trị - xã hội tương ứng',
+                        fact: 'được hình thành trên một cơ sở hạ tầng nhất định và có tác động trở lại cơ sở hạ tầng'
+                    }, {
+                        term: 'Hình thái kinh tế - xã hội',
+                        def: 'phạm trù chỉ xã hội ở từng nấc thang lịch sử nhất định với một kiểu quan hệ sản xuất đặc trưng',
+                        fact: 'sự thay thế nhau của các hình thái kinh tế - xã hội là một quá trình lịch sử - tự nhiên'
+                    }, {
+                        term: 'Đấu tranh giai cấp',
+                        def: 'cuộc đấu tranh của quần chúng bị tước hết quyền, bị áp bức chống lại giai cấp thống trị',
+                        fact: 'là một trong những động lực trực tiếp của sự phát triển trong xã hội có đối kháng giai cấp'
+                    }, {
+                        term: 'Cách mạng xã hội',
+                        def: 'sự thay đổi căn bản về chất toàn bộ các lĩnh vực của đời sống xã hội',
+                        fact: 'đỉnh cao là việc lật đổ chế độ xã hội cũ lạc hậu để thiết lập chế độ xã hội mới tiến bộ hơn'
+                    }, {
+                        term: 'Tồn tại xã hội',
+                        def: 'toàn bộ sinh hoạt vật chất và những điều kiện sinh hoạt vật chất của xã hội',
+                        fact: 'gồm phương thức sản xuất vật chất, điều kiện tự nhiên - hoàn cảnh địa lý và dân cư'
+                    }, {
+                        term: 'Ý thức xã hội',
+                        def: 'mặt tinh thần của đời sống xã hội nảy sinh từ tồn tại xã hội và phản ánh tồn tại xã hội',
+                        fact: 'có tính độc lập tương đối và thường lạc hậu hơn so với tồn tại xã hội'
+                    }, {
+                        term: 'Quần chúng nhân dân',
+                        def: 'bộ phận có cùng chung lợi ích căn bản, bao gồm những người lao động sản xuất ra của cải vật chất và tinh thần',
+                        fact: 'là chủ thể sáng tạo chân chính ra lịch sử'
+                    }]
+                }]
+            }, {
+                id: 'PHY102',
+                code: 'PHY102',
+                name: 'Vật lí đại cương',
+                credits: '3 Tín chỉ',
+                gradient: 'linear-gradient(135deg, #165b9c, #0f3c68)',
+                chapters: [{
+                    id: 'PHY102-C1',
+                    title: 'Chương 1: Động học và Động lực học chất điểm',
+                    mcqs: [{
+                        q: 'Trong chuyển động thẳng biến đổi đều, đại lượng nào sau đây không đổi theo thời gian?',
+                        options: ['Vectơ gia tốc', 'Vectơ vận tốc', 'Tọa độ chất điểm', 'Động năng chất điểm'],
+                        ans: 0,
+                        explain: 'Chuyển động thẳng biến đổi đều có vectơ gia tốc không đổi cả về hướng và độ lớn.'
+                    }, {
+                        q: 'Biểu thức định luật II Newton đối với chất điểm có khối lượng m không đổi là gì?',
+                        options: ['F = m.a', 'F = m.v', 'F = m.a²', 'F = m / a'],
+                        ans: 0,
+                        explain: 'Theo định luật II Newton, hợp lực tác dụng lên chất điểm bằng tích khối lượng và gia tốc: F = m.a.'
+                    }, {
+                        q: 'Trong chuyển động tròn đều, gia tốc hướng tâm có độ lớn tính bằng công thức nào?',
+                        options: ['a_ht = v² / R', 'a_ht = v.R', 'a_ht = R / v²', 'a_ht = ω.R²'],
+                        ans: 0,
+                        explain: 'Gia tốc hướng tâm trong chuyển động tròn đều có độ lớn a_ht = v² / R = ω².R.'
+                    }, {
+                        q: 'Hệ quy chiếu quán tính là hệ quy chiếu như thế nào?',
+                        options: ['Hệ quy chiếu đứng yên hoặc chuyển động thẳng đều so với các sao ở rất xa', 'Hệ quy chiếu luôn quay tròn quanh trục', 'Hệ quy chiếu rơi tự do trong trọng trường', 'Hệ quy chiếu chuyển động có gia tốc lớn'],
+                        ans: 0,
+                        explain: 'Hệ quy chiếu quán tính là hệ quy chiếu trong đó định luật I Newton được nghiệm đúng.'
+                    }, {
+                        q: 'Đơn vị của lực trong hệ đo lường quốc tế SI là gì?',
+                        options: ['Newton (N)', 'Joule (J)', 'Watt (W)', 'Pascal (Pa)'],
+                        ans: 0,
+                        explain: 'Đơn vị chuẩn của lực trong hệ SI là Newton (1 N = 1 kg.m/s²).'
+                    }],
+                    concepts: [{
+                        term: 'Chất điểm',
+                        def: 'một vật có kích thước rất nhỏ so với độ dài đường đi hoặc khoảng cách mà ta đang xét',
+                        fact: 'cho phép bỏ qua kích thước và hình dạng của vật khi khảo sát chuyển động'
+                    }, {
+                        term: 'Vectơ vận tốc tức thời',
+                        def: 'đạo hàm bậc nhất của vectơ vị trí theo thời gian, đặc trưng cho phương, chiều và độ nhanh chậm của chuyển động',
+                        fact: 'luôn tiếp tuyến với quỹ đạo tại điểm đang xét'
+                    }, {
+                        term: 'Gia tốc tiếp tuyến',
+                        def: 'thành phần gia tốc đặc trưng cho sự thay đổi về độ lớn của vectơ vận tốc',
+                        fact: 'có phương trùng với tiếp tuyến quỹ đạo và bằng đạo hàm của tốc độ theo thời gian'
+                    }, {
+                        term: 'Gia tốc pháp tuyến',
+                        def: 'thành phần gia tốc đặc trưng cho sự thay đổi về phương của vectơ vận tốc',
+                        fact: 'luôn vuông góc với tiếp tuyến và hướng về tâm đường tròn mật tiếp'
+                    }, {
+                        term: 'Định luật I Newton',
+                        def: 'định luật khẳng định nếu một chất điểm cô lập thì nó sẽ giữ nguyên trạng thái đứng yên hoặc chuyển động thẳng đều',
+                        fact: 'còn được gọi là định luật quán tính'
+                    }, {
+                        term: 'Định luật III Newton',
+                        def: 'định luật khẳng định khi chất điểm A tác dụng lên B một lực thì B cũng tác dụng lại A một lực cùng phương, ngược chiều, cùng độ lớn',
+                        fact: 'hai lực này đặt vào hai vật khác nhau nên không triệt tiêu lẫn nhau'
+                    }, {
+                        term: 'Lực ma sát trượt',
+                        def: 'lực xuất hiện ở mặt tiếp xúc cản trở chuyển động trượt tương đối giữa hai bề mặt',
+                        fact: 'tỉ lệ thuận với độ lớn áp lực pháp tuyến và phụ thuộc bản chất hai mặt tiếp xúc'
+                    }, {
+                        term: 'Lực quán tính',
+                        def: 'lực ảo được đưa vào khi xét chuyển động của vật trong hệ quy chiếu phi quán tính',
+                        fact: 'có độ lớn bằng tích khối lượng vật với gia tốc của hệ quy chiếu và ngược chiều gia tốc đó'
+                    }, {
+                        term: 'Chuyển động ném ngang',
+                        def: 'chuyển động của vật có vận tốc ban đầu nằm ngang và chỉ chịu tác dụng của trọng lực',
+                        fact: 'có quỹ đạo là một nhánh parabol trong mặt phẳng thẳng đứng'
+                    }, {
+                        term: 'Vận tốc góc',
+                        def: 'đại lượng đặc trưng cho độ nhanh chậm của chuyển động quay quanh một trục cố định',
+                        fact: 'được đo bằng radian trên giây (rad/s) trong hệ SI'
+                    }]
+                }, {
+                    id: 'PHY102-C2',
+                    title: 'Chương 2: Công, Năng lượng và Các định luật bảo toàn',
+                    mcqs: [{
+                        q: 'Công của một lực không đổi F làm vật dịch chuyển đoạn đường s hợp với lực góc α là gì?',
+                        options: ['A = F.s.cos(α)', 'A = F.s.sin(α)', 'A = F.s.tan(α)', 'A = F / s'],
+                        ans: 0,
+                        explain: 'Công cơ học của lực không đổi được xác định bởi A = F.s.cos(α).'
+                    }, {
+                        q: 'Động năng của một chất điểm khối lượng m chuyển động với tốc độ v là gì?',
+                        options: ['W_đ = (1/2)m.v²', 'W_đ = m.v', 'W_đ = m.v²', 'W_đ = (1/2)m².v'],
+                        ans: 0,
+                        explain: 'Động năng của chất điểm bằng một nửa tích khối lượng với bình phương tốc độ.'
+                    }, {
+                        q: 'Điều kiện để cơ năng của một hệ vật được bảo toàn là gì?',
+                        options: ['Hệ kín và không có lực ma sát hay lực cản phi thế sinh công', 'Hệ luôn đứng yên', 'Chỉ có lực ma sát tác dụng lên hệ', 'Vật chuyển động tròn đều'],
+                        ans: 0,
+                        explain: 'Cơ năng bảo toàn khi hệ chỉ chịu tác dụng của các lực thế (như trọng lực, lực đàn hồi).'
+                    }, {
+                        q: 'Đại lượng nào được bảo toàn trong mọi loại va chạm của hệ cô lập?',
+                        options: ['Tổng động lượng của hệ', 'Tổng động năng của hệ', 'Vận tốc từng vật', 'Thế năng đàn hồi'],
+                        ans: 0,
+                        explain: 'Trong hệ cô lập, tổng động lượng luôn bảo toàn trong cả va chạm đàn hồi và va chạm mềm.'
+                    }, {
+                        q: 'Đơn vị của công suất trong hệ SI là gì?',
+                        options: ['Watt (W)', 'Joule (J)', 'Newton (N)', 'Hertz (Hz)'],
+                        ans: 0,
+                        explain: 'Công suất đo tốc độ sinh công (P = A / t), đơn vị là Watt (1 W = 1 J/s).'
+                    }],
+                    concepts: [{
+                        term: 'Công suất tức thời',
+                        def: 'tích vô hướng của vectơ lực tác dụng với vectơ vận tốc của điểm đặt lực',
+                        fact: 'đặc trưng cho tốc độ sinh công của lực tại một thời điểm xác định'
+                    }, {
+                        term: 'Định lý động năng',
+                        def: 'định lý phát biểu độ biến thiên động năng của chất điểm bằng tổng công của tất cả các ngoại lực tác dụng lên nó',
+                        fact: 'áp dụng đúng cho cả lực thế và lực không thế'
+                    }, {
+                        term: 'Lực thế',
+                        def: 'lực mà công của nó không phụ thuộc vào hình dạng đường đi mà chỉ phụ thuộc vị trí điểm đầu và điểm cuối',
+                        fact: 'bao gồm trọng lực, lực đàn hồi và lực tĩnh điện'
+                    }, {
+                        term: 'Thế năng trọng trường',
+                        def: 'dạng năng lượng tương tác giữa Trái Đất và vật phụ thuộc vào vị trí của vật trong trọng trường',
+                        fact: 'được tính bằng m.g.z khi chọn mốc thế năng tại gốc tọa độ'
+                    }, {
+                        term: 'Thế năng đàn hồi',
+                        def: 'năng lượng dự trữ của lò xo khi bị biến dạng đàn hồi một đoạn Δl',
+                        fact: 'có giá trị bằng (1/2)k.(Δl)² và luôn không âm'
+                    }, {
+                        term: 'Cơ năng toàn phần',
+                        def: 'tổng động năng và thế năng của vật hoặc hệ vật tại một thời điểm',
+                        fact: 'là đại lượng bảo toàn trong trường lực thế kín'
+                    }, {
+                        term: 'Động lượng của chất điểm',
+                        def: 'đại lượng vectơ bằng tích khối lượng của chất điểm với vectơ vận tốc của nó',
+                        fact: 'có đạo hàm theo thời gian bằng tổng hợp lực tác dụng lên chất điểm'
+                    }, {
+                        term: 'Xung lượng của lực',
+                        def: 'tích của lực tác dụng với khoảng thời gian ngắn mà lực đó tác dụng lên vật',
+                        fact: 'bằng độ biến thiên vectơ động lượng của vật trong khoảng thời gian đó'
+                    }, {
+                        term: 'Va chạm hoàn toàn đàn hồi',
+                        def: 'va chạm trong đó cả động lượng và động năng của hệ đều được bảo toàn',
+                        fact: 'không có sự chuyển hóa cơ năng thành nhiệt năng hay biến dạng dư'
+                    }, {
+                        term: 'Va chạm mềm',
+                        def: 'va chạm mà sau khi tương tác hai vật dính chặt vào nhau và chuyển động cùng một vận tốc',
+                        fact: 'động lượng bảo toàn nhưng một phần động năng chuyển thành nội năng'
+                    }]
+                }, {
+                    id: 'PHY102-C3',
+                    title: 'Chương 3: Trường tĩnh điện và Dòng điện không đổi',
+                    mcqs: [{
+                        q: 'Theo định luật Coulomb, lực tương tác tĩnh điện giữa hai điện tích điểm trong chân không tỉ lệ như thế nào với khoảng cách r?',
+                        options: ['Tỉ lệ nghịch với bình phương khoảng cách r²', 'Tỉ lệ thuận với khoảng cách r', 'Tỉ lệ nghịch với khoảng cách r', 'Tỉ lệ thuận với bình phương khoảng cách r²'],
+                        ans: 0,
+                        explain: 'Độ lớn lực Coulomb F = k.|q1.q2| / r², tỉ lệ nghịch với r².'
+                    }, {
+                        q: 'Đơn vị của cường độ điện trường trong hệ SI là gì?',
+                        options: ['Vôn trên mét (V/m)', 'Coulomb (C)', 'Farad (F)', 'Ohm (Ω)'],
+                        ans: 0,
+                        explain: 'Cường độ điện trường E = F / q có đơn vị chuẩn là V/m hoặc N/C.'
+                    }, {
+                        q: 'Công thức định luật Ohm cho đoạn mạch chỉ có điện trở thuần R là gì?',
+                        options: ['I = U / R', 'I = U.R', 'I = R / U', 'I = U² / R'],
+                        ans: 0,
+                        explain: 'Cường độ dòng điện chạy qua dây dẫn tỉ lệ thuận với hiệu điện thế hai đầu dây và tỉ lệ nghịch với điện trở.'
+                    }, {
+                        q: 'Điện dung C của tụ điện đặc trưng cho khả năng gì của tụ?',
+                        options: ['Khả năng tích điện của tụ điện ở một hiệu điện thế nhất định', 'Khả năng cản trở dòng điện một chiều', 'Khả năng phát ra từ trường mạnh', 'Khả năng sinh nhiệt khi có dòng điện'],
+                        ans: 0,
+                        explain: 'Điện dung C = Q / U đo khả năng tích điện của tụ điện, đơn vị là Farad (F).'
+                    }, {
+                        q: 'Dòng điện không đổi là dòng điện có đặc điểm gì?',
+                        options: ['Có chiều và cường độ không thay đổi theo thời gian', 'Có chiều thay đổi tuần hoàn', 'Có cường độ tăng dần đều', 'Chỉ chạy qua chất bán dẫn'],
+                        ans: 0,
+                        explain: 'Dòng điện không đổi có chiều và cường độ không đổi theo thời gian (I = q / t).'
+                    }],
+                    concepts: [{
+                        term: 'Điện trường',
+                        def: 'môi trường vật chất bao quanh điện tích và gắn liền với điện tích, tác dụng lực điện lên điện tích khác đặt trong nó',
+                        fact: 'được biểu diễn trực quan bằng hệ thống các đường sức điện'
+                    }, {
+                        term: 'Nguyên lý chồng chất điện trường',
+                        def: 'nguyên lý khẳng định vectơ cường độ điện trường tổng hợp tại một điểm bằng tổng vectơ các cường độ điện trường thành phần',
+                        fact: 'cho phép tính điện trường của hệ nhiều điện tích điểm'
+                    }, {
+                        term: 'Điện thế tại một điểm',
+                        def: 'đại lượng đặc trưng cho điện trường về phương diện tạo ra thế năng khi đặt tại đó một điện tích q',
+                        fact: 'được đo bằng đơn vị Vôn (V) và bằng thương số giữa thế năng điện với điện tích q'
+                    }, {
+                        term: 'Hiệu điện thế',
+                        def: 'hiệu số giữa điện thế tại hai điểm trong điện trường, bằng công của lực điện làm dịch chuyển đơn vị điện tích dương giữa hai điểm đó',
+                        fact: 'không phụ thuộc vào dạng đường đi của điện tích trong điện trường tĩnh'
+                    }, {
+                        term: 'Mặt đẳng thế',
+                        def: 'tập hợp tất cả các điểm trong điện trường có cùng một giá trị điện thế',
+                        fact: 'luôn vuông góc với đường sức điện trường tại mọi điểm'
+                    }, {
+                        term: 'Vật dẫn cân bằng tĩnh điện',
+                        def: 'vật dẫn trong đó không có sự chuyển dời có hướng của các điện tích tự do',
+                        fact: 'có cường độ điện trường bên trong bằng 0 và điện tích chỉ phân bố ở mặt ngoài'
+                    }, {
+                        term: 'Suất điện động của nguồn điện',
+                        def: 'đại lượng đặc trưng cho khả năng thực hiện công của nguồn điện, bằng công của lực lạ dịch chuyển một đơn vị điện tích dương qua nguồn',
+                        fact: 'có đơn vị là Vôn (V) và bằng hiệu điện thế mạch hở của nguồn'
+                    }, {
+                        term: 'Định luật Joule - Lenz',
+                        def: 'định luật xác định nhiệt lượng tỏa ra trên vật dẫn tỉ lệ thuận với điện trở, bình phương cường độ dòng điện và thời gian',
+                        fact: 'được viết dưới dạng Q = R.I².t'
+                    }, {
+                        term: 'Định luật Ohm cho toàn mạch',
+                        def: 'định luật khẳng định cường độ dòng điện trong mạch kín tỉ lệ thuận với suất điện động của nguồn và tỉ lệ nghịch với tổng điện trở toàn mạch',
+                        fact: 'có biểu thức I = E / (R_ngoài + r)'
+                    }, {
+                        term: 'Hiện tượng đoản mạch',
+                        def: 'hiện tượng xảy ra khi nối hai cực của nguồn điện bằng dây dẫn có điện trở rất nhỏ gần bằng không',
+                        fact: 'làm cường độ dòng điện tăng rất lớn có thể gây cháy hỏng nguồn điện'
+                    }]
+                }]
+            }, {
+                id: 'MTH103',
+                code: 'MTH103',
+                name: 'Đại số tuyến tính',
+                credits: '3 Tín chỉ',
+                gradient: 'linear-gradient(135deg, #0284c7, #1e3a8a)',
+                chapters: [{
+                    id: 'MTH103-C1',
+                    title: 'Chương 1: Ma trận, Định thức và Hệ phương trình tuyến tính',
+                    mcqs: [{
+                        q: 'Điều kiện để thực hiện được phép nhân hai ma trận A.B là gì?',
+                        options: ['Số cột của ma trận A bằng số dòng của ma trận B', 'Số dòng của ma trận A bằng số dòng của ma trận B', 'Hai ma trận phải là ma trận vuông cùng cấp', 'Định thức của A phải khác 0'],
+                        ans: 0,
+                        explain: 'Ma trận A cỡ m×n nhân được với ma trận B cỡ n×p cho kết quả cỡ m×p.'
+                    }, {
+                        q: 'Điều kiện cần và đủ để ma trận vuông A khả nghịch (có ma trận nghịch đảo) là gì?',
+                        options: ['det(A) ≠ 0', 'det(A) = 0', 'A là ma trận đối xứng', 'Các phần tử của A đều dương'],
+                        ans: 0,
+                        explain: 'Ma trận vuông A khả nghịch khi và chỉ khi định thức của nó khác 0.'
+                    }, {
+                        q: 'Theo định lý Kronecker - Capelli, hệ phương trình tuyến tính A.X = B có nghiệm khi và chỉ khi nào?',
+                        options: ['rank(A) = rank(A|B)', 'rank(A) < rank(A|B)', 'det(A) = 0', 'Số phương trình bằng số ẩn'],
+                        ans: 0,
+                        explain: 'Hệ tuyến tính tương thích (có nghiệm) khi hạng của ma trận hệ số bằng hạng của ma trận bổ sung.'
+                    }, {
+                        q: 'Nếu định thức của ma trận vuông A cấp n bằng d, thì det(k.A) bằng bao nhiêu?',
+                        options: ['kⁿ . d', 'k . d', 'n.k . d', 'd / kⁿ'],
+                        ans: 0,
+                        explain: 'Khi nhân một ma trận vuông cấp n với số thực k, định thức nhân lên kⁿ lần.'
+                    }, {
+                        q: 'Hệ phương trình tuyến tính thuần nhất A.X = 0 luôn có đặc điểm gì?',
+                        options: ['Luôn có ít nhất nghiệm tầm thường X = 0', 'Luôn vô nghiệm', 'Luôn có vô số nghiệm', 'Chỉ có nghiệm khi det(A) ≠ 0'],
+                        ans: 0,
+                        explain: 'Hệ thuần nhất A.X = 0 luôn nhận véctơ không làm nghiệm tầm thường.'
+                    }],
+                    concepts: [{
+                        term: 'Ma trận chuyển vị',
+                        def: 'ma trận thu được bằng cách đổi dòng thành cột và cột thành dòng của ma trận ban đầu',
+                        fact: 'ký hiệu là Aᵀ và có tính chất (A.B)ᵀ = Bᵀ.Aᵀ'
+                    }, {
+                        term: 'Ma trận đơn vị',
+                        def: 'ma trận vuông có các phần tử trên đường chéo chính bằng 1 và tất cả các phần tử còn lại bằng 0',
+                        fact: 'đóng vai trò phần tử trung hòa trong phép nhân ma trận vuông cùng cấp'
+                    }, {
+                        term: 'Ma trận bậc thang',
+                        def: 'ma trận mà số phần tử 0 đứng đầu mỗi dòng tăng dần từ trên xuống dưới và các dòng bằng 0 nằm ở dưới cùng',
+                        fact: 'giúp xác định nhanh hạng của ma trận bằng số dòng khác không'
+                    }, {
+                        term: 'Hạng của ma trận',
+                        def: 'cấp cao nhất của định thức con khác không trích từ ma trận đó',
+                        fact: 'không thay đổi qua các phép biến đổi sơ cấp trên dòng hoặc cột'
+                    }, {
+                        term: 'Ma trận nghịch đảo',
+                        def: 'ma trận A⁻¹ sao cho A.A⁻¹ = A⁻¹.A = I',
+                        fact: 'là duy nhất đối với mỗi ma trận vuông không suy biến'
+                    }, {
+                        term: 'Định thức cấp n',
+                        def: 'một số thực (hoặc phức) duy nhất gắn với mỗi ma trận vuông cấp n',
+                        fact: 'bằng 0 nếu ma trận có hai dòng (hoặc hai cột) tỉ lệ với nhau'
+                    }, {
+                        term: 'Quy tắc Cramer',
+                        def: 'phương pháp giải hệ n phương trình tuyến tính n ẩn khi định thức ma trận hệ số khác 0',
+                        fact: 'cho nghiệm duy nhất x_i = D_i / D'
+                    }, {
+                        term: 'Phương pháp khử Gauss',
+                        def: 'phương pháp dùng các phép biến đổi sơ cấp trên dòng đưa ma trận mở rộng về dạng bậc thang để giải hệ tuyến tính',
+                        fact: 'áp dụng được cho mọi hệ phương trình tuyến tính bất kỳ'
+                    }, {
+                        term: 'Ma trận đối xứng',
+                        def: 'ma trận vuông thỏa mãn điều kiện bằng chính ma trận chuyển vị của nó (Aᵀ = A)',
+                        fact: 'có các phần tử đối xứng qua đường chéo chính bằng nhau'
+                    }, {
+                        term: 'Ma trận tam giác trên',
+                        def: 'ma trận vuông có tất cả các phần tử nằm phía dưới đường chéo chính đều bằng 0',
+                        fact: 'có định thức bằng tích các phần tử nằm trên đường chéo chính'
+                    }]
+                }, {
+                    id: 'MTH103-C2',
+                    title: 'Chương 2: Không gian véctơ và Ánh xạ tuyến tính',
+                    mcqs: [{
+                        q: 'Số chiều của không gian véctơ Rⁿ là bao nhiêu?',
+                        options: ['n', 'n + 1', 'n - 1', '2n'],
+                        ans: 0,
+                        explain: 'Cơ sở chính tắc của Rⁿ gồm n véctơ đơn vị nên dim(Rⁿ) = n.'
+                    }, {
+                        q: 'Một hệ véctơ có chứa véctơ không (0) thì hệ đó luôn có tính chất gì?',
+                        options: ['Phụ thuộc tuyến tính', 'Độc lập tuyến tính', 'Luôn là cơ sở của không gian', 'Luôn trực giao'],
+                        ans: 0,
+                        explain: 'Mọi hệ véctơ chứa véctơ không đều phụ thuộc tuyến tính.'
+                    }, {
+                        q: 'Cho ánh xạ tuyến tính f: V → W. Công thức liên hệ số chiều giữa Ker(f) và Im(f) là gì?',
+                        options: ['dim(V) = dim(Ker(f)) + dim(Im(f))', 'dim(W) = dim(Ker(f)) + dim(Im(f))', 'dim(Ker(f)) = dim(Im(f))', 'dim(V) = dim(Ker(f)) - dim(Im(f))'],
+                        ans: 0,
+                        explain: 'Theo định lý về số chiều, dim(V) = dim(Ker(f)) + dim(Im(f)).'
+                    }, {
+                        q: 'Ánh xạ tuyến tính f: V → W là đơn ánh khi và chỉ khi nào?',
+                        options: ['Ker(f) = {0}', 'Im(f) = {0}', 'dim(V) > dim(W)', 'f(0) ≠ 0'],
+                        ans: 0,
+                        explain: 'Ánh xạ tuyến tính f là đơn ánh khi hạt nhân Ker(f) chỉ gồm duy nhất véctơ không.'
+                    }, {
+                        q: 'Trong không gian R³, tối đa có bao nhiêu véctơ độc lập tuyến tính?',
+                        options: ['3 véctơ', '2 véctơ', '4 véctơ', 'Vô số véctơ'],
+                        ans: 0,
+                        explain: 'Số lượng tối đa các véctơ độc lập tuyến tính bằng số chiều của không gian (dim R³ = 3).'
+                    }],
+                    concepts: [{
+                        term: 'Không gian véctơ',
+                        def: 'một tập hợp khác rỗng được trang bị hai phép toán cộng véctơ và nhân véctơ với vô hướng thỏa mãn 8 tiên đề',
+                        fact: 'luôn chứa duy nhất một phần tử trung hòa gọi là véctơ không'
+                    }, {
+                        term: 'Không gian con',
+                        def: 'một tập con khác rỗng của không gian véctơ V đóng kín đối với phép cộng và phép nhân vô hướng',
+                        fact: 'bản thân nó cũng tạo thành một không gian véctơ với hai phép toán cảm sinh'
+                    }, {
+                        term: 'Tổ hợp tuyến tính',
+                        def: 'véctơ có dạng k₁u₁ + k₂u₂ + ... + k_mu_m với các hệ số k_i thuộc trường số',
+                        fact: 'tập hợp mọi tổ hợp tuyến tính của một hệ véctơ tạo thành không gian sinh Span'
+                    }, {
+                        term: 'Hệ độc lập tuyến tính',
+                        def: 'hệ véctơ mà tổ hợp tuyến tính của chúng bằng véctơ không chỉ khi tất cả các hệ số đều bằng 0',
+                        fact: 'không có véctơ nào trong hệ biểu diễn tuyến tính được qua các véctơ còn lại'
+                    }, {
+                        term: 'Cơ sở của không gian véctơ',
+                        def: 'một hệ véctơ vừa độc lập tuyến tính vừa là hệ sinh của không gian véctơ đó',
+                        fact: 'mọi cơ sở của cùng một không gian véctơ hữu hạn chiều đều có cùng số phần tử'
+                    }, {
+                        term: 'Tọa độ của véctơ theo cơ sở',
+                        def: 'bộ số duy nhất biểu diễn véctơ đó dưới dạng tổ hợp tuyến tính của các véctơ cơ sở',
+                        fact: 'cho phép chuyển bài toán véctơ trừu tượng về bài toán cột số trong Rⁿ'
+                    }, {
+                        term: 'Ánh xạ tuyến tính',
+                        def: 'ánh xạ f: V → W bảo toàn phép cộng véctơ và phép nhân véctơ với vô hướng',
+                        fact: 'luôn biến véctơ không của V thành véctơ không của W'
+                    }, {
+                        term: 'Hạt nhân Ker(f)',
+                        def: 'tập hợp tất cả các véctơ thuộc V có ảnh qua f bằng véctơ không của W',
+                        fact: 'là một không gian véctơ con của không gian nguồn V'
+                    }, {
+                        term: 'Ảnh Im(f)',
+                        def: 'tập hợp tất cả các ảnh f(v) khi v chạy khắp không gian nguồn V',
+                        fact: 'là một không gian véctơ con của không gian đích W và có số chiều bằng hạng của f'
+                    }, {
+                        term: 'Ma trận của ánh xạ tuyến tính',
+                        def: 'ma trận có các cột là tọa độ ảnh của các véctơ cơ sở không gian nguồn theo cơ sở không gian đích',
+                        fact: 'xác định duy nhất ánh xạ tuyến tính khi đã cố định hai cơ sở'
+                    }]
+                }, {
+                    id: 'MTH103-C3',
+                    title: 'Chương 3: Trị riêng, Véctơ riêng và Dạng toàn phương',
+                    mcqs: [{
+                        q: 'Số thực λ được gọi là trị riêng của ma trận vuông A nếu tồn tại véctơ x ≠ 0 sao cho điều gì xảy ra?',
+                        options: ['A.x = λ.x', 'A.x = 0', 'A + x = λ', 'x.A = λ'],
+                        ans: 0,
+                        explain: 'Định nghĩa trị riêng và véctơ riêng (x ≠ 0): A.x = λ.x.'
+                    }, {
+                        q: 'Phương trình đặc trưng dùng để tìm trị riêng của ma trận vuông A là phương trình nào?',
+                        options: ['det(A - λI) = 0', 'det(A + λI) = 0', 'det(A) = λ', 'A - λI = 0'],
+                        ans: 0,
+                        explain: 'Các trị riêng của A chính là nghiệm của đa thức đặc trưng det(A - λI) = 0.'
+                    }, {
+                        q: 'Tổng tất cả các trị riêng của một ma trận vuông A bằng đại lượng nào?',
+                        options: ['Vết của ma trận (tổng các phần tử trên đường chéo chính)', 'Định thức của ma trận A', 'Hạng của ma trận A', 'Số cấp của ma trận A'],
+                        ans: 0,
+                        explain: 'Tổng các trị riêng (kể cả bội) luôn bằng vết Tr(A), còn tích của chúng bằng det(A).'
+                    }, {
+                        q: 'Ma trận vuông A cấp n chéo hóa được khi và chỉ khi nào?',
+                        options: ['A có n véctơ riêng độc lập tuyến tính', 'A có định thức bằng 0', 'A chỉ có một trị riêng duy nhất', 'A là ma trận tam giác'],
+                        ans: 0,
+                        explain: 'Ma trận vuông cấp n chéo hóa được khi và chỉ khi nó có đủ n véctơ riêng độc lập tuyến tính.'
+                    }, {
+                        q: 'Theo tiêu chuẩn Sylvester, dạng toàn phương xác định dương khi và chỉ khi nào?',
+                        options: ['Tất cả các định thức con chính đều dương', 'Tất cả các định thức con chính đều âm', 'Định thức ma trận bằng 0', 'Các phần tử ngoài đường chéo đều dương'],
+                        ans: 0,
+                        explain: 'Tiêu chuẩn Sylvester: dạng toàn phương xác định dương ⇔ mọi định thức con chính Δ₁, Δ₂, ..., Δₙ > 0.'
+                    }],
+                    concepts: [{
+                        term: 'Véctơ riêng',
+                        def: 'véctơ khác không x thỏa mãn A.x = λ.x, tức là phương của nó không đổi qua phép biến đổi tuyến tính A',
+                        fact: 'ứng với các trị riêng phân biệt thì luôn độc lập tuyến tính với nhau'
+                    }, {
+                        term: 'Không gian con riêng',
+                        def: 'tập hợp gồm véctơ không và tất cả các véctơ riêng ứng với cùng một trị riêng λ',
+                        fact: 'chính là hạt nhân Ker(A - λI)'
+                    }, {
+                        term: 'Ma trận đồng dạng',
+                        def: 'hai ma trận vuông A và B thỏa mãn B = P⁻¹.A.P với một ma trận khả nghịch P',
+                        fact: 'có cùng đa thức đặc trưng, cùng định thức, cùng vết và cùng các trị riêng'
+                    }, {
+                        term: 'Chéo hóa ma trận',
+                        def: 'quá trình tìm ma trận khả nghịch P sao cho P⁻¹.A.P là một ma trận đường chéo',
+                        fact: 'giúp tính lũy thừa bậc cao Aᵏ của ma trận một cách nhanh chóng'
+                    }, {
+                        term: 'Ma trận trực giao',
+                        def: 'ma trận vuông thực Q thỏa mãn điều kiện Qᵀ.Q = I (hay Q⁻¹ = Qᵀ)',
+                        fact: 'có các cột tạo thành một cơ sở trực chuẩn của Rⁿ'
+                    }, {
+                        term: 'Chéo hóa trực giao',
+                        def: 'quá trình chéo hóa ma trận đối xứng thực bằng một ma trận trực giao Q',
+                        fact: 'luôn thực hiện được đối với mọi ma trận đối xứng thực'
+                    }, {
+                        term: 'Tích vô hướng Euclid',
+                        def: 'phép toán gán cho hai véctơ một số thực thỏa mãn tính đối xứng, song tuyến tính và xác định dương',
+                        fact: 'cho phép định nghĩa độ dài véctơ và góc giữa hai véctơ'
+                    }, {
+                        term: 'Quá trình trực giao hóa Gram - Schmidt',
+                        def: 'thuật toán biến đổi một cơ sở bất kỳ thành một cơ sở trực giao hoặc trực chuẩn',
+                        fact: 'giữ nguyên không gian con sinh bởi hệ véctơ ban đầu'
+                    }, {
+                        term: 'Dạng toàn phương',
+                        def: 'đa thức thuần nhất bậc hai của n biến số gắn với một ma trận đối xứng duy nhất',
+                        fact: 'luôn đưa được về dạng chính tắc chỉ chứa các bình phương của biến'
+                    }, {
+                        term: 'Dạng toàn phương xác định dương',
+                        def: 'dạng toàn phương luôn nhận giá trị dương với mọi véctơ x ≠ 0',
+                        fact: 'khi và chỉ khi tất cả các trị riêng của ma trận đối xứng tương ứng đều dương'
+                    }]
+                }]
+            }, {
+                id: 'ENV104',
+                code: 'ENV104',
+                name: 'Giáo dục môi trường đại cương',
+                credits: '2 Tín chỉ',
+                gradient: 'linear-gradient(135deg, #16a34a, #065f46)',
+                chapters: [{
+                    id: 'ENV104-C1',
+                    title: 'Chương 1: Hệ sinh thái và Tài nguyên thiên nhiên',
+                    mcqs: [{
+                        q: 'Thành phần sinh vật sản xuất chủ yếu trong các hệ sinh thái trên cạn là nhóm nào?',
+                        options: ['Thực vật xanh có khả năng quang hợp', 'Động vật ăn thịt bậc cao', 'Vi khuẩn phân hủy', 'Nấm hoại sinh'],
+                        ans: 0,
+                        explain: 'Thực vật xanh tổng hợp chất hữu cơ từ chất vô cơ nhờ năng lượng ánh sáng mặt trời.'
+                    }, {
+                        q: 'Trong chuỗi thức ăn, năng lượng truyền từ bậc dinh dưỡng thấp lên bậc dinh dưỡng cao liền kề thường đạt khoảng bao nhiêu phần trăm?',
+                        options: ['Khoảng 10%', 'Khoảng 90%', 'Khoảng 50%', '100%'],
+                        ans: 0,
+                        explain: 'Theo quy luật hình tháp sinh thái, trung bình chỉ khoảng 10% năng lượng được tích lũy ở bậc dinh dưỡng kế tiếp.'
+                    }, {
+                        q: 'Tài nguyên nào sau đây thuộc nhóm tài nguyên không tái tạo?',
+                        options: ['Than đá, dầu mỏ và khí đốt tự nhiên', 'Năng lượng mặt trời', 'Năng lượng gió', 'Rừng tự nhiên được tái sinh'],
+                        ans: 0,
+                        explain: 'Nhiên liệu hóa thạch mất hàng triệu năm để hình thành nên được xếp vào tài nguyên không tái tạo.'
+                    }, {
+                        q: 'Đa dạng sinh học được xem xét ở ba cấp độ cơ bản nào?',
+                        options: ['Đa dạng di truyền (gen), đa dạng loài và đa dạng hệ sinh thái', 'Đa dạng khí hậu, địa hình và thổ nhưỡng', 'Đa dạng thực vật, vi khuẩn và khoáng sản', 'Đa dạng nông nghiệp, công nghiệp và dịch vụ'],
+                        ans: 0,
+                        explain: 'Ba cấp độ của đa dạng sinh học gồm: đa dạng gen, đa dạng loài và đa dạng hệ sinh thái.'
+                    }, {
+                        q: 'Vai trò chính của sinh vật phân giải (vi khuẩn, nấm) trong hệ sinh thái là gì?',
+                        options: ['Phân hủy xác sinh vật và chất thải hữu cơ thành chất vô cơ trả lại môi trường', 'Quang hợp tạo ra khí oxy', 'Tiêu thụ thực vật bậc một', 'Cố định năng lượng mặt trời'],
+                        ans: 0,
+                        explain: 'Sinh vật phân giải khép kín chu trình tuần hoàn vật chất trong tự nhiên.'
+                    }],
+                    concepts: [{
+                        term: 'Môi trường sống',
+                        def: 'tập hợp các yếu tố tự nhiên và vật chất nhân tạo bao quanh con người, có ảnh hưởng đến đời sống, sản xuất và sự phát triển',
+                        fact: 'gồm ba chức năng cơ bản: không gian sống, nơi cung cấp tài nguyên và nơi chứa đựng chất thải'
+                    }, {
+                        term: 'Hệ sinh thái',
+                        def: 'hệ thống hoàn chỉnh và tương đối ổn định gồm quần xã sinh vật và khu vực sống của quần xã (sinh cảnh)',
+                        fact: 'luôn diễn ra sự trao đổi vật chất và chuyển hóa năng lượng giữa sinh vật với môi trường'
+                    }, {
+                        term: 'Chuỗi thức ăn',
+                        def: 'một dãy gồm nhiều loài sinh vật có quan hệ dinh dưỡng với nhau, loài trước làm thức ăn cho loài sau',
+                        fact: 'bắt đầu bằng sinh vật sản xuất hoặc mùn bã hữu cơ'
+                    }, {
+                        term: 'Lưới thức ăn',
+                        def: 'tập hợp các chuỗi thức ăn có nhiều mắt xích chung đan xen nhau trong một quần xã sinh vật',
+                        fact: 'càng đa dạng và phức tạp thì hệ sinh thái càng bền vững'
+                    }, {
+                        term: 'Sức tải của môi trường',
+                        def: 'giới hạn chịu đựng tối đa của một hệ sinh thái đối với quy mô dân số hoặc mức độ khai thác mà không bị suy thoái',
+                        fact: 'nếu vượt quá ngưỡng này sẽ gây mất cân bằng sinh thái nghiêm trọng'
+                    }, {
+                        term: 'Tài nguyên tái tạo',
+                        def: 'nguồn tài nguyên có khả năng tự duy trì hoặc tự bổ sung liên tục khi được quản lý hợp lý',
+                        fact: 'bao gồm nước ngọt, đất đai, sinh vật, rừng và nguồn lợi thủy sản'
+                    }, {
+                        term: 'Tài nguyên vĩnh cửu',
+                        def: 'nguồn tài nguyên gắn liền với năng lượng vũ trụ như bức xạ mặt trời, gió, thủy triều, địa nhiệt',
+                        fact: 'không bị cạn kiệt do hoạt động khai thác của con người'
+                    }, {
+                        term: 'Chu trình sinh địa hóa',
+                        def: 'sự tuần hoàn của các nguyên tố hóa học (cacbon, nitơ, photpho, nước) giữa cơ thể sinh vật và môi trường vô sinh',
+                        fact: 'giúp duy trì sự cân bằng vật chất trên Trái Đất'
+                    }, {
+                        term: 'Rừng ngập mặn',
+                        def: 'hệ sinh thái đặc thù vùng cửa sông ven biển nhiệt đới và cận nhiệt đới',
+                        fact: 'đóng vai trò lá chắn chống xói lở bờ biển, chắn sóng bão và hấp thụ cacbon rất cao'
+                    }, {
+                        term: 'Vườn quốc gia và Khu bảo tồn',
+                        def: 'những vùng đất hoặc vùng biển được bảo vệ nghiêm ngặt nhằm bảo tồn nguyên vẹn hệ sinh thái và nguồn gen quý hiếm',
+                        fact: 'là biện pháp bảo tồn đa dạng sinh học tại chỗ (in-situ) hiệu quả nhất'
+                    }]
+                }, {
+                    id: 'ENV104-C2',
+                    title: 'Chương 2: Ô nhiễm môi trường và Biến đổi khí hậu',
+                    mcqs: [{
+                        q: 'Khí nhà kính nào đóng góp tỷ trọng lớn nhất vào sự nóng lên toàn cầu do hoạt động của con người?',
+                        options: ['Khí Cacbonic (CO₂)', 'Khí Nitơ (N₂)', 'Khí Oxy (O₂)', 'Khí Argon (Ar)'],
+                        ans: 0,
+                        explain: 'CO₂ phát sinh từ đốt nhiên liệu hóa thạch và phá rừng là tác nhân chính gây hiệu ứng nhà kính tăng cường.'
+                    }, {
+                        q: 'Nguyên nhân chủ yếu gây suy giảm tầng ozone ở tầng bình lưu là do phát thải chất nào?',
+                        options: ['Hợp chất CFCs (Chlorofluorocarbons)', 'Hơi nước (H₂O)', 'Khí Metan (CH₄)', 'Khí Amoniac (NH₃)'],
+                        ans: 0,
+                        explain: 'Các phân tử CFCs bay lên tầng bình lưu bị tia UV phân giải giải phóng nguyên tử Clo phá hủy ozone.'
+                    }, {
+                        q: 'Mưa axit hình thành chủ yếu do sự kết hợp của hơi nước trong khí quyển với hai loại khí thải nào?',
+                        options: ['SO₂ và NOₓ', 'O₂ và H₂', 'CO₂ và CH₄', 'N₂ và He'],
+                        ans: 0,
+                        explain: 'Khí SO₂ và NOₓ phản ứng với hơi nước tạo thành axit sunfuric (H₂SO₄) và axit nitric (HNO₃).'
+                    }, {
+                        q: 'Hiện tượng phú dưỡng (nở hoa nước) ở ao hồ xảy ra do dư thừa quá mức hai nguyên tố dinh dưỡng nào?',
+                        options: ['Nitơ (N) và Photpho (P)', 'Sắt (Fe) và Đồng (Cu)', 'Vàng (Au) và Bạc (Ag)', 'Natri (Na) và Clo (Cl)'],
+                        ans: 0,
+                        explain: 'Dư thừa Nitơ và Photpho từ phân bón, nước thải kích thích tảo phát triển bùng nổ làm cạn kiệt oxy hòa tan.'
+                    }, {
+                        q: 'Chỉ số BOD₅ trong phân tích chất lượng nước dùng để đánh giá điều gì?',
+                        options: ['Mức độ ô nhiễm chất hữu cơ dễ phân hủy sinh học trong nước', 'Độ cứng của nước', 'Nồng độ kim loại nặng', 'Độ phóng xạ của nước'],
+                        ans: 0,
+                        explain: 'BOD₅ là nhu cầu oxy sinh hóa trong 5 ngày để vi sinh vật phân hủy chất hữu cơ.'
+                    }],
+                    concepts: [{
+                        term: 'Ô nhiễm môi trường',
+                        def: 'sự biến đổi tính chất vật lý, hóa học, sinh học của thành phần môi trường không phù hợp với quy chuẩn kỹ thuật môi trường',
+                        fact: 'gây ảnh hưởng xấu đến sức khỏe con người, sinh vật và tự nhiên'
+                    }, {
+                        term: 'Bụi mịn PM2.5',
+                        def: 'các hạt bụi lơ lửng trong không khí có đường kính khí động học nhỏ hơn hoặc bằng 2,5 micromet',
+                        fact: 'có thể xâm nhập sâu vào phế nang phổi và đi vào hệ tuần hoàn máu'
+                    }, {
+                        term: 'Hiệu ứng nhà kính',
+                        def: 'hiện tượng các khí nhà kính hấp thụ bức xạ hồng ngoại phản xạ từ bề mặt Trái Đất làm giữ nhiệt cho khí quyển',
+                        fact: 'nếu gia tăng quá mức sẽ gây biến đổi khí hậu toàn cầu và băng tan'
+                    }, {
+                        term: 'Biến đổi khí hậu',
+                        def: 'sự thay đổi của khí hậu diễn ra trong một khoảng thời gian dài do tác động của các điều kiện tự nhiên và hoạt động của con người',
+                        fact: 'biểu hiện qua nhiệt độ trung bình tăng, nước biển dâng và gia tăng thiên tai cực đoan'
+                    }, {
+                        term: 'Tầng ozone',
+                        def: 'lớp khí quyển nằm ở tầng bình lưu có nồng độ ozone (O₃) cao',
+                        fact: 'hấp thụ phần lớn bức xạ tử ngoại (UV) có hại từ Mặt Trời bảo vệ sự sống trên Trái Đất'
+                    }, {
+                        term: 'Nước biển dâng',
+                        def: 'sự dâng cao mực nước trung bình của các đại dương trên toàn cầu',
+                        fact: 'do sự giãn nở nhiệt của nước biển khi ấm lên và sự tan chảy của các sông băng lục địa'
+                    }, {
+                        term: 'Xâm nhập mặn',
+                        def: 'hiện tượng nước mặn từ biển lấn sâu vào nội đồng và các tầng chứa nước ngọt ven biển',
+                        fact: 'gia tăng mạnh vào mùa khô và chịu tác động lớn bởi nước biển dâng'
+                    }, {
+                        term: 'Sa mạc hóa',
+                        def: 'quá trình suy thoái đất ở các vùng khô hạn, bán khô hạn làm mất khả năng sản xuất sinh học của đất',
+                        fact: 'do biến đổi khí hậu kết hợp với phá rừng và canh tác không bền vững'
+                    }, {
+                        term: 'Ô nhiễm rác thải nhựa đại dương',
+                        def: 'sự tích tụ các sản phẩm nhựa và hạt vi nhựa trong môi trường biển',
+                        fact: 'tồn tại hàng trăm năm và đi vào chuỗi thức ăn thủy sinh ảnh hưởng trực tiếp tới con người'
+                    }, {
+                        term: 'Chỉ số chất lượng không khí (AQI)',
+                        def: 'thang đo tổng hợp phản ánh mức độ sạch hay ô nhiễm của không khí tại một khu vực',
+                        fact: 'giúp cảnh báo mức độ ảnh hưởng của không khí đối với sức khỏe cộng đồng'
+                    }]
+                }, {
+                    id: 'ENV104-C3',
+                    title: 'Chương 3: Phát triển bền vững và Bảo vệ môi trường',
+                    mcqs: [{
+                        q: 'Phát triển bền vững là sự phát triển hài hòa trên ba trụ cột chính nào?',
+                        options: ['Kinh tế - Xã hội - Môi trường', 'Nông nghiệp - Công nghiệp - Du lịch', 'Chính trị - Quân sự - Ngoại giao', 'Giao thông - Xây dựng - Năng lượng'],
+                        ans: 0,
+                        explain: 'Ba trụ cột cốt lõi của phát triển bền vững là tăng trưởng kinh tế, công bằng xã hội và bảo vệ môi trường.'
+                    }, {
+                        q: 'Nguyên tắc 3R trong quản lý chất thải rắn viết tắt của ba hành động nào?',
+                        options: ['Reduce (Tiết giảm) - Reuse (Tái sử dụng) - Recycle (Tái chế)', 'Read - Rewrite - Review', 'Remove - Replace - Repair', 'Run - Rest - Recover'],
+                        ans: 0,
+                        explain: '3R gồm Tiết giảm (Reduce), Tái sử dụng (Reuse) và Tái chế (Recycle), trong đó Tiết giảm được ưu tiên hàng đầu.'
+                    }, {
+                        q: 'Mục tiêu Net Zero (Phát thải ròng bằng 0) có nghĩa là gì?',
+                        options: ['Tổng lượng khí nhà kính phát thải được cân bằng với lượng khí nhà kính được hấp thụ hoặc loại bỏ khỏi khí quyển', 'Cấm hoàn toàn mọi hoạt động công nghiệp', 'Không sử dụng điện năng', 'Chỉ trồng cây mà không sản xuất'],
+                        ans: 0,
+                        explain: 'Net Zero đạt được khi lượng phát thải khí nhà kính bằng với lượng được thu hồi, hấp thụ.'
+                    }, {
+                        q: 'Báo cáo Đánh giá tác động môi trường (ĐTM) được thực hiện ở giai đoạn nào của dự án đầu tư?',
+                        options: ['Giai đoạn chuẩn bị dự án, trước khi triển khai xây dựng vận hành', 'Sau khi dự án đã hoạt động được 10 năm', 'Sau khi đã xảy ra sự cố môi trường', 'Khi dự án giải thể'],
+                        ans: 0,
+                        explain: 'ĐTM nhằm dự báo và đề xuất biện pháp giảm thiểu tác động xấu trước khi dự án đi vào thực hiện.'
+                    }, {
+                        q: 'Hội nghị Thượng đỉnh Trái Đất năm 1992 thông qua Chương trình nghị sự 21 được tổ chức tại đâu?',
+                        options: ['Rio de Janeiro (Brazil)', 'Tokyo (Nhật Bản)', 'London (Anh)', 'Paris (Pháp)'],
+                        ans: 0,
+                        explain: 'Hội nghị Liên Hợp Quốc về Môi trường và Phát triển năm 1992 diễn ra tại Rio de Janeiro.'
+                    }],
+                    concepts: [{
+                        term: 'Phát triển bền vững',
+                        def: 'sự phát triển đáp ứng nhu cầu của thế hệ hiện tại mà không làm tổn hại đến khả năng đáp ứng nhu cầu của các thế hệ tương lai',
+                        fact: 'được phổ biến rộng rãi từ Báo cáo Brundtland năm 1987'
+                    }, {
+                        term: 'Kinh tế tuần hoàn',
+                        def: 'mô hình kinh tế thiết kế nhằm kéo dài vòng đời vật chất, giảm khai thác tài nguyên và biến chất thải của ngành này thành đầu vào của ngành khác',
+                        fact: 'khắc phục nhược điểm của mô hình kinh tế tuyến tính truyền thống (khai thác - sản xuất - thải bỏ)'
+                    }, {
+                        term: 'Kinh tế xanh',
+                        def: 'nền kinh tế giúp nâng cao đời sống con người và công bằng xã hội đồng thời giảm thiểu đáng kể rủi ro môi trường và cạn kiệt sinh thái',
+                        fact: 'gắn liền với năng lượng tái tạo, giao thông xanh và sản xuất sạch hơn'
+                    }, {
+                        term: 'Sản xuất sạch hơn',
+                        def: 'việc áp dụng liên tục chiến lược phòng ngừa tổng hợp về môi trường vào các quá trình sản xuất, sản phẩm và dịch vụ',
+                        fact: 'giúp nâng cao hiệu suất sử dụng nguyên nhiên liệu và giảm phát thải tại nguồn'
+                    }, {
+                        term: 'Đánh giá tác động môi trường (ĐTM)',
+                        def: 'quá trình phân tích, đánh giá, dự báo các tác động đến môi trường của dự án đầu tư để đưa ra giải pháp bảo vệ môi trường',
+                        fact: 'là công cụ quản lý môi trường mang tính phòng ngừa quan trọng'
+                    }, {
+                        term: 'Tín chỉ cacbon',
+                        def: 'chứng nhận có thể giao dịch thương mại thể hiện quyền phát thải một tấn khí CO₂ hoặc khí nhà kính tương đương',
+                        fact: 'tạo động lực tài chính khuyến khích doanh nghiệp cắt giảm phát thải khí nhà kính'
+                    }, {
+                        term: 'Nguyên tắc người gây ô nhiễm phải trả tiền',
+                        def: 'nguyên tắc quy định tổ chức, cá nhân gây ô nhiễm hoặc suy thoái môi trường phải chịu chi phí khắc phục, bồi thường thiệt hại',
+                        fact: 'được thể chế hóa qua thuế bảo vệ môi trường và phí xả thải'
+                    }, {
+                        term: 'Năng lượng tái tạo',
+                        def: 'năng lượng khai thác từ các nguồn tự nhiên vô hạn như mặt trời, gió, sóng biển, địa nhiệt, sinh khối',
+                        fact: 'góp phần thay thế nhiên liệu hóa thạch và giảm phát thải khí nhà kính'
+                    }, {
+                        term: 'Tiêu dùng xanh',
+                        def: 'việc lựa chọn, sử dụng các sản phẩm thân thiện với môi trường, tiết kiệm năng lượng và ít phát sinh rác thải',
+                        fact: 'thúc đẩy doanh nghiệp chuyển đổi sang quy trình sản xuất bền vững'
+                    }, {
+                        term: 'Giáo dục môi trường',
+                        def: 'quá trình hình thành nhận thức, kiến thức, thái độ và hành động đúng đắn của cộng đồng đối với môi trường',
+                        fact: 'giúp mỗi cá nhân chủ động tham gia bảo vệ môi trường sống'
+                    }]
+                }]
+            }, {
+                id: 'SKL105',
+                code: 'SKL105',
+                name: 'Kỹ năng mềm',
+                credits: '2 Tín chỉ',
+                gradient: 'linear-gradient(135deg, #d97706, #92400e)',
+                chapters: [{
+                    id: 'SKL105-C1',
+                    title: 'Chương 1: Kỹ năng giao tiếp và Thuyết trình hiệu quả',
+                    mcqs: [{
+                        q: 'Trong giao tiếp trực tiếp, yếu tố nào thường chiếm tỷ trọng truyền tải cảm xúc và thái độ lớn nhất?',
+                        options: ['Ngôn ngữ cơ thể (ánh mắt, nét mặt, cử chỉ)', 'Nội dung văn bản viết', 'Trang phục đắt tiền', 'Tốc độ nói thật nhanh'],
+                        ans: 0,
+                        explain: 'Ngôn ngữ phi ngôn từ (ánh mắt, biểu cảm, tư thế) truyền tải phần lớn thái độ và cảm xúc của người nói.'
+                    }, {
+                        q: 'Cấu trúc chuẩn của một bài thuyết trình gồm ba phần chính nào?',
+                        options: ['Mở đầu - Thân bài - Kết luận', 'Chào hỏi - Kể chuyện - Đặt câu hỏi', 'Giới thiệu bản thân - Đọc slide - Cảm ơn', 'Phân tích số liệu - Tranh luận - Chấm điểm'],
+                        ans: 0,
+                        explain: 'Bài thuyết trình mạch lạc luôn có 3 phần: Mở đầu thu hút, Thân bài triển khai luận điểm và Kết luận đọng lại thông điệp.'
+                    }, {
+                        q: 'Khi thiết kế slide thuyết trình chuyên nghiệp, nguyên tắc nào sau đây là đúng?',
+                        options: ['Ngắn gọn từ khóa, cỡ chữ rõ ràng, tăng hình ảnh/biểu đồ minh họa', 'Chép toàn bộ văn bản dài lên slide để đọc', 'Dùng nhiều màu chữ sặc sỡ trên nền tối', 'Nhồi nhét thật nhiều hiệu ứng chuyển động'],
+                        ans: 0,
+                        explain: 'Slide chỉ đóng vai trò hỗ trợ trực quan với các ý chính súc tích, tránh biến slide thành trang văn bản.'
+                    }, {
+                        q: 'Lắng nghe tích cực khác với nghe thông thường ở điểm nào?',
+                        options: ['Tập trung chú ý, thấu hiểu thông điệp, phản hồi và không ngắt lời người nói', 'Chỉ nghe để tìm lỗi sai phản bác lại', 'Vừa nghe vừa làm việc riêng trên điện thoại', 'Nghe thụ động không phản hồi'],
+                        ans: 0,
+                        explain: 'Lắng nghe tích cực đòi hỏi sự tập trung toàn diện, đồng cảm và xác nhận lại thông tin với người nói.'
+                    }, {
+                        q: 'Công thức phản hồi tích cực Sandwich (Bánh mì kẹp) thực hiện theo trình tự nào?',
+                        options: ['Khen ngợi điểm tốt - Góp ý điểm cần cải thiện - Động viên khích lệ', 'Phê bình gay gắt - Im lặng - Bỏ đi', 'Chê bai toàn diện - So sánh với người khác - Kết thúc', 'Chỉ khen ngợi mà không góp ý'],
+                        ans: 0,
+                        explain: 'Kỹ thuật Sandwich giúp người nghe dễ tiếp nhận góp ý xây dựng mà không bị tổn thương tự ái.'
+                    }],
+                    concepts: [{
+                        term: 'Giao tiếp phi ngôn ngữ',
+                        def: 'hình thức truyền đạt thông tin thông qua ánh mắt, nét mặt, cử chỉ, tư thế, khoảng cách và ngữ điệu giọng nói',
+                        fact: 'giúp tăng sức thuyết phục và độ chân thực cho lời nói'
+                    }, {
+                        term: 'Lắng nghe thấu cảm',
+                        def: 'cấp độ lắng nghe cao nhất nhằm đặt mình vào vị trí của người nói để hiểu cả nội dung lẫn cảm xúc của họ',
+                        fact: 'xây dựng lòng tin vững chắc trong các mối quan hệ học tập và công việc'
+                    }, {
+                        term: 'Thông điệp "Tôi" (I-Message)',
+                        def: 'cách diễn đạt cảm xúc và mong muốn xuất phát từ góc nhìn của bản thân thay vì đổ lỗi cho người khác',
+                        fact: 'giúp giảm căng thẳng và tránh xung đột trong giao tiếp'
+                    }, {
+                        term: 'Kỹ thuật Hook mở đầu',
+                        def: 'cách mở đầu bài thuyết trình bằng câu hỏi gợi mở, số liệu gây ấn tượng hoặc câu chuyện thực tế',
+                        fact: 'giúp thu hút sự chú ý của khán giả ngay trong 30 giây đầu tiên'
+                    }, {
+                        term: 'Giao tiếp bằng mắt (Eye Contact)',
+                        def: 'việc duy trì ánh nhìn tự nhiên, bao quát tới các khu vực khán giả khi trình bày',
+                        fact: 'thể hiện sự tự tin, tôn trọng người nghe và giúp kiểm soát tương tác hội trường'
+                    }, {
+                        term: 'Nguyên tắc KISS trong thuyết trình',
+                        def: 'nguyên tắc Keep It Short and Simple - giữ cho nội dung trình bày ngắn gọn, đơn giản và dễ hiểu',
+                        fact: 'giúp khán giả nắm bắt nhanh thông điệp cốt lõi'
+                    }, {
+                        term: 'Xử lý câu hỏi Q&A',
+                        def: 'kỹ năng lắng nghe hết câu hỏi, cảm ơn, nhắc lại ý chính và trả lời trọng tâm sau bài thuyết trình',
+                        fact: 'giữ thái độ bình tĩnh và cầu thị ngay cả với câu hỏi phản biện khó'
+                    }, {
+                        term: 'Rào cản giao tiếp',
+                        def: 'những yếu tố tâm lý, ngôn ngữ, định kiến hoặc tiếng ồn làm sai lệch thông tin giữa người gửi và người nhận',
+                        fact: 'cần được nhận diện và loại bỏ để truyền thông hiệu quả'
+                    }, {
+                        term: 'Đặt câu hỏi mở',
+                        def: 'dạng câu hỏi bắt đầu bằng Từ khóa Ai, Cái gì, Tại sao, Như thế nào nhằm khuyến khích đối phương chia sẻ sâu',
+                        fact: 'khai thác được nhiều thông tin hơn so với câu hỏi đóng Có/Không'
+                    }, {
+                        term: 'Thương lượng Win - Win',
+                        def: 'quá trình đàm phán hướng tới giải pháp thỏa mãn lợi ích chính đáng của tất cả các bên tham gia',
+                        fact: 'duy trì quan hệ hợp tác bền vững lâu dài'
+                    }]
+                }, {
+                    id: 'SKL105-C2',
+                    title: 'Chương 2: Kỹ năng làm việc nhóm và Quản lý thời gian',
+                    mcqs: [{
+                        q: 'Theo mô hình của Bruce Tuckman, một nhóm làm việc phát triển qua 5 giai đoạn theo thứ tự nào?',
+                        options: ['Hình thành - Sóng gió - Ổn định - Hiệu suất cao - Kết thúc', 'Ổn định - Hình thành - Sóng gió - Kết thúc - Hiệu suất', 'Sóng gió - Kết thúc - Ổn định - Hình thành - Hiệu suất', 'Hiệu suất - Ổn định - Hình thành - Sóng gió - Kết thúc'],
+                        ans: 0,
+                        explain: '5 giai đoạn của Tuckman: Forming (Hình thành) → Storming (Sóng gió) → Norming (Ổn định) → Performing (Hiệu suất) → Adjourning (Kết thúc).'
+                    }, {
+                        q: 'Trong ma trận quản lý thời gian Eisenhower, nhóm công việc nào cần được ưu tiên làm ngay lập tức?',
+                        options: ['Quan trọng và Khẩn cấp (Góc phần tư I)', 'Không quan trọng và Không khẩn cấp (Góc phần tư IV)', 'Không quan trọng nhưng Khẩn cấp (Góc phần tư III)', 'Chỉ làm việc yêu thích'],
+                        ans: 0,
+                        explain: 'Các nhiệm vụ vừa quan trọng vừa khẩn cấp (như deadline sát hạn, khủng hoảng) cần giải quyết ngay.'
+                    }, {
+                        q: 'Góc phần tư II (Quan trọng nhưng Không khẩn cấp) trong ma trận Eisenhower có ý nghĩa gì?',
+                        options: ['Là vùng đầu tư chiến lược cho phát triển bản thân, lập kế hoạch và học tập dài hạn', 'Là vùng gây lãng phí thời gian cần loại bỏ', 'Là vùng việc vặt nhờ vả', 'Là vùng giải trí thụ động'],
+                        ans: 0,
+                        explain: 'Tập trung vào việc Quan trọng - Không khẩn cấp giúp giảm thiểu áp lực nước đến chân mới nhảy.'
+                    }, {
+                        q: 'Kỹ thuật quản lý thời gian Pomodoro truyền thống chia thời gian làm việc theo chu kỳ nào?',
+                        options: ['25 phút tập trung làm việc và 5 phút nghỉ ngắn', '90 phút làm việc và 30 phút ngủ', '5 phút làm việc và 25 phút giải trí', '3 giờ làm việc liên tục không nghỉ'],
+                        ans: 0,
+                        explain: 'Một chu kỳ Pomodoro chuẩn gồm 25 phút tập trung cao độ sau đó nghỉ ngơi 5 phút.'
+                    }, {
+                        q: 'Nguyên tắc phân công công việc trong nhóm hiệu quả dựa trên cơ sở nào?',
+                        options: ['Đúng người, đúng năng lực sở trường, rõ trách nhiệm và thời hạn hoàn thành', 'Giao hết việc khó cho một người làm', 'Không cần đặt thời hạn cụ thể', 'Phân công ngẫu nhiên không theo dõi'],
+                        ans: 0,
+                        explain: 'Phân công dựa trên thế mạnh và gắn trách nhiệm rõ ràng giúp phát huy sức mạnh tập thể.'
+                    }],
+                    concepts: [{
+                        term: 'Giai đoạn Sóng gió (Storming)',
+                        def: 'giai đoạn các thành viên nhóm bắt đầu bộc lộ cá tính, dễ phát sinh bất đồng quan điểm về cách làm và vai trò',
+                        fact: 'cần sự điều phối khéo léo của trưởng nhóm để thiết lập quy tắc chung'
+                    }, {
+                        term: 'Giai đoạn Hiệu suất (Performing)',
+                        def: 'giai đoạn nhóm vận hành trơn tru, các thành viên phối hợp ăn ý và tập trung cao độ vào mục tiêu chung',
+                        fact: 'đạt năng suất và chất lượng công việc cao nhất'
+                    }, {
+                        term: 'Nguyên tắc SMART',
+                        def: 'tiêu chuẩn thiết lập mục tiêu gồm Cụ thể, Đo lường được, Khả thi, Thực tế và Có thời hạn',
+                        fact: 'giúp kế hoạch nhóm rõ ràng và dễ đánh giá tiến độ'
+                    }, {
+                        term: 'Nguyên lý Pareto (80/20)',
+                        def: 'nguyên lý chỉ ra khoảng 80% kết quả đạt được đến từ 20% công việc cốt lõi quan trọng nhất',
+                        fact: 'nhắc nhở tập trung nguồn lực vào các nhiệm vụ tạo giá trị cao nhất'
+                    }, {
+                        term: 'Kẻ cắp thời gian (Time Wasters)',
+                        def: 'những thói quen trì hoãn, lướt mạng xã hội vô thức, thiếu kế hoạch và ôm đồm việc vặt',
+                        fact: 'làm suy giảm nghiêm trọng hiệu suất học tập và làm việc'
+                    }, {
+                        term: 'Trách nhiệm giải trình (Accountability)',
+                        def: 'cam kết của mỗi cá nhân chịu trách nhiệm hoàn toàn về kết quả phần việc mình đảm nhận trong nhóm',
+                        fact: 'loại bỏ tình trạng ỷ lại và đùn đẩy trách nhiệm'
+                    }, {
+                        term: 'Ủy quyền (Delegation)',
+                        def: 'việc giao phó nhiệm vụ kèm quyền hạn phù hợp cho thành viên có năng lực thực hiện',
+                        fact: 'giúp trưởng nhóm giảm tải và phát triển năng lực cho các thành viên'
+                    }, {
+                        term: 'Hiệu ứng ỷ lại xã hội (Social Loafing)',
+                        def: 'hiện tượng một số cá nhân giảm nỗ lực khi làm việc chung nhóm so với khi làm việc độc lập',
+                        fact: 'được khắc phục bằng cách đánh giá minh bạch đóng góp từng thành viên'
+                    }, {
+                        term: 'Biên bản cuộc họp nhóm',
+                        def: 'tài liệu ghi nhận ngắn gọn các quyết định thống nhất, người phụ trách và thời hạn sau mỗi buổi họp',
+                        fact: 'đảm bảo mọi thành viên nắm rõ việc cần làm'
+                    }, {
+                        term: 'Time-blocking (Chặn khối thời gian)',
+                        def: 'phương pháp chia lịch trong ngày thành từng khung giờ cố định dành riêng cho từng nhiệm vụ cụ thể',
+                        fact: 'giúp duy trì sự tập trung sâu và hạn chế làm đa nhiệm kém hiệu quả'
+                    }]
+                }, {
+                    id: 'SKL105-C3',
+                    title: 'Chương 3: Tư duy phản biện và Giải quyết vấn đề',
+                    mcqs: [{
+                        q: 'Tư duy phản biện (Critical Thinking) được hiểu đúng nhất là gì?',
+                        options: ['Quá trình phân tích, đánh giá thông tin một cách khách quan, logic và có bằng chứng trước khi kết luận', 'Thói quen luôn phản đối và chê bai ý kiến của người khác', 'Tranh cãi bằng mọi giá để giành phần thắng', 'Tin tưởng tuyệt đối vào mọi thông tin trên mạng'],
+                        ans: 0,
+                        explain: 'Tư duy phản biện là tư duy độc lập, khách quan, dựa trên lập luận logic và bằng chứng xác thực.'
+                    }, {
+                        q: 'Kỹ thuật "5 Whys" (5 câu hỏi Tại sao) dùng để làm gì trong giải quyết vấn đề?',
+                        options: ['Truy tìm đến tận cùng nguyên nhân gốc rễ của vấn đề', 'Trì hoãn việc ra quyết định', 'Đổ lỗi cho người thực hiện', 'Tạo thêm nhiều vấn đề phức tạp'],
+                        ans: 0,
+                        explain: 'Đặt liên tiếp khoảng 5 câu hỏi Tại sao giúp bóc tách triệu chứng bề ngoài để tìm nguyên nhân gốc rễ.'
+                    }, {
+                        q: 'Sơ đồ xương cá (Ishikawa) thường dùng để phân tích nguyên nhân vấn đề theo các nhóm yếu tố nào?',
+                        options: ['Con người, Phương pháp, Máy móc/Công cụ, Nguyên vật liệu, Môi trường', 'Màu sắc, Âm thanh, Ánh sáng', 'Thứ Hai, Thứ Ba, Thứ Tư', 'Chỉ duy nhất lỗi của cá nhân'],
+                        ans: 0,
+                        explain: 'Sơ đồ xương cá hệ thống hóa các nhóm nguyên nhân tác động đến một kết quả/sự cố.'
+                    }, {
+                        q: 'Phương pháp tư duy 6 chiếc mũ (Six Thinking Hats) là của tác giả nào?',
+                        options: ['Edward de Bono', 'Albert Einstein', 'Isaac Newton', 'Sigmund Freud'],
+                        ans: 0,
+                        explain: 'Edward de Bono đề xuất 6 chiếc mũ tư duy giúp xem xét vấn đề từ 6 góc nhìn toàn diện.'
+                    }, {
+                        q: 'Trong phương pháp 6 chiếc mũ tư duy, chiếc mũ màu Trắng đại diện cho góc nhìn nào?',
+                        options: ['Dữ liệu, thông tin, số liệu khách quan và sự thật', 'Cảm xúc và trực giác', 'Sự lạc quan và lợi ích', 'Cảnh báo rủi ro và điểm yếu'],
+                        ans: 0,
+                        explain: 'Mũ Trắng tập trung vào dữ kiện khách quan; Mũ Đỏ là cảm xúc; Mũ Đen là rủi ro; Mũ Vàng là tích cực; Mũ Xanh lá là sáng tạo; Mũ Xanh dương là điều phối.'
+                    }],
+                    concepts: [{
+                        term: 'Thiên kiến xác nhận (Confirmation Bias)',
+                        def: 'xu hướng chỉ tìm kiếm và tin vào những thông tin củng cố niềm tin có sẵn mà bỏ qua bằng chứng trái chiều',
+                        fact: 'là một trong những rào cản lớn nhất của tư duy phản biện'
+                    }, {
+                        term: 'Ngụy biện công kích cá nhân (Ad Hominem)',
+                        def: 'lỗi lập luận tấn công vào đặc điểm cá nhân của người nói thay vì phản bác nội dung lập luận của họ',
+                        fact: 'làm mất tính khách quan và logic trong tranh luận'
+                    }, {
+                        term: 'Ngụy biện khái quát hóa vội vã',
+                        def: 'việc rút ra kết luận chung cho toàn bộ sự việc chỉ dựa trên một vài trường hợp cá biệt ít ỏi',
+                        fact: 'dễ dẫn tới nhận định sai lệch thực tế'
+                    }, {
+                        term: 'Công não (Brainstorming)',
+                        def: 'kỹ thuật tư duy tập thể khuyến khích đưa ra thật nhiều ý tưởng sáng tạo mà không phê phán ngay lập tức',
+                        fact: 'giúp mở rộng không gian giải pháp trước khi sàng lọc'
+                    }, {
+                        term: 'Nguyên nhân gốc rễ (Root Cause)',
+                        def: 'nguyên nhân sâu xa ban đầu tạo ra chuỗi sự kiện dẫn đến vấn đề hiện tại',
+                        fact: 'giải quyết được nguyên nhân gốc rễ sẽ ngăn chặn vấn đề tái diễn'
+                    }, {
+                        term: 'Mũ Xanh lá (Green Hat)',
+                        def: 'chiếc mũ đại diện cho tư duy sáng tạo, tìm kiếm ý tưởng mới mẻ và giải pháp đột phá',
+                        fact: 'khuyến khích thoát khỏi lối mòn tư duy thông thường'
+                    }, {
+                        term: 'Mũ Đen (Black Hat)',
+                        def: 'chiếc mũ đại diện cho sự thận trọng, phân tích rủi ro, điểm yếu và những bất cập tiềm ẩn của phương án',
+                        fact: 'giúp phòng ngừa thất bại trước khi triển khai quyết định'
+                    }, {
+                        term: 'Phân tích SWOT',
+                        def: 'công cụ đánh giá 4 yếu tố: Điểm mạnh, Điểm yếu (nội tại) và Cơ hội, Thách thức (bên ngoài)',
+                        fact: 'hỗ trợ ra quyết định chiến lược cho cá nhân và tổ chức'
+                    }, {
+                        term: 'Quy trình giải quyết vấn đề 5 bước',
+                        def: 'trình tự gồm: Nhận diện vấn đề → Phân tích nguyên nhân → Đề xuất giải pháp → Lựa chọn & Thực thi → Đánh giá kết quả',
+                        fact: 'giúp xử lý sự cố một cách bài bản và khoa học'
+                    }, {
+                        term: 'Lập luận diễn dịch',
+                        def: 'quá trình suy luận đi từ nguyên lý chung đã biết đến kết luận cho trường hợp cụ thể',
+                        fact: 'nếu tiền đề đúng và suy luận hợp logic thì kết luận chắc chắn đúng'
+                    }]
+                }]
+            }, {
+                id: 'ENT106',
+                code: 'ENT106',
+                name: 'Khởi nghiệp đổi mới sáng tạo',
+                credits: '2 Tín chỉ',
+                gradient: 'linear-gradient(135deg, #7c3aed, #4c1d95)',
+                chapters: [{
+                    id: 'ENT106-C1',
+                    title: 'Chương 1: Tư duy đổi mới sáng tạo và Nhận diện cơ hội',
+                    mcqs: [{
+                        q: 'Điểm khác biệt cốt lõi giữa khởi nghiệp đổi mới sáng tạo (Startup) và doanh nghiệp truyền thống (SME) là gì?',
+                        options: ['Tạo ra sản phẩm/mô hình kinh doanh mới có khả năng tăng trưởng nhanh và nhân rộng quy mô', 'Chỉ mở một cửa hàng nhỏ phục vụ khu phố cố định', 'Không cần quan tâm đến nhu cầu khách hàng', 'Hoạt động không cần công nghệ hay sáng tạo'],
+                        ans: 0,
+                        explain: 'Startup hướng tới giải pháp mới mẻ, sáng tạo và khả năng mở rộng quy mô (scalability) vượt trội.'
+                    }, {
+                        q: 'Quy trình Tư duy thiết kế (Design Thinking) gồm 5 bước theo trình tự nào?',
+                        options: ['Thấu cảm - Xác định vấn đề - Ý tưởng hóa - Tạo mẫu thử - Kiểm thử', 'Bán hàng - Thu tiền - Quảng cáo - Sản xuất - Đóng gói', 'Gọi vốn - Tuyển dụng - Thuê văn phòng - Khai trương - Họp báo', 'Lập kế hoạch - Vay ngân hàng - Mua máy móc - Tuyển kế toán'],
+                        ans: 0,
+                        explain: '5 bước Design Thinking lấy con người làm trung tâm: Empathize → Define → Ideate → Prototype → Test.'
+                    }, {
+                        q: 'Sản phẩm khả dụng tối thiểu (MVP - Minimum Viable Product) là gì?',
+                        options: ['Phiên bản sản phẩm có đủ tính năng cốt lõi nhất để kiểm chứng phản hồi của khách hàng sớm với chi phí thấp', 'Sản phẩm hoàn thiện 100% sau nhiều năm nghiên cứu bí mật', 'Sản phẩm bị lỗi không thể sử dụng', 'Bản vẽ tay trên giấy không chạy được'],
+                        ans: 0,
+                        explain: 'MVP giúp startup học hỏi nhanh từ thị trường thực tế trước khi đầu tư nguồn lực lớn.'
+                    }, {
+                        q: 'Theo Steve Blank, "Startup" được định nghĩa là gì?',
+                        options: ['Một tổ chức tạm thời được thiết kế để tìm kiếm một mô hình kinh doanh có thể lặp lại và mở rộng', 'Một tập đoàn đa quốc gia lâu đời', 'Một cơ quan hành chính sự nghiệp', 'Một quỹ từ thiện phi lợi nhuận'],
+                        ans: 0,
+                        explain: 'Đây là định nghĩa kinh điển của Steve Blank về bản chất của doanh nghiệp khởi nghiệp.'
+                    }, {
+                        q: 'Bước đầu tiên "Thấu cảm (Empathize)" trong Design Thinking yêu cầu người khởi nghiệp làm gì?',
+                        options: ['Quan sát, phỏng vấn và đặt mình vào hoàn cảnh của khách hàng để hiểu nỗi đau thực sự của họ', 'Ngồi trong phòng tự đoán nhu cầu thị trường', 'Sao chép nguyên mẫu sản phẩm đối thủ', 'Chỉ tập trung vào lập trình kỹ thuật'],
+                        ans: 0,
+                        explain: 'Thấu cảm giúp phát hiện đúng vấn đề mà khách hàng thực sự sẵn sàng trả tiền để giải quyết.'
+                    }],
+                    concepts: [{
+                        term: 'Đổi mới sáng tạo (Innovation)',
+                        def: 'việc tạo ra và ứng dụng những ý tưởng, sản phẩm, quy trình hoặc mô hình mới mang lại giá trị kinh tế - xã hội thiết thực',
+                        fact: 'khác với sáng chế thuần túy ở chỗ nó được thương mại hóa thành công'
+                    }, {
+                        term: 'Nỗi đau khách hàng (Customer Pain)',
+                        def: 'những khó khăn, bất tiện, chi phí cao hoặc rủi ro mà khách hàng đang gặp phải chưa được giải quyết tốt',
+                        fact: 'là điểm khởi đầu quan trọng nhất để hình thành ý tưởng khởi nghiệp'
+                    }, {
+                        term: 'Đổi mới sáng tạo đột phá (Disruptive Innovation)',
+                        def: 'sự đổi mới tạo ra thị trường và mạng lưới giá trị mới, dần thay thế các công nghệ hoặc doanh nghiệp dẫn đầu cũ',
+                        fact: 'thường bắt đầu từ phân khúc bình dân hoặc thị trường ngách bị bỏ quên'
+                    }, {
+                        term: 'Khởi nghiệp tinh gọn (Lean Startup)',
+                        def: 'phương pháp xây dựng doanh nghiệp dựa trên vòng lặp Xây dựng - Đo lường - Học hỏi nhằm giảm thiểu lãng phí',
+                        fact: 'do Eric Ries hệ thống hóa và phổ biến rộng rãi'
+                    }, {
+                        term: 'Xoay trục (Pivot)',
+                        def: 'sự điều chỉnh có định hướng chiến lược về sản phẩm, phân khúc khách hàng hoặc mô hình doanh thu dựa trên dữ liệu kiểm thử',
+                        fact: 'không phải là bỏ cuộc mà là thay đổi cách tiếp cận để đạt sự phù hợp thị trường'
+                    }, {
+                        term: 'Sự phù hợp sản phẩm - thị trường (Product-Market Fit)',
+                        def: 'trạng thái sản phẩm đáp ứng đúng nhu cầu mạnh mẽ của thị trường và được khách hàng đón nhận tự nhiên',
+                        fact: 'là cột mốc sống còn trước khi startup đẩy mạnh tăng trưởng quy mô'
+                    }, {
+                        term: 'Tạo mẫu thử (Prototype)',
+                        def: 'việc dựng mô hình mô phỏng trực quan, chi phí thấp của giải pháp để người dùng trải nghiệm và góp ý',
+                        fact: 'giúp phát hiện sớm lỗi thiết kế trước khi sản xuất hàng loạt'
+                    }, {
+                        term: 'Chiến lược Đại dương xanh',
+                        def: 'chiến lược tạo ra khoảng trống thị trường mới không có cạnh tranh trực tiếp bằng cách kết hợp khác biệt hóa và chi phí hợp lý',
+                        fact: 'giúp startup tránh đối đầu trực diện với các đối thủ lớn ở đại dương đỏ'
+                    }, {
+                        term: 'Tài sản trí tuệ',
+                        def: 'các kết quả sáng tạo trí tuệ như sáng chế, giải pháp hữu ích, nhãn hiệu, bản quyền tác giả được pháp luật bảo hộ',
+                        fact: 'tạo lợi thế cạnh tranh bền vững cho doanh nghiệp khởi nghiệp'
+                    }, {
+                        term: 'Hệ sinh thái khởi nghiệp',
+                        def: 'mạng lưới liên kết giữa các startup, vườn ươm, quỹ đầu tư, trường đại học và cơ quan hỗ trợ',
+                        fact: 'cung cấp nguồn lực, cố vấn và môi trường thuận lợi cho doanh nghiệp non trẻ'
+                    }]
+                }, {
+                    id: 'ENT106-C2',
+                    title: 'Chương 2: Xây dựng mô hình kinh doanh Canvas (BMC)',
+                    mcqs: [{
+                        q: 'Khung mô hình kinh doanh Business Model Canvas (BMC) của Alexander Osterwalder gồm bao nhiêu thành tố?',
+                        options: ['9 thành tố', '5 thành tố', '7 thành tố', '12 thành tố'],
+                        ans: 0,
+                        explain: 'Business Model Canvas gồm đúng 9 khối thành tố liên kết chặt chẽ trên một trang giấy.'
+                    }, {
+                        q: 'Trong mô hình BMC, thành tố trung tâm kết nối giữa khách hàng và hoạt động nội bộ doanh nghiệp là gì?',
+                        options: ['Giải pháp giá trị (Value Propositions)', 'Cơ cấu chi phí (Cost Structure)', 'Đối tác chính (Key Partners)', 'Nguồn lực chính (Key Resources)'],
+                        ans: 0,
+                        explain: 'Giải pháp giá trị nằm ở trung tâm BMC, giải thích lý do vì sao khách hàng chọn sản phẩm của bạn.'
+                    }, {
+                        q: 'Khối "Phân khúc khách hàng (Customer Segments)" trả lời câu hỏi cốt lõi nào?',
+                        options: ['Chúng ta đang tạo ra giá trị cho ai và ai là khách hàng quan trọng nhất?', 'Chúng ta tốn bao nhiêu tiền thuê mặt bằng?', 'Chúng ta cần mua phần mềm gì?', 'Ai là nhà cung cấp nguyên liệu?'],
+                        ans: 0,
+                        explain: 'Phân khúc khách hàng xác định rõ nhóm đối tượng mục tiêu mà doanh nghiệp phục vụ.'
+                    }, {
+                        q: 'Mô hình doanh thu Freemium hoạt động theo cơ chế nào?',
+                        options: ['Cung cấp miễn phí phiên bản cơ bản và thu phí đối với các tính năng nâng cao/cao cấp', 'Bắt buộc trả toàn bộ tiền trước khi dùng thử', 'Chỉ bán hàng qua đấu giá', 'Hoàn toàn miễn phí không có nguồn thu'],
+                        ans: 0,
+                        explain: 'Freemium (Free + Premium) rất phổ biến ở các ứng dụng số và phần mềm trực tuyến.'
+                    }, {
+                        q: 'Trong BMC, nhóm 4 thành tố nằm ở nửa bên phải (Phân khúc KH, Giải pháp giá trị, Kênh phân phối, Quan hệ KH, Dòng doanh thu) tập trung vào yếu tố nào?',
+                        options: ['Giá trị mang lại cho khách hàng và tạo ra doanh thu', 'Chi phí vận hành nhà máy', 'Quản lý hành chính nội bộ', 'Tuyển dụng nhân sự kế toán'],
+                        ans: 0,
+                        explain: 'Nửa bên phải BMC tập trung vào thị trường, khách hàng và doanh thu; nửa bên trái tập trung vào hạ tầng và chi phí.'
+                    }],
+                    concepts: [{
+                        term: 'Giải pháp giá trị (Value Proposition)',
+                        def: 'tập hợp các lợi ích, tính năng độc đáo mà sản phẩm hoặc dịch vụ mang lại để giải quyết vấn đề cho phân khúc khách hàng',
+                        fact: 'là yếu tố tạo nên sự khác biệt cạnh tranh trực tiếp trên thị trường'
+                    }, {
+                        term: 'Kênh phân phối (Channels)',
+                        def: 'các điểm tiếp xúc và phương thức doanh nghiệp dùng để truyền thông, bán hàng và chuyển giao giá trị tới khách hàng',
+                        fact: 'gồm kênh trực tiếp (website, cửa hàng riêng) và kênh gián tiếp (đại lý, sàn TMĐT)'
+                    }, {
+                        term: 'Quan hệ khách hàng (Customer Relationships)',
+                        def: 'kiểu tương tác mà doanh nghiệp thiết lập với từng phân khúc khách hàng để thu hút, giữ chân và tăng doanh số',
+                        fact: 'có thể là hỗ trợ cá nhân, tự phục vụ, cộng đồng hoặc hệ thống tự động'
+                    }, {
+                        term: 'Dòng doanh thu (Revenue Streams)',
+                        def: 'các nguồn tiền mặt doanh nghiệp tạo ra từ mỗi phân khúc khách hàng',
+                        fact: 'có thể đến từ bán đứt sản phẩm, phí thuê bao định kỳ, phí môi giới hoặc quảng cáo'
+                    }, {
+                        term: 'Nguồn lực chính (Key Resources)',
+                        def: 'những tài sản quan trọng nhất (vật chất, trí tuệ, nhân lực, tài chính) cần thiết để vận hành mô hình kinh doanh',
+                        fact: 'quyết định khả năng tạo ra và duy trì giải pháp giá trị'
+                    }, {
+                        term: 'Hoạt động chính (Key Activities)',
+                        def: 'những công việc quan trọng nhất doanh nghiệp bắt buộc phải thực hiện để mô hình kinh doanh vận hành thành công',
+                        fact: 'thường thuộc nhóm sản xuất, giải quyết vấn đề hoặc phát triển nền tảng'
+                    }, {
+                        term: 'Đối tác chính (Key Partners)',
+                        def: 'mạng lưới các nhà cung cấp và đối tác giúp mô hình kinh doanh hoạt động hiệu quả và giảm thiểu rủi ro',
+                        fact: 'giúp tối ưu hóa nguồn lực và tận dụng lợi thế quy mô'
+                    }, {
+                        term: 'Cơ cấu chi phí (Cost Structure)',
+                        def: 'toàn bộ các khoản chi phí phát sinh để vận hành mô hình kinh doanh',
+                        fact: 'bao gồm chi phí cố định và chi phí biến đổi'
+                    }, {
+                        term: 'Mô hình thuê bao (Subscription)',
+                        def: 'mô hình kinh doanh thu phí định kỳ theo tháng hoặc năm để khách hàng duy trì quyền truy cập dịch vụ',
+                        fact: 'giúp doanh nghiệp dự báo dòng tiền ổn định và tăng giá trị vòng đời khách hàng'
+                    }, {
+                        term: 'Lợi thế cạnh tranh không công bằng (Unfair Advantage)',
+                        def: 'yếu tố độc quyền, bí quyết công nghệ hoặc mạng lưới đặc biệt mà đối thủ không thể dễ dàng sao chép hay mua được',
+                        fact: 'được nhấn mạnh trong khung Lean Canvas của Ash Maurya'
+                    }]
+                }, {
+                    id: 'ENT106-C3',
+                    title: 'Chương 3: Gọi vốn và Triển khai dự án khởi nghiệp',
+                    mcqs: [{
+                        q: 'Nguồn vốn đầu tiên của đa số các dự án khởi nghiệp ở giai đoạn ý tưởng thường đến từ đâu?',
+                        options: ['Vốn tự có của nhà sáng lập, gia đình và bạn bè (3F - Friends, Family, Fools)', 'Phát hành cổ phiếu trên sàn chứng khoán quốc tế', 'Vay tín chấp hàng trăm tỷ từ ngân hàng thương mại', 'Quỹ đầu tư mạo hiểm giai đoạn tăng trưởng'],
+                        ans: 0,
+                        explain: 'Giai đoạn khởi sự ban đầu thường dùng vốn tự thân (Bootstrapping) và nguồn 3F.'
+                    }, {
+                        q: 'Nhà đầu tư thiên thần (Angel Investor) là ai?',
+                        options: ['Cá nhân có tiềm lực tài chính đầu tư vốn cá nhân và chia sẻ kinh nghiệm cho startup ở giai đoạn sớm', 'Ngân hàng nhà nước cấp vốn không hoàn lại', 'Công ty bảo hiểm nhân thọ', 'Cơ quan thuế địa phương'],
+                        ans: 0,
+                        explain: 'Nhà đầu tư thiên thần rót vốn giai đoạn hạt giống đổi lấy cổ phần và thường trực tiếp cố vấn cho startup.'
+                    }, {
+                        q: 'Bài thuyết trình gọi vốn ngắn gọn trước nhà đầu tư trong khoảng 3 - 5 phút được gọi là gì?',
+                        options: ['Pitching (Elevator Pitch / Pitch Deck)', 'Báo cáo kiểm toán cuối năm', 'Hợp đồng lao động', 'Biên bản bàn giao tài sản'],
+                        ans: 0,
+                        explain: 'Pitching là nghệ thuật trình bày súc tích vấn đề, giải pháp, thị trường và mô hình kinh doanh để thuyết phục nhà đầu tư.'
+                    }, {
+                        q: 'Điểm hòa vốn (Break-even Point) trong tài chính khởi nghiệp là điểm tại đó điều gì xảy ra?',
+                        options: ['Tổng doanh thu bằng tổng chi phí (lợi nhuận bằng 0)', 'Doanh thu bằng 0', 'Chi phí cố định bằng 0', 'Công ty phá sản'],
+                        ans: 0,
+                        explain: 'Tại điểm hòa vốn, doanh thu vừa đủ bù đắp toàn bộ chi phí cố định và chi phí biến đổi.'
+                    }, {
+                        q: 'Tỷ lệ đốt tiền (Burn Rate) của một startup phản ánh điều gì?',
+                        options: ['Tốc độ tiêu tốn lượng tiền mặt dự trữ mỗi tháng trước khi có dòng tiền dương', 'Tốc độ tăng trưởng số lượng nhân viên', 'Tỷ lệ phần trăm thuế thu nhập doanh nghiệp', 'Số lượng khách hàng mới mỗi ngày'],
+                        ans: 0,
+                        explain: 'Burn Rate cho biết startup tiêu bao nhiêu tiền mỗi tháng và còn duy trì hoạt động được bao lâu (Runway).'
+                    }],
+                    concepts: [{
+                        term: 'Tự lực tài chính (Bootstrapping)',
+                        def: 'chiến lược khởi nghiệp bằng nguồn vốn tiết kiệm cá nhân và doanh thu bán hàng sớm mà không phụ thuộc vốn đầu tư ngoài',
+                        fact: 'giúp nhà sáng lập giữ toàn quyền kiểm soát công ty'
+                    }, {
+                        term: 'Gọi vốn cộng đồng (Crowdfunding)',
+                        def: 'hình thức huy động những khoản đóng góp nhỏ từ đông đảo công chúng thông qua các nền tảng trực tuyến',
+                        fact: 'vừa giúp có vốn triển khai vừa kiểm chứng trước nhu cầu thị trường'
+                    }, {
+                        term: 'Vòng gọi vốn hạt giống (Seed Round)',
+                        def: 'vòng gọi vốn chính thức đầu tiên nhằm tài trợ cho nghiên cứu sản phẩm, kiểm thử thị trường và hoàn thiện đội ngũ',
+                        fact: 'thường đến từ nhà đầu tư thiên thần hoặc các quỹ hạt giống'
+                    }, {
+                        term: 'Quỹ đầu tư mạo hiểm (Venture Capital - VC)',
+                        def: 'quỹ tài chính chuyên đầu tư vào các công ty khởi nghiệp có tiềm năng tăng trưởng nhanh nhưng rủi ro cao',
+                        fact: 'rót vốn theo từng vòng Series A, B, C để mở rộng quy mô thị trường'
+                    }, {
+                        term: 'Pitch Deck',
+                        def: 'bộ slide trình bày ngắn gọn (thường 10 - 15 trang) tóm tắt toàn diện dự án khởi nghiệp gửi nhà đầu tư',
+                        fact: 'bao gồm vấn đề, giải pháp, quy mô thị trường, đội ngũ, tài chính và nhu cầu gọi vốn'
+                    }, {
+                        term: 'Định giá doanh nghiệp (Valuation)',
+                        def: 'quá trình xác định giá trị kinh tế hiện tại của công ty khởi nghiệp làm cơ sở chia tỷ lệ cổ phần khi gọi vốn',
+                        fact: 'gồm định giá trước đầu tư (Pre-money) và sau đầu tư (Post-money)'
+                    }, {
+                        term: 'Đường băng tài chính (Runway)',
+                        def: 'số tháng mà startup có thể tiếp tục hoạt động với lượng tiền mặt hiện có dựa trên tốc độ đốt tiền hàng tháng',
+                        fact: 'được tính bằng Tiền mặt hiện có chia cho Burn Rate hàng tháng'
+                    }, {
+                        term: 'Chi phí thu hút khách hàng (CAC)',
+                        def: 'tổng chi phí marketing và bán hàng chia cho số lượng khách hàng mới có được trong kỳ',
+                        fact: 'cần nhỏ hơn đáng kể so với giá trị vòng đời khách hàng (LTV) để kinh doanh có lãi'
+                    }, {
+                        term: 'Giá trị vòng đời khách hàng (LTV)',
+                        def: 'tổng doanh thu ròng dự kiến mà một khách hàng mang lại trong suốt thời gian gắn bó với doanh nghiệp',
+                        fact: 'tỷ lệ LTV/CAC ≥ 3 thường được xem là dấu hiệu mô hình tăng trưởng khỏe mạnh'
+                    }, {
+                        term: 'Vườn ươm khởi nghiệp (Incubator)',
+                        def: 'tổ chức hỗ trợ các startup giai đoạn đầu về không gian làm việc, đào tạo, cố vấn và kết nối mạng lưới',
+                        fact: 'giúp giảm tỷ lệ thất bại của các dự án mới thành lập'
+                    }]
+                }]
+            }, {
+                id: 'ICT107',
+                code: 'ICT107',
+                name: 'Nhập môn công nghệ số, trí tuệ nhân tạo và ứng dụng',
+                credits: '3 Tín chỉ',
+                gradient: 'linear-gradient(135deg, #0d9488, #115e59)',
+                chapters: [{
+                    id: 'ICT107-C1',
+                    title: 'Chương 1: Chuyển đổi số và Hạ tầng công nghệ số',
+                    mcqs: [{
+                        q: 'Sự khác biệt cơ bản giữa "Số hóa" (Digitization) và "Chuyển đổi số" (Digital Transformation) là gì?',
+                        options: ['Số hóa là chuyển dữ liệu giấy sang dạng số, còn Chuyển đổi số là thay đổi toàn diện mô hình hoạt động nhờ công nghệ số', 'Hai khái niệm hoàn toàn giống hệt nhau', 'Chuyển đổi số chỉ là mua thêm máy in mới', 'Số hóa chỉ áp dụng cho ngành ngân hàng'],
+                        ans: 0,
+                        explain: 'Số hóa là bước nền tảng chuyển đổi dữ liệu; Chuyển đổi số tái cấu trúc toàn diện quy trình và mô hình tạo giá trị.'
+                    }, {
+                        q: 'Bộ tứ công nghệ trụ cột thường được nhắc tới trong chuyển đổi số (SMAC) gồm những gì?',
+                        options: ['Social (Mạng xã hội) - Mobile (Di động) - Analytics (Dữ liệu lớn) - Cloud (Đám mây)', 'Sun - Moon - Air - Cloud', 'Server - Mouse - Audio - Cable', 'Software - Memory - App - Code'],
+                        ans: 0,
+                        explain: 'SMAC là nền tảng công nghệ thúc đẩy làn sóng chuyển đổi số hiện đại.'
+                    }, {
+                        q: 'Điện toán đám mây (Cloud Computing) mang lại lợi ích nổi bật nào cho người dùng và tổ chức?',
+                        options: ['Truy cập tài nguyên tính toán, lưu trữ linh hoạt qua Internet theo nhu cầu mà không cần tự đầu tư hạ tầng vật lý lớn', 'Chỉ hoạt động khi ngắt kết nối Internet', 'Không thể chia sẻ dữ liệu cho người khác', 'Bắt buộc lưu dữ liệu trên đĩa mềm'],
+                        ans: 0,
+                        explain: 'Cloud Computing cung cấp hạ tầng, nền tảng và phần mềm qua mạng Internet theo mô hình trả phí theo mức sử dụng.'
+                    }, {
+                        q: 'Internet vạn vật (IoT - Internet of Things) là gì?',
+                        options: ['Mạng lưới các thiết bị vật lý gắn cảm biến và phần mềm kết nối Internet để thu thập và trao đổi dữ liệu', 'Một trình duyệt web mới', 'Một loại virus máy tính', 'Mạng xã hội chỉ dành cho sinh viên'],
+                        ans: 0,
+                        explain: 'IoT kết nối các thiết bị thông minh trong nhà ở, nông nghiệp, giao thông và nhà máy sản xuất.'
+                    }, {
+                        q: 'Đặc trưng 3V kinh điển của Dữ liệu lớn (Big Data) bao gồm những yếu tố nào?',
+                        options: ['Volume (Khối lượng lớn) - Velocity (Tốc độ nhanh) - Variety (Đa dạng định dạng)', 'Video - Voice - Vision', 'Virtual - Visual - Valid', 'Value - Vector - Voltage'],
+                        ans: 0,
+                        explain: 'Big Data đặc trưng bởi khối lượng cực lớn, tốc độ sinh dữ liệu nhanh và cấu trúc đa dạng.'
+                    }],
+                    concepts: [{
+                        term: 'Số hóa dữ liệu (Digitization)',
+                        def: 'quá trình chuyển đổi thông tin từ dạng vật lý, tương tự (analog) sang định dạng kỹ thuật số (bit 0 và 1)',
+                        fact: 'giúp lưu trữ, tìm kiếm và sao chép thông tin nhanh chóng trên máy tính'
+                    }, {
+                        term: 'Số hóa quy trình (Digitalization)',
+                        def: 'việc ứng dụng công nghệ số để tự động hóa và tối ưu hóa các quy trình nghiệp vụ sẵn có',
+                        fact: 'giúp giảm thủ tục giấy tờ và nâng cao năng suất xử lý công việc'
+                    }, {
+                        term: 'Chuyển đổi số toàn diện',
+                        def: 'quá trình thay đổi tổng thể và toàn diện của cá nhân, tổ chức về cách sống, cách làm việc và phương thức sản xuất dựa trên công nghệ số',
+                        fact: 'đặt dữ liệu và trải nghiệm người dùng làm trung tâm'
+                    }, {
+                        term: 'Mô hình SaaS (Software as a Service)',
+                        def: 'dịch vụ đám mây cung cấp phần mềm hoàn chỉnh chạy trực tiếp trên trình duyệt web qua Internet',
+                        fact: 'ví dụ như Google Workspace, Microsoft 365, Canva hoặc Zoom'
+                    }, {
+                        term: 'Công nghệ Blockchain (Chuỗi khối)',
+                        def: 'cơ sở dữ liệu phân tán lưu trữ thông tin trong các khối liên kết với nhau bằng mã hóa, đảm bảo tính minh bạch và chống sửa đổi',
+                        fact: 'được ứng dụng trong tài chính, truy xuất nguồn gốc nông sản và văn bằng số'
+                    }, {
+                        term: 'Bản sao số (Digital Twin)',
+                        def: 'mô hình mô phỏng ảo theo thời gian thực của một đối tượng, quy trình hoặc hệ thống vật lý ngoài đời thực',
+                        fact: 'giúp thử nghiệm, dự báo sự cố và tối ưu hóa vận hành trong công nghiệp'
+                    }, {
+                        term: 'An toàn thông tin mạng',
+                        def: 'việc bảo vệ thông tin và hệ thống thông tin trên mạng tránh bị truy nhập, sử dụng, tiết lộ, gián đoạn hoặc phá hoại trái phép',
+                        fact: 'dựa trên ba trụ cột CIA: Bảo mật, Toàn vẹn và Sẵn sàng'
+                    }, {
+                        term: 'Xác thực hai yếu tố (2FA)',
+                        def: 'phương thức bảo mật yêu cầu người dùng cung cấp hai lớp bằng chứng nhận dạng khác nhau khi đăng nhập',
+                        fact: 'giúp bảo vệ tài khoản ngay cả khi mật khẩu bị lộ'
+                    }, {
+                        term: 'Tấn công giả mạo (Phishing)',
+                        def: 'hình thức lừa đảo trực tuyến giả danh tổ chức uy tín qua email hoặc tin nhắn để đánh cắp mật khẩu, thông tin ngân hàng',
+                        fact: 'cần kiểm tra kỹ đường dẫn tên miền trước khi nhập thông tin cá nhân'
+                    }, {
+                        term: 'Năng lực số (Digital Literacy)',
+                        def: 'khả năng truy cập, quản lý, hiểu, kết hợp, giao tiếp, đánh giá và sáng tạo thông tin một cách an toàn qua công nghệ số',
+                        fact: 'là kỹ năng thiết yếu của công dân trong kỷ nguyên kinh tế số'
+                    }]
+                }, {
+                    id: 'ICT107-C2',
+                    title: 'Chương 2: Nền tảng Trí tuệ nhân tạo (AI) và Học máy',
+                    mcqs: [{
+                        q: 'Mối quan hệ bao hàm đúng giữa Trí tuệ nhân tạo (AI), Học máy (Machine Learning) và Học sâu (Deep Learning) là gì?',
+                        options: ['Deep Learning nằm trong Machine Learning, và Machine Learning nằm trong AI', 'AI nằm trong Deep Learning', 'Ba khái niệm hoàn toàn tách rời nhau', 'Machine Learning bao trùm cả AI và Toán học'],
+                        ans: 0,
+                        explain: 'AI là lĩnh vực rộng nhất; Machine Learning là nhánh con của AI; Deep Learning là nhánh chuyên sâu của Machine Learning dùng mạng nơ-ron nhiều lớp.'
+                    }, {
+                        q: 'Trong Học có giám sát (Supervised Learning), dữ liệu dùng để huấn luyện mô hình có đặc điểm gì?',
+                        options: ['Dữ liệu đầu vào đã được gắn nhãn đáp án đầu ra tương ứng', 'Dữ liệu hoàn toàn không có nhãn', 'Mô hình tự học thông qua thử và sai với phần thưởng', 'Không cần dữ liệu huấn luyện'],
+                        ans: 0,
+                        explain: 'Học có giám sát học ánh xạ từ đầu vào X sang nhãn đầu ra Y đã biết trước.'
+                    }, {
+                        q: 'Bài toán phân loại email là "Thư rác (Spam)" hay "Thư thường" thuộc dạng bài toán học máy nào?',
+                        options: ['Phân loại (Classification) trong Học có giám sát', 'Phân cụm (Clustering) không giám sát', 'Hồi quy tuyến tính giá nhà', 'Giảm chiều dữ liệu'],
+                        ans: 0,
+                        explain: 'Dự đoán nhãn rời rạc (Spam / Không Spam) từ dữ liệu đã gắn nhãn là bài toán phân loại.'
+                    }, {
+                        q: 'Học sâu (Deep Learning) lấy cảm hứng cấu trúc xử lý thông tin từ hệ thống nào?',
+                        options: ['Mạng lưới nơ-ron thần kinh trong bộ não con người', 'Hệ thống tuần hoàn máu', 'Cấu trúc tinh thể muối ăn', 'Hệ thống bánh răng cơ khí'],
+                        ans: 0,
+                        explain: 'Deep Learning sử dụng mạng nơ-ron nhân tạo sâu (Deep Neural Networks) với nhiều tầng ẩn.'
+                    }, {
+                        q: 'Hiện tượng "Quá khớp (Overfitting)" trong huấn luyện mô hình AI là gì?',
+                        options: ['Mô hình học thuộc lòng quá kỹ dữ liệu huấn luyện nên dự đoán kém trên dữ liệu mới thực tế', 'Mô hình chạy quá nhanh', 'Mô hình chưa được huấn luyện', 'Dữ liệu đầu vào bị thiếu cột'],
+                        ans: 0,
+                        explain: 'Overfitting xảy ra khi mô hình nắm bắt cả nhiễu của tập train làm giảm khả năng tổng quát hóa.'
+                    }],
+                    concepts: [{
+                        term: 'Trí tuệ nhân tạo (AI)',
+                        def: 'lĩnh vực khoa học máy tính nghiên cứu phát triển các hệ thống có khả năng thực hiện những nhiệm vụ đòi hỏi trí thông minh của con người',
+                        fact: 'bao gồm nhận diện hình ảnh, hiểu ngôn ngữ tự nhiên, suy luận và ra quyết định'
+                    }, {
+                        term: 'AI hẹp (Weak AI / Narrow AI)',
+                        def: 'loại trí tuệ nhân tạo được thiết kế và huấn luyện để thực hiện xuất sắc một hoặc một nhóm nhiệm vụ cụ thể',
+                        fact: 'là dạng AI phổ biến hiện nay như nhận diện khuôn mặt, dịch máy, trợ lý ảo'
+                    }, {
+                        term: 'Học máy (Machine Learning)',
+                        def: 'phương pháp cho phép máy tính tự học quy luật từ dữ liệu để cải thiện hiệu suất mà không cần lập trình cứng từng quy tắc',
+                        fact: 'gồm ba nhóm chính: học có giám sát, học không giám sát và học tăng cường'
+                    }, {
+                        term: 'Học không giám sát (Unsupervised Learning)',
+                        def: 'phương pháp huấn luyện mô hình trên tập dữ liệu chưa gắn nhãn để tự khám phá cấu trúc hoặc phân cụm nhóm tương đồng',
+                        fact: 'thường ứng dụng trong phân khúc khách hàng và phát hiện bất thường'
+                    }, {
+                        term: 'Học tăng cường (Reinforcement Learning)',
+                        def: 'phương pháp học thông qua tương tác giữa tác tử (Agent) với môi trường, tối ưu hóa hành động dựa trên cơ chế thưởng - phạt',
+                        fact: 'được ứng dụng trong điều khiển robot, xe tự hành và AI chơi cờ'
+                    }, {
+                        term: 'Thị giác máy tính (Computer Vision)',
+                        def: 'lĩnh vực của AI giúp máy tính thu nhận, xử lý và hiểu được nội dung từ hình ảnh kỹ thuật số và video',
+                        fact: 'ứng dụng trong chẩn đoán hình ảnh y tế, kiểm tra chất lượng sản phẩm và nhận diện biển số'
+                    }, {
+                        term: 'Xử lý ngôn ngữ tự nhiên (NLP)',
+                        def: 'nhánh của AI tập trung vào sự tương tác giữa máy tính và ngôn ngữ của con người (văn bản và giọng nói)',
+                        fact: 'là nền tảng của dịch máy, phân tích cảm xúc và chatbot thông minh'
+                    }, {
+                        term: 'Mạng nơ-ron nhân tạo (ANN)',
+                        def: 'mô hình tính toán gồm các nút (nơ-ron) liên kết thành các tầng đầu vào, tầng ẩn và tầng đầu ra',
+                        fact: 'học bằng cách điều chỉnh trọng số kết nối qua thuật toán lan truyền ngược'
+                    }, {
+                        term: 'Dữ liệu huấn luyện (Training Data)',
+                        def: 'tập hợp các mẫu dữ liệu được dùng để dạy cho mô hình học máy nhận biết quy luật',
+                        fact: 'chất lượng và độ sạch của dữ liệu quyết định trực tiếp độ chính xác của AI'
+                    }, {
+                        term: 'Kiến trúc Transformer',
+                        def: 'kiến trúc mạng nơ-ron sử dụng cơ chế tự chú ý (Self-Attention) để xử lý song song chuỗi dữ liệu hiệu quả',
+                        fact: 'là nền tảng đột phá tạo nên các mô hình ngôn ngữ lớn hiện đại'
+                    }]
+                }, {
+                    id: 'ICT107-C3',
+                    title: 'Chương 3: Ứng dụng AI tạo sinh trong học tập và nghiên cứu',
+                    mcqs: [{
+                        q: 'AI tạo sinh (Generative AI) khác với AI phân tích truyền thống ở điểm nào?',
+                        options: ['Có khả năng sáng tạo nội dung mới như văn bản, hình ảnh, mã nguồn, âm thanh từ dữ liệu đã học', 'Chỉ dùng để cộng trừ hai số nguyên', 'Chỉ hoạt động trên máy tính không có màn hình', 'Không thể hiểu ngôn ngữ tự nhiên'],
+                        ans: 0,
+                        explain: 'Generative AI tạo sinh nội dung mới dựa trên các mẫu học được từ tập dữ liệu khổng lồ.'
+                    }, {
+                        q: 'Kỹ thuật viết câu lệnh (Prompt Engineering) hiệu quả nên bao gồm các thành phần nào?',
+                        options: ['Vai trò, Bối cảnh, Nhiệm vụ cụ thể, Định dạng đầu ra và Ràng buộc', 'Chỉ gõ một từ duy nhất không rõ nghĩa', 'Viết sai chính tả cố ý', 'Không cần nêu yêu cầu đầu ra'],
+                        ans: 0,
+                        explain: 'Prompt rõ vai trò, ngữ cảnh, yêu cầu và định dạng giúp AI tạo câu trả lời chính xác và sát nhu cầu.'
+                    }, {
+                        q: 'Hiện tượng "Ảo giác AI (AI Hallucination)" là gì?',
+                        options: ['AI tạo ra thông tin sai sự thật hoặc bịa đặt nguồn trích dẫn nhưng trình bày với giọng điệu rất tự tin', 'Màn hình máy tính bị nhòe màu', 'AI tự động tắt nguồn máy tính', 'AI từ chối trả lời mọi câu hỏi'],
+                        ans: 0,
+                        explain: 'Vì mô hình ngôn ngữ dự đoán từ tiếp theo theo xác suất nên đôi khi có thể tạo thông tin không chính xác.'
+                    }, {
+                        q: 'Cách sử dụng AI có trách nhiệm và giữ liêm chính học thuật trong nghiên cứu của sinh viên là gì?',
+                        options: ['Dùng AI để gợi ý ý tưởng, tóm tắt, kiểm tra lỗi và luôn kiểm chứng lại nguồn tài liệu, không sao chép nguyên văn nộp bài', 'Nhờ AI viết hộ toàn bộ tiểu luận rồi nộp mà không đọc lại', 'Bịa số liệu khảo sát bằng AI', 'Che giấu việc sử dụng công cụ khi giảng viên yêu cầu minh bạch'],
+                        ans: 0,
+                        explain: 'AI là trợ lý hỗ trợ tư duy; người học phải chịu trách nhiệm về tính chính xác và liêm chính học thuật.'
+                    }, {
+                        q: 'Kỹ thuật "Few-shot Prompting" có nghĩa là gì?',
+                        options: ['Cung cấp một vài ví dụ mẫu (input - output) ngay trong câu lệnh để AI hiểu rõ phong cách và định dạng mong muốn', 'Không đưa bất kỳ ví dụ nào', 'Xóa toàn bộ lịch sử trò chuyện', 'Chỉ dùng AI để tạo ảnh'],
+                        ans: 0,
+                        explain: 'Đưa 2 - 5 ví dụ mẫu trong prompt giúp mô hình nắm bắt nhanh quy luật định dạng câu trả lời.'
+                    }],
+                    concepts: [{
+                        term: 'Mô hình ngôn ngữ lớn (LLM)',
+                        def: 'mô hình học sâu được huấn luyện trên kho văn bản khổng lồ để hiểu, tóm tắt, dịch thuật và tạo sinh văn bản tự nhiên',
+                        fact: 'hoạt động bằng cách xử lý các đơn vị từ gọi là Token'
+                    }, {
+                        term: 'Kỹ thuật chuỗi suy nghĩ (Chain-of-Thought)',
+                        def: 'kỹ thuật khuyến khích AI trình bày từng bước lập luận logic trung gian trước khi đưa ra đáp án cuối cùng',
+                        fact: 'giúp tăng độ chính xác đáng kể đối với các bài toán suy luận phức tạp'
+                    }, {
+                        term: 'Kỹ thuật RAG (Retrieval-Augmented Generation)',
+                        def: 'phương pháp kết hợp mô hình ngôn ngữ lớn với hệ thống truy xuất tài liệu chuyên ngành cập nhật trước khi sinh câu trả lời',
+                        fact: 'giúp giảm thiểu ảo giác AI và trích dẫn đúng nguồn tài liệu nội bộ'
+                    }, {
+                        term: 'Zero-shot Prompting',
+                        def: 'cách ra lệnh trực tiếp cho AI thực hiện nhiệm vụ mà không cần cung cấp ví dụ minh họa đi kèm',
+                        fact: 'phù hợp với các tác vụ phổ thông như tóm tắt, dịch thuật hoặc giải thích khái niệm'
+                    }, {
+                        term: 'Cửa sổ ngữ cảnh (Context Window)',
+                        def: 'lượng thông tin tối đa (tính bằng số token) mà mô hình AI có thể ghi nhớ và xử lý trong một phiên hội thoại',
+                        fact: 'cửa sổ ngữ cảnh lớn cho phép phân tích cả tài liệu dài hoặc nhiều tệp cùng lúc'
+                    }, {
+                        term: 'Thiên kiến thuật toán (AI Bias)',
+                        def: 'sự sai lệch hoặc thiếu công bằng trong kết quả của AI bắt nguồn từ dữ liệu huấn luyện mất cân bằng',
+                        fact: 'đòi hỏi con người phải rà soát, đánh giá phản biện kết quả do AI tạo ra'
+                    }, {
+                        term: 'Bản quyền và Sở hữu trí tuệ trong AI',
+                        def: 'vấn đề pháp lý liên quan đến dữ liệu dùng để huấn luyện mô hình và quyền sở hữu đối với tác phẩm do AI hỗ trợ tạo ra',
+                        fact: 'cần tuân thủ quy định trích dẫn và không xâm phạm quyền tác giả'
+                    }, {
+                        term: 'Bảo mật dữ liệu khi dùng AI',
+                        def: 'nguyên tắc không nhập mật khẩu, dữ liệu cá nhân nhạy cảm hoặc tài liệu mật nội bộ vào các công cụ AI công cộng',
+                        fact: 'tránh nguy cơ rò rỉ thông tin qua lịch sử lưu trữ dữ liệu'
+                    }, {
+                        term: 'Tự động hóa quy trình học tập với AI',
+                        def: 'việc kết hợp AI để lập kế hoạch ôn tập, tạo thẻ ghi nhớ (flashcard), sinh câu hỏi trắc nghiệm và giải thích khái niệm khó',
+                        fact: 'giúp cá nhân hóa lộ trình tự học theo tốc độ riêng của mỗi sinh viên'
+                    }, {
+                        term: 'Đạo đức Trí tuệ nhân tạo (AI Ethics)',
+                        def: 'hệ thống các nguyên tắc nhằm đảm bảo AI được phát triển và sử dụng minh bạch, công bằng, an toàn và phục vụ lợi ích con người',
+                        fact: 'nhấn mạnh vai trò kiểm soát và chịu trách nhiệm cuối cùng của con người'
+                    }]
+                }]
+            }];
+
+            // 3. Hàm sinh đúng 30 câu hỏi trắc nghiệm hoàn chỉnh cho mỗi chương (5 câu MCQ gốc + 25 câu từ 10 khái niệm học phần)
+            function buildThirtyQuestions(chapterObj) {
+                var list = [];
+                var i;
+
+                // 5 câu trắc nghiệm chuyên sâu gốc
+                for (i = 0; i < chapterObj.mcqs.length; i++) {
+                    var m = chapterObj.mcqs[i];
+                    list.push({
+                        q: m.q,
+                        options: m.options.slice(),
+                        ans: m.ans,
+                        explain: m.explain
+                    });
+                }
+
+                var concepts = chapterObj.concepts;
+                var totalConcepts = concepts.length; // 10 khái niệm
+
+                // 10 câu hỏi nhận diện khái niệm từ định nghĩa (Câu 6 -> Câu 15)
+                for (i = 0; i < totalConcepts; i++) {
+                    var c = concepts[i];
+                    var d1 = concepts[(i + 1) % totalConcepts].term;
+                    var d2 = concepts[(i + 3) % totalConcepts].term;
+                    var d3 = concepts[(i + 6) % totalConcepts].term;
+                    var pos = i % 4;
+                    var opts = [d1, d2, d3];
+                    opts.splice(pos, 0, c.term);
+
+                    list.push({
+                        q: 'Trong nội dung ' + chapterObj.title + ', khái niệm nào được hiểu là ' + c.def + '?',
+                        options: opts,
+                        ans: pos,
+                        explain: c.term + ' là ' + c.def + '.'
+                    });
+                }
+
+                // 10 câu hỏi đặc điểm / vai trò của khái niệm (Câu 16 -> Câu 25)
+                for (i = 0; i < totalConcepts; i++) {
+                    var c2 = concepts[i];
+                    var w1 = concepts[(i + 2) % totalConcepts].fact;
+                    var w2 = concepts[(i + 4) % totalConcepts].fact;
+                    var w3 = concepts[(i + 7) % totalConcepts].fact;
+                    var pos2 = (i + 1) % 4;
+                    var opts2 = [
+                        'Đặc điểm cơ bản là ' + w1,
+                        'Đặc điểm cơ bản là ' + w2,
+                        'Đặc điểm cơ bản là ' + w3
+                    ];
+                    opts2.splice(pos2, 0, 'Đặc điểm cơ bản là ' + c2.fact);
+
+                    list.push({
+                        q: 'Nhận định nào sau đây phản ánh đúng đặc điểm hoặc vai trò của "' + c2.term + '"?',
+                        options: opts2,
+                        ans: pos2,
+                        explain: 'Đối với ' + c2.term + ', đặc điểm đúng là: ' + c2.fact + '.'
+                    });
+                }
+
+                // 5 câu hỏi tổng hợp đối chiếu thuật ngữ - nội dung (Câu 26 -> Câu 30)
+                for (i = 0; i < 5; i++) {
+                    var target = concepts[i * 2];
+                    var f1 = concepts[(i * 2 + 1) % totalConcepts];
+                    var f2 = concepts[(i * 2 + 3) % totalConcepts];
+                    var f3 = concepts[(i * 2 + 5) % totalConcepts];
+                    var pos3 = (i + 2) % 4;
+                    var opts3 = [
+                        f1.term + ': ' + target.def,
+                        f2.term + ': ' + f3.def,
+                        f3.term + ': ' + f1.def
+                    ];
+                    opts3.splice(pos3, 0, target.term + ': ' + target.def);
+
+                    list.push({
+                        q: 'Phương án nào ghép đúng tên khái niệm với nội dung khoa học tương ứng trong học phần?',
+                        options: opts3,
+                        ans: pos3,
+                        explain: 'Khái niệm chính xác là ' + target.term + ': ' + target.def + '.'
+                    });
+                }
+
+                return list;
+            }
+
+            // 4. Quản lý điểm cao nhất đã lưu trong localStorage
+            function getBestScores() {
+                try {
+                    return JSON.parse(localStorage.getItem('mapstudy_exam_scores') || '{}');
+                } catch (e) {
+                    return {};
+                }
+            }
+
+            function saveBestScore(chapterId, correctCount) {
+                var scores = getBestScores();
+                if (!scores[chapterId] || correctCount > scores[chapterId]) {
+                    scores[chapterId] = correctCount;
+                    try {
+                        localStorage.setItem('mapstudy_exam_scores', JSON.stringify(scores));
+                    } catch (e) {}
+                }
+            }
+
+            // 5. Render danh sách 7 môn và các chương ôn tập
+            var catalogView = document.getElementById('catalogView');
+            var examWorkspace = document.getElementById('examWorkspace');
+            var tabsContainer = document.getElementById('subjectFilterTabs');
+            var catalogList = document.getElementById('subjectsCatalogList');
+            var breadcrumbCurrent = document.getElementById('breadcrumbCurrent');
+            var selectedSubjectFilter = 'all';
+
+            function renderCatalogTabs() {
+                if (!tabsContainer) return;
+                tabsContainer.innerHTML = '';
+
+                var allBtn = document.createElement('button');
+                allBtn.type = 'button';
+                allBtn.className = 'subject-tab-btn' + (selectedSubjectFilter === 'all' ? ' active' : '');
+                allBtn.textContent = 'Tất cả 7 môn học';
+                allBtn.onclick = function() {
+                    selectedSubjectFilter = 'all';
+                    renderCatalogTabs();
+                    renderCatalogList();
+                };
+                tabsContainer.appendChild(allBtn);
+
+                for (var i = 0; i < EXAM_BANK.length; i++) {
+                    (function(subj) {
+                        var btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'subject-tab-btn' + (selectedSubjectFilter === subj.id ? ' active' : '');
+                        btn.textContent = subj.name;
+                        btn.onclick = function() {
+                            selectedSubjectFilter = subj.id;
+                            renderCatalogTabs();
+                            renderCatalogList();
+                        };
+                        tabsContainer.appendChild(btn);
+                    })(EXAM_BANK[i]);
+                }
+            }
+
+            function renderCatalogList() {
+                if (!catalogList) return;
+                catalogList.innerHTML = '';
+                var bestScores = getBestScores();
+
+                for (var i = 0; i < EXAM_BANK.length; i++) {
+                    var subj = EXAM_BANK[i];
+                    if (selectedSubjectFilter !== 'all' && selectedSubjectFilter !== subj.id) {
+                        continue;
+                    }
+
+                    var card = document.createElement('section');
+                    card.className = 'subject-exam-card';
+
+                    var headerHtml =
+                        '<div class="subject-card-header" style="background:' + subj.gradient + ';">' +
+                        '<div class="subj-title-group">' +
+                        '<span class="subj-code-pill">' + subj.code + '</span>' +
+                        '<h2 class="subj-card-name">' + subj.name + '</h2>' +
+                        '</div>' +
+                        '<span class="subj-meta-text">' + subj.credits + ' • ' + subj.chapters.length + ' chương ôn tập</span>' +
+                        '</div>';
+
+                    var gridDiv = document.createElement('div');
+                    gridDiv.className = 'chapters-grid';
+
+                    for (var j = 0; j < subj.chapters.length; j++) {
+                        (function(subjectObj, chapterObj) {
+                            var box = document.createElement('div');
+                            box.className = 'chapter-box';
+
+                            var bestHtml = '';
+                            if (typeof bestScores[chapterObj.id] === 'number') {
+                                var pts = ((bestScores[chapterObj.id] / 30) * 10).toFixed(2);
+                                bestHtml = '<span class="best-score-badge">Cao nhất: ' + bestScores[chapterObj.id] + '/30 (' + pts + 'đ)</span>';
+                            }
+
+                            box.innerHTML =
+                                '<div>' +
+                                '<div class="chapter-name">' + chapterObj.title + '</div>' +
+                                '<div class="chapter-specs" style="margin-top:8px;">' +
+                                '<span>📝 30 câu hỏi</span>' +
+                                '<span>⏱ 45 phút</span>' +
+                                bestHtml +
+                                '</div>' +
+                                '</div>' +
+                                '<button type="button" class="btn-start-quiz">Bắt đầu làm đề (30 câu)</button>';
+
+                            box.querySelector('.btn-start-quiz').onclick = function() {
+                                startExam(subjectObj, chapterObj);
+                            };
+
+                            gridDiv.appendChild(box);
+                        })(subj, subj.chapters[j]);
+                    }
+
+                    card.innerHTML = headerHtml;
+                    card.appendChild(gridDiv);
+                    catalogList.appendChild(card);
+                }
+            }
+
+            // 6. Trạng thái bài thi đang làm
+            var activeSubject = null;
+            var activeChapter = null;
+            var activeQuestions = [];
+            var userAnswers = [];
+            var isSubmitted = false;
+            var remainingSeconds = 45 * 60;
+            var timerInterval = null;
+            var activeReviewFilter = 'all';
+
+            var timerPanel = document.getElementById('timerPanel');
+            var timerClock = document.getElementById('timerClock');
+            var answeredCounterText = document.getElementById('answeredCounterText');
+            var paletteGrid = document.getElementById('paletteGrid');
+            var questionsFeed = document.getElementById('questionsFeed');
+            var btnSubmitExam = document.getElementById('btnSubmitExam');
+            var resultSummaryCard = document.getElementById('resultSummaryCard');
+
+            function formatMMSS(sec) {
+                if (sec < 0) sec = 0;
+                var m = Math.floor(sec / 60);
+                var s = sec % 60;
+                return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+            }
+
+            function stopExamTimer() {
+                if (timerInterval) {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                }
+            }
+
+            function startExamTimer() {
+                stopExamTimer();
+                remainingSeconds = 45 * 60;
+                if (timerPanel) timerPanel.classList.remove('warning');
+                if (timerClock) timerClock.textContent = formatMMSS(remainingSeconds);
+
+                timerInterval = setInterval(function() {
+                    if (isSubmitted) {
+                        stopExamTimer();
+                        return;
+                    }
+                    remainingSeconds -= 1;
+                    if (timerClock) timerClock.textContent = formatMMSS(remainingSeconds);
+
+                    if (remainingSeconds <= 300 && timerPanel) {
+                        timerPanel.classList.add('warning');
+                    }
+
+                    if (remainingSeconds <= 0) {
+                        stopExamTimer();
+                        gradeExam();
+                    }
+                }, 1000);
+            }
+
+            function updateProgressUI() {
+                var answeredCount = 0;
+                for (var i = 0; i < userAnswers.length; i++) {
+                    if (userAnswers[i] !== null) answeredCount++;
+                }
+                if (answeredCounterText) {
+                    answeredCounterText.textContent = answeredCount + ' / ' + activeQuestions.length + ' câu';
+                }
+
+                var pBtns = paletteGrid ? paletteGrid.querySelectorAll('.palette-btn') : [];
+                for (var j = 0; j < pBtns.length; j++) {
+                    pBtns[j].classList.remove('answered', 'p-correct', 'p-wrong');
+                    if (!isSubmitted) {
+                        if (userAnswers[j] !== null) {
+                            pBtns[j].classList.add('answered');
+                        }
+                    } else {
+                        if (userAnswers[j] === activeQuestions[j].ans) {
+                            pBtns[j].classList.add('p-correct');
+                        } else {
+                            pBtns[j].classList.add('p-wrong');
+                        }
+                    }
+                }
+            }
+
+            function renderExamQuestions() {
+                if (!questionsFeed || !paletteGrid) return;
+                questionsFeed.innerHTML = '';
+                paletteGrid.innerHTML = '';
+
+                var letters = ['A', 'B', 'C', 'D'];
+
+                for (var i = 0; i < activeQuestions.length; i++) {
+                    (function(qIndex, qObj) {
+                        // Tạo ô trên bảng số câu bên phải
+                        var pBtn = document.createElement('button');
+                        pBtn.type = 'button';
+                        pBtn.className = 'palette-btn';
+                        pBtn.textContent = String(qIndex + 1);
+                        pBtn.onclick = function() {
+                            var targetCard = document.getElementById('q-card-' + qIndex);
+                            if (targetCard) {
+                                targetCard.scrollIntoView({
+                                    behavior: 'smooth',
+                                    block: 'start'
+                                });
+                            }
+                        };
+                        paletteGrid.appendChild(pBtn);
+
+                        // Tạo thẻ câu hỏi
+                        var qCard = document.createElement('article');
+                        qCard.className = 'q-card';
+                        qCard.id = 'q-card-' + qIndex;
+
+                        var topRow =
+                            '<div class="q-card-top">' +
+                            '<span class="q-number-badge">Câu ' + (qIndex + 1) + '</span>' +
+                            '<span class="q-result-tag" id="q-tag-' + qIndex + '" style="display:none;"></span>' +
+                            '</div>' +
+                            '<div class="q-text">' + qObj.q + '</div>';
+
+                        var optsDiv = document.createElement('div');
+                        optsDiv.className = 'options-list';
+
+                        for (var k = 0; k < qObj.options.length; k++) {
+                            (function(optIndex) {
+                                var optEl = document.createElement('div');
+                                optEl.className = 'option-item';
+                                optEl.setAttribute('data-opt', String(optIndex));
+                                optEl.innerHTML =
+                                    '<span class="option-letter">' + letters[optIndex] + '</span>' +
+                                    '<div class="option-content">' + qObj.options[optIndex] + '</div>';
+
+                                optEl.onclick = function() {
+                                    if (isSubmitted) return;
+                                    userAnswers[qIndex] = optIndex;
+
+                                    var siblings = optsDiv.querySelectorAll('.option-item');
+                                    for (var s = 0; s < siblings.length; s++) {
+                                        siblings[s].classList.remove('selected');
+                                    }
+                                    optEl.classList.add('selected');
+                                    updateProgressUI();
+                                };
+
+                                optsDiv.appendChild(optEl);
+                            })(k);
+                        }
+
+                        var explainDiv = document.createElement('div');
+                        explainDiv.className = 'q-explain-box';
+                        explainDiv.id = 'q-explain-' + qIndex;
+                        explainDiv.innerHTML = '<strong>Đáp án đúng: ' + letters[qObj.ans] + '.</strong> ' + qObj.explain;
+
+                        qCard.innerHTML = topRow;
+                        qCard.appendChild(optsDiv);
+                        qCard.appendChild(explainDiv);
+                        questionsFeed.appendChild(qCard);
+                    })(i, activeQuestions[i]);
+                }
+
+                updateProgressUI();
+            }
+
+            function startExam(subjectObj, chapterObj) {
+                activeSubject = subjectObj;
+                activeChapter = chapterObj;
+                activeQuestions = buildThirtyQuestions(chapterObj);
+                userAnswers = [];
+                for (var i = 0; i < activeQuestions.length; i++) {
+                    userAnswers.push(null);
+                }
+                isSubmitted = false;
+                activeReviewFilter = 'all';
+
+                document.getElementById('activeExamTitle').textContent = subjectObj.name + ' - ' + chapterObj.title;
+                document.getElementById('activeExamSubtitle').textContent = 'Mã học phần: ' + subjectObj.code + ' • 30 câu trắc nghiệm • Thời gian: 45 phút';
+                if (breadcrumbCurrent) {
+                    breadcrumbCurrent.textContent = subjectObj.name + ' (' + chapterObj.title.split(':')[0] + ')';
+                }
+
+                if (resultSummaryCard) resultSummaryCard.classList.remove('show');
+                if (btnSubmitExam) {
+                    btnSubmitExam.disabled = false;
+                    btnSubmitExam.textContent = 'Nộp bài & Chấm điểm';
+                }
+
+                catalogView.style.display = 'none';
+                examWorkspace.classList.add('active');
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+
+                renderExamQuestions();
+                startExamTimer();
+            }
+
+            // 7. Chấm điểm, check đáp án đúng/sai và hiển thị giải thích
+            function gradeExam() {
+                if (isSubmitted) return;
+                isSubmitted = true;
+                stopExamTimer();
+
+                var correctCount = 0;
+                var total = activeQuestions.length;
+
+                for (var i = 0; i < total; i++) {
+                    var qObj = activeQuestions[i];
+                    var chosen = userAnswers[i];
+                    var isRight = (chosen === qObj.ans);
+                    if (isRight) correctCount++;
+
+                    var qCard = document.getElementById('q-card-' + i);
+                    var qTag = document.getElementById('q-tag-' + i);
+                    var qExplain = document.getElementById('q-explain-' + i);
+
+                    if (qCard) {
+                        qCard.classList.add(isRight ? 'is-correct-card' : 'is-wrong-card');
+                        var optNodes = qCard.querySelectorAll('.option-item');
+                        for (var k = 0; k < optNodes.length; k++) {
+                            optNodes[k].classList.remove('selected');
+                            if (k === qObj.ans) {
+                                optNodes[k].classList.add('opt-correct');
+                            } else if (chosen === k && chosen !== qObj.ans) {
+                                optNodes[k].classList.add('opt-wrong');
+                            }
+                        }
+                    }
+
+                    if (qTag) {
+                        qTag.style.display = 'inline-block';
+                        if (isRight) {
+                            qTag.className = 'q-result-tag tag-ok';
+                            qTag.textContent = '✓ Chính xác';
+                        } else if (chosen === null) {
+                            qTag.className = 'q-result-tag tag-no';
+                            qTag.textContent = 'Chưa chọn đáp án';
+                        } else {
+                            qTag.className = 'q-result-tag tag-no';
+                            qTag.textContent = '✗ Chọn sai';
+                        }
+                    }
+
+                    if (qExplain) {
+                        qExplain.classList.add('show');
+                    }
+                }
+
+                var score10 = ((correctCount / total) * 10).toFixed(2);
+                var wrongOrEmpty = total - correctCount;
+                var usedSeconds = (45 * 60) - remainingSeconds;
+
+                document.getElementById('resultScoreText').innerHTML = score10 + ' <span>/ 10 điểm</span>';
+                document.getElementById('resultCorrectCount').textContent = 'Đúng: ' + correctCount + '/' + total + ' câu';
+                document.getElementById('resultWrongCount').textContent = 'Sai / Chưa làm: ' + wrongOrEmpty + ' câu';
+                document.getElementById('resultTimeSpent').textContent = 'Thời gian làm: ' + formatMMSS(usedSeconds);
+
+                if (resultSummaryCard) resultSummaryCard.classList.add('show');
+                if (btnSubmitExam) {
+                    btnSubmitExam.disabled = true;
+                    btnSubmitExam.textContent = 'Đã nộp bài (' + correctCount + '/' + total + ' câu)';
+                }
+
+                saveBestScore(activeChapter.id, correctCount);
+                updateProgressUI();
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }
+
+            // Lọc câu đúng / câu sai sau khi chấm điểm
+            document.querySelectorAll('.review-filter-btn').forEach(function(btn) {
+                btn.onclick = function() {
+                    document.querySelectorAll('.review-filter-btn').forEach(function(b) {
+                        b.classList.remove('active');
+                    });
+                    btn.classList.add('active');
+                    activeReviewFilter = btn.getAttribute('data-rfilter') || 'all';
+
+                    for (var i = 0; i < activeQuestions.length; i++) {
+                        var card = document.getElementById('q-card-' + i);
+                        if (!card) continue;
+                        var isRight = (userAnswers[i] === activeQuestions[i].ans);
+                        if (activeReviewFilter === 'all') {
+                            card.style.display = 'block';
+                        } else if (activeReviewFilter === 'correct') {
+                            card.style.display = isRight ? 'block' : 'none';
+                        } else {
+                            card.style.display = !isRight ? 'block' : 'none';
+                        }
+                    }
+                };
+            });
+
+            // Modal xác nhận nộp bài
+            var confirmModal = document.getElementById('submitConfirmModal');
+            var confirmDesc = document.getElementById('confirmModalDesc');
+
+            if (btnSubmitExam) {
+                btnSubmitExam.onclick = function() {
+                    if (isSubmitted) return;
+                    var answered = 0;
+                    for (var i = 0; i < userAnswers.length; i++) {
+                        if (userAnswers[i] !== null) answered++;
+                    }
+                    var left = activeQuestions.length - answered;
+                    if (left > 0) {
+                        confirmDesc.textContent = 'Bạn đã làm ' + answered + '/30 câu (còn ' + left + ' câu chưa chọn). Bạn có chắc chắn muốn nộp bài ngay không?';
+                    } else {
+                        confirmDesc.textContent = 'Bạn đã hoàn thành đủ 30/30 câu hỏi. Xác nhận nộp bài để xem điểm và đáp án chi tiết?';
+                    }
+                    confirmModal.classList.add('open');
+                };
+            }
+
+            document.getElementById('btnCancelSubmit').onclick = function() {
+                confirmModal.classList.remove('open');
+            };
+
+            document.getElementById('btnConfirmSubmit').onclick = function() {
+                confirmModal.classList.remove('open');
+                gradeExam();
+            };
+
+            document.getElementById('btnRetryCurrentExam').onclick = function() {
+                if (activeSubject && activeChapter) {
+                    startExam(activeSubject, activeChapter);
+                }
+            };
+
+            document.getElementById('btnBackToCatalog').onclick = function() {
+                stopExamTimer();
+                examWorkspace.classList.remove('active');
+                catalogView.style.display = 'block';
+                if (breadcrumbCurrent) breadcrumbCurrent.textContent = 'Thi online';
+                renderCatalogList();
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            };
+
+            // Khởi tạo ban đầu
+            renderCatalogTabs();
+            renderCatalogList();
+        })();
+    </script>
+    <script src="husc-ai-chatbot.js"></script>
+</body>
+
+</html>
