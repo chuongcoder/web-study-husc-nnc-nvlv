@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phòng học Trực tuyến &amp; Video Record - HUSC</title>
+    <link rel="icon" type="image/webp" href="assets/image/Logo-DH-Khoa-Hoc-Hue-HUSC.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+         :root {
+            --husc-blue: #0b4da2;
+            --husc-blue-dark: #07326c;
+            --husc-blue-soft: #e8f1fc;
+            --zoom-blue: #2d8cff;
+            --bg-page: #f0f2f5;
+            --text-main: #0f172a;
+            --text-sub: #475569;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+        
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-page);
+            color: var(--text-main);
+            font-size: 14px;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        /* ================= TOP BAR ================= */
+        
+        .zoom-header {
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            height: 64px;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+        }
+        
+        .zoom-header-inner {
+            max-width: 1440px;
+            height: 100%;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+        
+        .btn-back {
+            background: var(--husc-blue-soft);
+            color: var(--husc-blue);
+            font-weight: 700;
+            font-size: 13px;
+            padding: 8px 14px;
+            border-radius: 9px;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .btn-back:hover {
+            background: #dbeafe;
+        }
+        
+        .course-title-header {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+        
+        .course-code-tag {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--husc-blue);
+            text-transform: uppercase;
+        }
+        
+        .course-name-top {
+            font-size: 15px;
+            font-weight: 800;
+            color: #0f172a;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .subject-switcher {
+            border: 1.5px solid #cbd5e1;
+            border-radius: 9px;
+            padding: 7px 12px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            color: #1e293b;
+            background: #f8fafc;
+            cursor: pointer;
+            outline: none;
+        }
+        
+        .student-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 5px 12px 5px 6px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 700;
+        }
+        
+        .student-dot {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--husc-blue);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+        }
+        /* ================= MAIN CONTAINER ================= */
+        
+        .zoom-container {
+            max-width: 1400px;
+            margin: 18px auto 48px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 360px;
+            gap: 20px;
+            align-items: start;
+        }
+        /* ================= LIVE ZOOM BANNER ================= */
+        
+        .live-zoom-card {
+            background: linear-gradient(135deg, #07326c 0%, #0b4da2 55%, #1d4ed8 100%);
+            border-radius: 16px;
+            padding: 20px 24px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 24px rgba(11, 77, 162, 0.22);
+        }
+        
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(239, 68, 68, 0.22);
+            border: 1px solid #fca5a5;
+            color: #fecaca;
+            font-size: 11.5px;
+            font-weight: 800;
+            padding: 4px 11px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+        
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ef4444;
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.35);
+        }
+        
+        .live-zoom-info h2 {
+            font-size: 18px;
+            font-weight: 800;
+            margin: 0 0 6px;
+        }
+        
+        .live-meta-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 12.5px;
+            color: #dbeafe;
+        }
+        
+        .live-meta-list span strong {
+            color: #fde68a;
+        }
+        
+        .live-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: stretch;
+        }
+        
+        .btn-join-zoom {
+            border: none;
+            background: #2d8cff;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 12px 20px;
+            border-radius: 11px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 14px rgba(45, 140, 255, 0.45);
+            transition: transform 0.15s, background 0.15s;
+        }
+        
+        .btn-join-zoom:hover {
+            background: #1a73e8;
+            transform: translateY(-1px);
+        }
+        
+        .btn-copy-id {
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+        }
+        /* ================= VIDEO RECORD PLAYER ================= */
+        
+        .player-card {
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.07);
+            margin-bottom: 20px;
+        }
+        
+        .video-stage {
+            position: relative;
+            background: #090d16;
+            aspect-ratio: 16 / 9;
+            max-height: 450px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .video-stage video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #000000;
+        }
+        
+        .video-watermark {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            background: rgba(15, 23, 42, 0.65);
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            pointer-events: none;
+        }
+        
+        .player-details {
+            padding: 18px 22px;
+        }
+        
+        .player-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .tag-pill {
+            font-size: 11.5px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        
+        .tag-theory {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+        
+        .tag-exercise {
+            background: #fef3c7;
+            color: #b45309;
+        }
+        
+        .tag-record {
+            background: #f1f5f9;
+            color: #334155;
+        }
+        
+        .now-playing-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 0 0 8px;
+        }
+        
+        .now-playing-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 13px;
+            color: var(--text-sub);
+            padding-top: 10px;
+            border-top: 1px solid #f1f5f9;
+        }
+        
+        .speed-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .speed-btn {
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #334155;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 9px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        
+        .speed-btn.active {
+            background: var(--husc-blue);
+            border-color: var(--husc-blue);
+            color: #ffffff;
+        }
+        /* ================= CURRICULUM SECTION (CHƯƠNG -> LÝ THUYẾT & BÀI TẬP) ================= */
+        
+        .curriculum-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 20px 22px;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+        }
+        
+        .curriculum-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        
+        .curriculum-header h3 {
+            font-size: 17px;
+            font-weight: 800;
+            margin: 0;
+            color: #0f172a;
+        }
+        
+        .chapter-accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        
+        .chapter-block {
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #ffffff;
+        }
+        
+        .chapter-block.open {
+            border-color: #93c5fd;
+        }
+        
+        .chapter-head-btn {
+            width: 100%;
+            border: none;
+            background: #f8fafc;
+            padding: 15px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            cursor: pointer;
+            font-family: inherit;
+            text-align: left;
+        }
+        
+        .chapter-head-btn:hover {
+            background: #eff6ff;
+        }
+        
+        .chapter-head-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 0 0 3px;
+        }
+        
+        .chapter-head-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        
+        .chapter-body {
+            display: none;
+            padding: 16px 18px 18px;
+            border-top: 1px solid #e2e8f0;
+            background: #ffffff;
+        }
+        
+        .chapter-block.open .chapter-body {
+            display: block;
+        }
+        /* Split 2 columns inside each chapter: Lý thuyết & Bài tập */
+        
+        .split-sections {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        
+        .part-box {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px;
+            background: #f8fafc;
+        }
+        
+        .part-box.theory-box {
+            border-top: 3px solid #2563eb;
+        }
+        
+        .part-box.exercise-box {
+            border-top: 3px solid #f59e0b;
+        }
+        
+        .part-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        
+        .part-title {
+            font-size: 13.5px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .theory-box .part-title {
+            color: #1d4ed8;
+        }
+        
+        .exercise-box .part-title {
+            color: #b45309;
+        }
+        
+        .part-count {
+            font-size: 11px;
+            font-weight: 700;
+            color: #64748b;
+            background: #ffffff;
+            padding: 2px 8px;
+            border-radius: 999px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .record-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .record-item {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 11px 12px;
+            cursor: pointer;
+            transition: all 0.16s;
+        }
+        
+        .record-item:hover {
+            border-color: var(--husc-blue);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        }
+        
+        .record-item.playing {
+            border-color: var(--husc-blue);
+            background: #eff6ff;
+        }
+        
+        .record-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        
+        .record-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.4;
+        }
+        
+        .rec-badge {
+            background: #fee2e2;
+            color: #dc2626;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 5px;
+            white-space: nowrap;
+        }
+        
+        .record-meta {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        
+        .record-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        
+        .btn-watch-rec {
+            background: var(--husc-blue);
+            color: #ffffff;
+            border: none;
+            font-family: inherit;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        
+        .btn-pdf-doc {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #475569;
+            background: #f1f5f9;
+            padding: 5px 9px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        
+        .btn-pdf-doc:hover {
+            background: #e2e8f0;
+        }
+        /* ================= RIGHT SIDEBAR (QUICK NAV & SCHEDULE) ================= */
+        
+        .right-panel {
+            position: sticky;
+            top: 80px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .side-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+        }
+        
+        .side-card h4 {
+            font-size: 15px;
+            font-weight: 800;
+            margin: 0 0 12px;
+            color: #0f172a;
+        }
+        
+        .quick-chapter-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .quick-chap-btn {
+            width: 100%;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 10px 12px;
+            text-align: left;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        
+        .quick-chap-btn:hover,
+        .quick-chap-btn.active {
+            border-color: var(--husc-blue);
+            background: var(--husc-blue-soft);
+        }
+        
+        .quick-chap-btn strong {
+            display: block;
+            font-size: 13px;
+            color: #0f172a;
+            margin-bottom: 2px;
+        }
+        
+        .quick-chap-btn span {
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+        
+        .schedule-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 9px 0;
+            border-bottom: 1px dashed #e2e8f0;
+            font-size: 12.5px;
+        }
+        
+        .schedule-row:last-child {
+            border-bottom: none;
+        }
+        /* ================= LIVE ZOOM SIMULATOR MODAL ================= */
+        
+        .zoom-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(9, 13, 22, 0.78);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 2000;
+        }
+        
+        .zoom-modal-backdrop.open {
+            display: flex;
+        }
+        
+        .zoom-room-window {
+            background: #111827;
+            color: #ffffff;
+            width: 100%;
+            max-width: 760px;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid #374151;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+        }
+        
+        .zoom-room-top {
+            background: #1f2937;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .zoom-room-body {
+            padding: 28px 24px;
+            text-align: center;
+        }
+        
+        .zoom-cam-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 18px 0 22px;
+        }
+        
+        .cam-tile {
+            background: #1f2937;
+            border: 1px solid #374151;
+            border-radius: 12px;
+            height: 165px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .cam-avatar {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: var(--husc-blue);
+            font-size: 20px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .zoom-toolbar {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .z-tool-btn {
+            border: none;
+            background: #374151;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 10px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        
+        .z-tool-btn.leave {
+            background: #dc2626;
+        }
+        
+        .toast-notice {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: #0f172a;
+            color: #ffffff;
+            border-left: 4px solid #38bdf8;
+            padding: 11px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+            z-index: 3000;
+        }
+        
+        .toast-notice.show {
+            opacity: 1;
+        }
+        
+        @media (max-width: 1120px) {
+            .zoom-container {
+                grid-template-columns: 1fr;
+            }
+            .right-panel {
+                position: static;
+            }
+        }
+        
+        @media (max-width: 760px) {
+            .split-sections {
+                grid-template-columns: 1fr;
+            }
+            .student-pill {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP HEADER -->
+    <header class="zoom-header">
+        <div class="zoom-header-inner">
+            <div class="header-left">
+                <a href="khoa-hoc-cua-toi.html" class="btn-back">← Khóa học của tôi</a>
+                <div class="course-title-header">
+                    <span class="course-code-tag" id="headerCourseCode">MLN101 • HUSC ONLINE</span>
+                    <span class="course-name-top" id="headerCourseName">Triết học Mác - Lênin</span>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <select id="courseSwitcher" class="subject-switcher" aria-label="Chuyển nhanh môn học"></select>
+                <div class="student-pill">
+                    <span class="student-dot">N</span>
+                    <span>nguyễn ngọc chương</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="zoom-container">
+        <!-- LEFT / CENTER AREA -->
+        <div>
+            <!-- 1. PHÒNG HỌC TRỰC TIẾP ZOOM -->
+            <section class="live-zoom-card">
+                <div class="live-zoom-info">
+                    <div class="live-badge">
+                        <span class="pulse-dot"></span> PHÒNG HỌC TRỰC TIẾP ZOOM • HUSC
+                    </div>
+                    <h2 id="liveRoomTitle">Lớp học trực tuyến: Triết học Mác - Lênin (Nhóm 02)</h2>
+                    <div class="live-meta-list">
+                        <span>Giảng viên: <strong id="liveLecturer">TS. Nguyễn Văn Hùng</strong></span>
+                        <span>Zoom ID: <strong id="liveZoomId">894 2610 101</strong></span>
+                        <span>Mật khẩu: <strong id="liveZoomPass">HUSC2026</strong></span>
+                    </div>
+                </div>
+
+                <div class="live-actions">
+                    <button type="button" class="btn-join-zoom" id="btnJoinLiveZoom">
+                        📹 Vào học trực tiếp (Zoom)
+                    </button>
+                    <button type="button" class="btn-copy-id" id="btnCopyZoomInfo">
+                        📋 Sao chép ID &amp; Mật khẩu phòng
+                    </button>
+                </div>
+            </section>
+
+            <!-- 2. TRÌNH PHÁT VIDEO RECORD BUỔI HỌC CŨ -->
+            <section class="player-card">
+                <div class="video-stage">
+                    <video id="recordVideoPlayer" controls playsinline poster="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=80">
+                        <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4" />
+                    </video>
+                    <span class="video-watermark" id="videoWatermark">RECORD HUSC • 26t1050011</span>
+                </div>
+
+                <div class="player-details">
+                    <div class="player-tags">
+                        <span class="tag-pill tag-theory" id="playingTypeBadge">PHẦN LÝ THUYẾT</span>
+                        <span class="tag-pill tag-record" id="playingDateBadge">Video Record buổi học ngày 14/10/2026</span>
+                    </div>
+                    <h1 class="now-playing-title" id="nowPlayingTitle">
+                        Buổi 01: Khái luận về Triết học và vấn đề cơ bản của Triết học
+                    </h1>
+                    <div class="now-playing-meta">
+                        <span id="nowPlayingSub">Chương 1 • Giảng viên: TS. Nguyễn Văn Hùng • Thời lượng: 01:48:20</span>
+                        <div class="speed-controls">
+                            <span>Tốc độ:</span>
+                            <button type="button" class="speed-btn active" data-speed="1">1.0x</button>
+                            <button type="button" class="speed-btn" data-speed="1.25">1.25x</button>
+                            <button type="button" class="speed-btn" data-speed="1.5">1.5x</button>
+                            <button type="button" class="speed-btn" data-speed="2">2.0x</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. NỘI DUNG CHƯƠNG HỌC: CHIA RIÊNG LÝ THUYẾT & BÀI TẬP CÓ VIDEO RECORD -->
+            <section class="curriculum-card">
+                <div class="curriculum-header">
+                    <h3>📚 Nội dung chương học &amp; Video Record các buổi đã học</h3>
+                    <span style="font-size: 12.5px; color: #64748b;">Mỗi chương chia riêng Lý thuyết &amp; Bài tập kèm Record đầy đủ</span>
+                </div>
+
+                <div class="chapter-accordion" id="chapterAccordion"></div>
+            </section>
+        </div>
+
+        <!-- RIGHT SIDEBAR -->
+        <aside class="right-panel">
+            <div class="side-card">
+                <h4>🗂️ Danh sách chương của môn</h4>
+                <div class="quick-chapter-list" id="quickChapterList"></div>
+            </div>
+
+            <div class="side-card">
+                <h4>🗓️ Thông tin lớp học trực tuyến</h4>
+                <div class="schedule-row">
+                    <span style="color: #64748b;">Học phần:</span>
+                    <strong id="infoCourseCode">MLN101</strong>
+                </div>
+                <div class="schedule-row">
+                    <span style="color: #64748b;">Số tín chỉ:</span>
+                    <strong id="infoCredits">3 Tín chỉ</strong>
+                </div>
+                <div class="schedule-row">
+                    <span style="color: #64748b;">Lịch Zoom hàng tuần:</span>
+                    <strong id="infoSchedule">Thứ 3 &amp; Thứ 5 (19:30)</strong>
+                </div>
+                <div class="schedule-row">
+                    <span style="color: #64748b;">Kho lưu trữ Record:</span>
+                    <strong style="color: #16a34a;">Đầy đủ 100% buổi học</strong>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- MODAL PHÒNG ZOOM TRỰC TIẾP -->
+    <div class="zoom-modal-backdrop" id="liveZoomModal">
+        <div class="zoom-room-window">
+            <div class="zoom-room-top">
+                <strong id="modalZoomRoomName">🔴 Đang kết nối Phòng học Zoom Trực tiếp - HUSC</strong>
+                <span style="font-size: 12px; color: #9ca3af;" id="modalZoomRoomId">ID: 894 2610 101</span>
+            </div>
+            <div class="zoom-room-body">
+                <p style="margin: 0; color: #d1d5db;">Chào mừng sinh viên <strong>nguyễn ngọc chương (26t1050011@husc.edu.vn)</strong> đã vào lớp học trực tuyến!</p>
+                <div class="zoom-cam-grid">
+                    <div class="cam-tile">
+                        <div class="cam-avatar">GV</div>
+                        <strong id="modalZoomTeacher">TS. Nguyễn Văn Hùng</strong>
+                        <span style="font-size: 12px; color: #34d399;">● Đang chia sẻ màn hình bài giảng</span>
+                    </div>
+                    <div class="cam-tile">
+                        <div class="cam-avatar" style="background: #4b5563;">N</div>
+                        <strong>nguyễn ngọc chương (Bạn)</strong>
+                        <span style="font-size: 12px; color: #9ca3af;">Đã điểm danh tự động trên hệ thống</span>
+                    </div>
+                </div>
+                <div class="zoom-toolbar">
+                    <button type="button" class="z-tool-btn" onclick="showToast('Đã bật/tắt Micro của bạn')">🎤 Micro</button>
+                    <button type="button" class="z-tool-btn" onclick="showToast('Đã bật/tắt Camera của bạn')">📷 Camera</button>
+                    <button type="button" class="z-tool-btn" onclick="showToast('Đã giơ tay phát biểu với giảng viên')">✋ Giơ tay</button>
+                    <button type="button" class="z-tool-btn leave" id="btnLeaveZoom">Rời phòng Zoom</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-notice" id="toastNotice"></div>
+
+    <script>
+        const VIDEO_SAMPLES = [
+            "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+            "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+            "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
+            "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4"
+        ];
+
+        const FULL_COURSES_DB = {
+            MLN101: {
+                code: "MLN101",
+                name: "Triết học Mác - Lênin",
+                credits: "3 Tín chỉ",
+                lecturer: "TS. Nguyễn Văn Hùng",
+                zoomId: "894 2610 101",
+                zoomPass: "HUSC101",
+                schedule: "Thứ 2 & Thứ 5 (19:30 - 21:30)",
+                chapters: [{
+                    title: "Chương 1: Triết học và vai trò của triết học trong đời sống xã hội",
+                    theory: [{
+                        title: "Buổi 01 (Record): Khái luận về Triết học và vấn đề cơ bản của Triết học",
+                        date: "12/10/2026",
+                        duration: "01:48:20",
+                        video: VIDEO_SAMPLES[0]
+                    }, {
+                        title: "Buổi 02 (Record): Triết học Mác - Lênin và vai trò trong đời sống xã hội",
+                        date: "15/10/2026",
+                        duration: "01:42:15",
+                        video: VIDEO_SAMPLES[1]
+                    }],
+                    exercises: [{
+                        title: "Buổi 03 (Record Bài tập): Phân tích 2 mặt vấn đề cơ bản của Triết học & Trắc nghiệm",
+                        date: "19/10/2026",
+                        duration: "01:30:00",
+                        video: VIDEO_SAMPLES[2]
+                    }, {
+                        title: "Buổi 04 (Record Chữa đề): Giải bộ 60 câu trắc nghiệm ôn tập Chương 1",
+                        date: "22/10/2026",
+                        duration: "01:25:40",
+                        video: VIDEO_SAMPLES[3]
+                    }]
+                }, {
+                    title: "Chương 2: Chủ nghĩa duy vật biện chứng",
+                    theory: [{
+                        title: "Buổi 05 (Record): Vật chất và ý thức - Mối quan hệ biện chứng",
+                        date: "26/10/2026",
+                        duration: "01:52:10",
+                        video: VIDEO_SAMPLES[1]
+                    }, {
+                        title: "Buổi 06 (Record): Hai nguyên lý, 6 cặp phạm trù và 3 quy luật cơ bản của phép biện chứng",
+                        date: "29/10/2026",
+                        duration: "02:01:05",
+                        video: VIDEO_SAMPLES[0]
+                    }],
+                    exercises: [{
+                        title: "Buổi 07 (Record Bài tập): Vận dụng quy luật Lượng - Chất và Mâu thuẫn vào thực tiễn",
+                        date: "02/11/2026",
+                        duration: "01:35:18",
+                        video: VIDEO_SAMPLES[3]
+                    }, {
+                        title: "Buổi 08 (Record Chữa đề): Luyện đề trắc nghiệm & tự luận trọng tâm Chương 2",
+                        date: "05/11/2026",
+                        duration: "01:40:00",
+                        video: VIDEO_SAMPLES[2]
+                    }]
+                }, {
+                    title: "Chương 3: Chủ nghĩa duy vật lịch sử",
+                    theory: [{
+                        title: "Buổi 09 (Record): Học thuyết hình thái kinh tế - xã hội và biện chứng CSHT - KTTT",
+                        date: "09/11/2026",
+                        duration: "01:46:50",
+                        video: VIDEO_SAMPLES[0]
+                    }, {
+                        title: "Buổi 10 (Record): Giai cấp, dân tộc, nhà nước và triết học về con người",
+                        date: "12/11/2026",
+                        duration: "01:50:12",
+                        video: VIDEO_SAMPLES[2]
+                    }],
+                    exercises: [{
+                        title: "Buổi 11 (Record Bài tập): Thảo luận tình huống lực lượng sản xuất & quan hệ sản xuất",
+                        date: "16/11/2026",
+                        duration: "01:28:45",
+                        video: VIDEO_SAMPLES[1]
+                    }, {
+                        title: "Buổi 12 (Record Tổng ôn): Chữa đề thi thử học kỳ môn Triết học Mác - Lênin",
+                        date: "19/11/2026",
+                        duration: "01:55:00",
+                        video: VIDEO_SAMPLES[3]
+                    }]
+                }]
+            },
+            MTH101: {
+                code: "MTH101",
+                name: "Giải tích 1",
+                credits: "3 Tín chỉ",
+                lecturer: "ThS. Lê Hoàng Minh",
+                zoomId: "894 2610 102",
+                zoomPass: "HUSC102",
+                schedule: "Thứ 3 & Thứ 6 (19:30 - 21:30)",
+                chapters: [{
+                    title: "Chương 1: Giới hạn và tính liên tục của hàm số một biến",
+                    theory: [{
+                        title: "Buổi 01 (Record): Dãy số thực, giới hạn hàm số và vô cùng bé tương đương",
+                        date: "10/10/2026",
+                        duration: "01:45:00",
+                        video: VIDEO_SAMPLES[0]
+                    }, {
+                        title: "Buổi 02 (Record): Hàm số liên tục và các định lý giá trị trung gian",
+                        date: "13/10/2026",
+                        duration: "01:38:20",
+                        video: VIDEO_SAMPLES[1]
+                    }],
+                    exercises: [{
+                        title: "Buổi 03 (Record Bài tập): Kỹ thuật khử dạng vô định bằng VCB tương đương",
+                        date: "17/10/2026",
+                        duration: "01:42:10",
+                        video: VIDEO_SAMPLES[2]
+                    }, {
+                        title: "Buổi 04 (Record Chữa bài): Chữa bài tập xét tính liên tục tại điểm ghép",
+                        date: "20/10/2026",
+                        duration: "01:30:15",
+                        video: VIDEO_SAMPLES[3]
+                    }]
+                }, {
+                    title: "Chương 2: Phép tính vi phân hàm một biến số",
+                    theory: [{
+                        title: "Buổi 05 (Record): Đạo hàm, vi phân cấp cao và công thức Leibniz",
+                        date: "24/10/2026",
+                        duration: "01:50:00",
+                        video: VIDEO_SAMPLES[1]
+                    }, {
+                        title: "Buổi 06 (Record): Các định lý Rolle, Lagrange, Cauchy và quy tắc L'Hôpital",
+                        date: "27/10/2026",
+                        duration: "01:47:30",
+                        video: VIDEO_SAMPLES[0]
+                    }],
+                    exercises: [{
+                        title: "Buổi 07 (Record Bài tập): Khai triển Taylor - Maclaurin ứng dụng tính giới hạn",
+                        date: "31/10/2026",
+                        duration: "01:36:40",
+                        video: VIDEO_SAMPLES[3]
+                    }, {
+                        title: "Buổi 08 (Record Chữa đề): Chữa đề kiểm tra giữa kỳ phần Vi phân",
+                        date: "03/11/2026",
+                        duration: "01:44:25",
+                        video: VIDEO_SAMPLES[2]
+                    }]
+                }, {
+                    title: "Chương 3: Phép tính tích phân hàm một biến số",
+                    theory: [{
+                        title: "Buổi 09 (Record): Nguyên hàm, tích phân bất định và tích phân xác định",
+                        date: "07/11/2026",
+                        duration: "01:53:00",
+                        video: VIDEO_SAMPLES[2]
+                    }, {
+                        title: "Buổi 10 (Record): Tích phân suy rộng loại 1 và loại 2",
+                        date: "10/11/2026",
+                        duration: "01:41:12",
+                        video: VIDEO_SAMPLES[0]
+                    }],
+                    exercises: [{
+                        title: "Buổi 11 (Record Bài tập): Tích phân hàm hữu tỷ, lượng giác và vô tỷ",
+                        date: "14/11/2026",
+                        duration: "01:48:00",
+                        video: VIDEO_SAMPLES[1]
+                    }, {
+                        title: "Buổi 12 (Record Chữa bài): Tiêu chuẩn hội tụ của tích phân suy rộng",
+                        date: "17/11/2026",
+                        duration: "01:39:50",
+                        video: VIDEO_SAMPLES[3]
+                    }]
+                }, {
+                    title: "Chương 4: Chuỗi số và chuỗi lũy thừa",
+                    theory: [{
+                        title: "Buổi 13 (Record): Chuỗi số dương, chuỗi đan dấu và tiêu chuẩn hội tụ",
+                        date: "21/11/2026",
+                        duration: "01:49:10",
+                        video: VIDEO_SAMPLES[0]
+                    }, {
+                        title: "Buổi 14 (Record): Chuỗi lũy thừa, bán kính hội tụ và miền hội tụ",
+                        date: "24/11/2026",
+                        duration: "01:44:00",
+                        video: VIDEO_SAMPLES[2]
+                    }],
+                    exercises: [{
+                        title: "Buổi 15 (Record Bài tập): Vận dụng tiêu chuẩn D'Alembert, Cauchy, Leibniz",
+                        date: "28/11/2026",
+                        duration: "01:37:20",
+                        video: VIDEO_SAMPLES[3]
+                    }, {
+                        title: "Buổi 16 (Record Tổng ôn): Chữa đề thi cuối kỳ Giải tích 1 HUSC",
+                        date: "01/12/2026",
+                        duration: "02:02:15",
+                        video: VIDEO_SAMPLES[1]
+                    }]
+                }]
+            },
+            MTH103: {
+                code: "MTH103",
+                name: "Đại số tuyến tính",
+                credits: "3 Tín chỉ",
+                lecturer: "TS. Trần Quốc Bảo",
+                zoomId: "894 2610 103",
+                zoomPass: "HUSC103",
+                schedule: "Thứ 4 & Thứ 7 (19:30 - 21:30)",
+                chapters: [{
+                    title: "Chương 1: Ma trận, định thức và hệ phương trình tuyến tính",
+                    theory: [{
+                        title: "Buổi 01 (Record): Các phép toán trên ma trận và định thức cấp n",
+                        date: "11/10/2026",
+                        duration: "01:46:00",
+                        video: VIDEO_SAMPLES[0]
+                    }, {
+                        title: "Buổi 02 (Record): Ma trận nghịch đảo, hạng ma trận và định lý Kronecker - Capelli",
+                        date: "14/10/2026",
+                        duration: "01:49:35",
+                        video: VIDEO_SAMPLES[1]
+                    }],
+                    exercises: [{
+                        title: "Buổi 03 (Record Bài tập): Phương pháp khử Gauss giải hệ phương trình tuyến tính",
+                        date: "18/10/2026",
+                        duration: "01:35:20",
+                        video: VIDEO_SAMPLES[2]
+                    }, {
+                        title: "Buổi 04 (Record Chữa bài): Biện luận nghiệm hệ phương trình chứa tham số m",
+                        date: "21/10/2026",
+                        duration: "01:41:10",
+                        video: VIDEO_SAMPLES[3]
+                    }]
+                }, {
+                    title: "Chương 2: Không gian véc-tơ và ánh xạ tuyến tính",
+                    theory: [{
+                        title: "Buổi 05 (Record): Độc lập tuyến tính, cơ sở, số chiều và tọa độ véc-tơ",
+                        date: "25/10/2026",
+                        duration: "01:51:40",
+                        video: VIDEO_SAMPLES[1]
+                    }, {
+                        title: "Buổi 06 (Record): Ánh xạ tuyến tính, nhân Ker(f), ảnh Im(f) và ma trận biểu diễn",
+                        date: "28/10/2026",
+                        duration: "01:48:00",
+                        video: VIDEO_SAMPLES[0]
+                    }],
+                    exercises: [{
+                        title: "Buổi 07 (Record Bài tập): Tìm cơ sở và số chiều của không gian con sinh bởi hệ véc-tơ",
+                        date: "01/11/2026",
+                        duration: "01:38:50",
+                        video: VIDEO_SAMPLES[3]
+                    }, {
+                        title: "Buổi 08 (Record Chữa bài): Ma trận chuyển cơ sở và toán tử tuyến tính",
+                        date: "04/11/2026",
+                        duration: "01:43:15",
+                        video: VIDEO_SAMPLES[2]
+                    }]
+                }, {
+                    title: "Chương 3: Trị riêng, véc-tơ riêng và dạng toàn phương",
+                    theory: [{
+                        title: "Buổi 09 (Record): Đa thức đặc trưng, trị riêng, véc-tơ riêng và chéo hóa ma trận",
+                        date: "08/11/2026",
+                        duration: "01:54:20",
+                        video: VIDEO_SAMPLES[2]
+                    }, {
+                        title: "Buổi 10 (Record): Không gian Euclid, trực giao hóa Gram - Schmidt và dạng toàn phương",
+                        date: "11/11/2026",
+                        duration: "01:50:45",
+                        video: VIDEO_SAMPLES[0]
+                    }],
+                    exercises: [{
+                        title: "Buổi 11 (Record Bài tập): Đưa dạng toàn phương về dạng chính tắc bằng Lagrange",
+                        date: "15/11/2026",
+                        duration: "01:39:00",
+                        video: VIDEO_SAMPLES[1]
+                    }, {
+                        title: "Buổi 12 (Record Tổng ôn): Giải đề thi hết học phần Đại số tuyến tính HUSC",
+                        date: "18/11/2026",
+                        duration: "01:58:30",
+                        video: VIDEO_SAMPLES[3]
+                    }]
+                }]
+            },
+            ENV101: {
+                code: "ENV101",
+                name: "Giáo dục môi trường đại cương",
+                credits: "2 Tín chỉ",
+                lecturer: "PGS.TS. Phạm Thị Lan Hương",
+                zoomId: "894 2610 104",
+                zoomPass: "HUSC104",
+                schedule: "Thứ 2 (19:30 - 21:30)",
+                chapters: [{
+                    title: "Chương 1: Khái niệm cơ bản về môi trường và sinh thái học",
+                    theory: [{
+                        title: "Buổi 01 (Record): Cấu trúc hệ thống môi trường và các thành phần tự nhiên",
+                        date: "09/10/2026",
+                        duration: "01:32:10",
+                        video: VIDEO_SAMPLES[0]
+                    }, {
+                        title: "Buổi 02 (Record): Hệ sinh thái, chuỗi thức ăn và cân bằng sinh thái",
+                        date: "16/10/2026",
+                        duration: "01:36:45",
+                        video: VIDEO_SAMPLES[1]
+                    }],
+                    exercises: [{
+                        title: "Buổi 03 (Record Bài tập): Phân tích tác động của con người lên hệ sinh thái địa phương",
+                        date: "23/10/2026",
+                        duration: "01:22:00",
+                        video: VIDEO_SAMPLES[2]
+                    }, {
+                        title: "Buổi 04 (Record Chữa bài): Trắc nghiệm củng cố kiến thức Sinh thái học",
+                        date: "30/10/2026",
+                        duration: "01:18:30",
+                        video: VIDEO_SAMPLES[3]
+                    }]
+                }, {
+                    title: "Chương 2: Tài nguyên thiên nhiên và ô nhiễm môi trường",
+                    theory: [{
+                        title: "Buổi 05 (Record): Phân loại tài nguyên tái tạo, không tái tạo và suy thoái tài nguyên",
+                        date: "06/11/2026",
+                        duration: "01:40:15",
+                        video: VIDEO_SAMPLES[1]
+                    }, {
+                        title: "Buổi 06 (Record): Ô nhiễm môi trường nước, không khí, đất và chất thải rắn",
+                        date: "13/11/2026",
+                        duration: "01:44:50",
+                        video: VIDEO_SAMPLES[0]
+                    }],
+                    exercises: [{
+                        title: "Buổi 07 (Record Bài tập): Đánh giá chỉ số chất lượng không khí AQI và nước mặt",
+                        date: "20/11/2026",
+                        duration: "01:25:10",
+                        video: VIDEO_SAMPLES[3]
+                    }, {
+                        title: "Buổi 08 (Record Chữa bài): Giải tình huống xử lý rác thải đô thị tại TP. Huế",
+                        date: "27/11/2026",
+                        duration: "01:29:00",
+                        video: VIDEO_SAMPLES[2]
+                    }]
+                }, {
+                    title: "Chương 3: Phát triển bền vững và biến đổi khí hậu",
+                    theory: [{
+                        title: "Buổi 09 (Record): 17 mục tiêu phát triển bền vững (SDGs) của Liên Hợp Quốc",
+                        date: "01/12/2026",
+                        duration: "01:37:20",
+                        video: VIDEO_SAMPLES[2]
+                    }, {
+                        title: "Buổi 10 (Record): Biến đổi khí hậu toàn cầu và giải pháp Net Zero tại Việt Nam",
+                        date: "03/12/2026",
+                        duration: "01:41:05",
+                        video: VIDEO_SAMPLES[0]
+                    }],
+                    exercises: [{
+                        title: "Buổi 11 (Record Bài tập): Báo cáo nhóm giải pháp giảm dấu chân carbon",
+                        date: "04/12/2026",
+                        duration: "01:30:40",
+                        video: VIDEO_SAMPLES[1]
+                    }, {
+                        title: "Buổi 12 (Record Tổng ôn): Chữa bộ đề thi trắc nghiệm Giáo dục môi trường",
+                        date: "05/12/2026",
+                        duration: "01:35:00",
+                        video: VIDEO_SAMPLES[3]
+                    }]
+                }]
+            },
+            SKL102: {
+                code: "SKL102",
+                name: "Kỹ năng mềm",
+                credits: "2 Tín chỉ",
+                lecturer: "ThS. Võ Thị Thanh Thảo",
+                zoomId: "894 2610 105",
+                zoomPass: "HUSC105",
+                schedule: "Thứ 4 (19:30 - 21:30)",
+                chapters: [{
+                    title: "Chương 1: Kỹ năng giao tiếp và thuyết trình hiệu quả",
+                    theory: [{
+                        title: "Buổi 01 (Record): Nguyên tắc giao tiếp ngôn ngữ, phi ngôn ngữ và lắng nghe chủ động",
+                        date: "08/10/2026",
+                        duration: "01:35:00",
+                        video: VIDEO_SAMPLES[0]
+                    }, {
+                        title: "Buổi 02 (Record): Cấu trúc bài thuyết trình thuyết phục và thiết kế slide chuẩn",
+                        date: "15/10/2026",
+                        duration: "01:42:30",
+                        video: VIDEO_SAMPLES[1]
+                    }],
+                    exercises: [{
+                        title: "Buổi 03 (Record Thực hành): Thực hành thuyết trình 5 phút trước ống kính Zoom",
+                        date: "22/10/2026",
+                        duration: "01:48:15",
+                        video: VIDEO_SAMPLES[2]
+                    }, {
+                        title: "Buổi 04 (Record Chữa bài): Giảng viên nhận xét & sửa lỗi giao tiếp cho từng nhóm",
+                        date: "29/10/2026",
+                        duration: "01:30:20",
+                        video: VIDEO_SAMPLES[3]
+                    }]
+                }, {
+                    title: "Chương 2: Kỹ năng làm việc nhóm và lãnh đạo",
+                    theory: [{
+                        title: "Buổi 05 (Record): 5 giai đoạn phát triển nhóm (Tuckman) và phân công vai trò",
+                        date: "05/11/2026",
+                        duration: "01:38:10",
+                        video: VIDEO_SAMPLES[1]
+                    }, {
+                        title: "Buổi 06 (Record): Giải quyết xung đột nội bộ và nghệ thuật tạo động lực",
+                        date: "12/11/2026",
+                        duration: "01:40:45",
+                        video: VIDEO_SAMPLES[0]
+                    }],
+                    exercises: [{
+                        title: "Buổi 07 (Record Thực hành): Xử lý tình huống mâu thuẫn khi chạy deadline nhóm",
+                        date: "19/11/2026",
+                        duration: "01:28:00",
+                        video: VIDEO_SAMPLES[3]
+                    }, {
+                        title: "Buổi 08 (Record Chữa bài): Đánh giá hiệu quả phối hợp nhóm qua dự án mẫu",
+                        date: "26/11/2026",
+                        duration: "01:25:35",
+                        video: VIDEO_SAMPLES[2]
+                    }]
+                }, {
+                    title: "Chương 3: Kỹ năng quản lý thời gian và giải quyết vấn đề",
+                    theory: [{
+                        title: "Buổi 09 (Record): Ma trận Eisenhower, phương pháp Pomodoro và lập kế hoạch học tập",
+                        date: "28/11/2026",
+                        duration: "01:34:50",
+                        video: VIDEO_SAMPLES[2]
+                    }, {
+                        title: "Buổi 10 (Record): Tư duy phản biện, sơ đồ xương cá Ishikawa và phương pháp 5 Whys",
+                        date: "02/12/2026",
+                        duration: "01:41:20",
+                        video: VIDEO_SAMPLES[0]
+                    }],
+                    exercises: [{
+                        title: "Buổi 11 (Record Thực hành): Lập thời gian biểu tuần tối ưu cho sinh viên HUSC",
+                        date: "04/12/2026",
+                        duration: "01:22:15",
+                        video: VIDEO_SAMPLES[1]
+                    }, {
+                        title: "Buổi 12 (Record Tổng kết): Hướng dẫn viết tiểu luận thu hoạch cuối môn Kỹ năng mềm",
+                        date: "05/12/2026",
+                        duration: "01:30:00",
+                        video: VIDEO_SAMPLES[3]
+                    }]
+                }]
+            },
+            ENT106: {
+                code: "ENT106",
+                name: "Khởi nghiệp đổi mới sáng tạo",
+                credits: "2 Tín chỉ",
+                lecturer: "TS. Đặng Minh Tuấn",
+                zoomId: "894 2610 106",
+                zoomPass: "HUSC106",
+                schedule: "Thứ 6 (19:30 - 21:30)",
+                chapters: [{
+                    title: "Chương 1: Tư duy khởi nghiệp và nhận diện cơ hội kinh doanh",
+                    theory: [{
+                        title: "Buổi 01 (Record): Khởi nghiệp đổi mới sáng tạo (Startup) khác gì kinh doanh truyền thống?",
+                        date: "10/10/2026",
+                        duration: "01:44:10",
+                        video: VIDEO_SAMPLES[0]
+                    }, {
+                        title: "Buổi 02 (Record): Tư duy thiết kế (Design Thinking) và thấu hiểu nỗi đau khách hàng",
+                        date: "17/10/2026",
+                        duration: "01:48:35",
+                        video: VIDEO_SAMPLES[1]
+                    }],
+                    exercises: [{
+                        title: "Buổi 03 (Record Bài tập): Brainstorming tìm kiếm 10 ý tưởng khởi nghiệp cho sinh viên",
+                        date: "24/10/2026",
+                        duration: "01:33:20",
+                        video: VIDEO_SAMPLES[2]
+                    }, {
+                        title: "Buổi 04 (Record Chữa bài): Sàng lọc ý tưởng và xác định chân dung khách hàng mục tiêu",
+                        date: "31/10/2026",
+                        duration: "01:29:45",
+                        video: VIDEO_SAMPLES[3]
+                    }]
+                }, {
+                    title: "Chương 2: Mô hình kinh doanh tinh gọn (Lean Canvas)",
+                    theory: [{
+                        title: "Buổi 05 (Record): 9 thành tố của khung mô hình kinh doanh tinh gọn Lean Canvas",
+                        date: "07/11/2026",
+                        duration: "01:52:00",
+                        video: VIDEO_SAMPLES[1]
+                    }, {
+                        title: "Buổi 06 (Record): Xây dựng sản phẩm khả dụng tối thiểu (MVP) và kiểm chứng thị trường",
+                        date: "14/11/2026",
+                        duration: "01:45:18",
+                        video: VIDEO_SAMPLES[0]
+                    }],
+                    exercises: [{
+                        title: "Buổi 07 (Record Bài tập): Thực hành điền bảng Lean Canvas cho dự án nhóm",
+                        date: "21/11/2026",
+                        duration: "01:38:00",
+                        video: VIDEO_SAMPLES[3]
+                    }, {
+                        title: "Buổi 08 (Record Chữa bài): Phân tích Case Study mô hình kinh doanh thất bại & thành công",
+                        date: "28/11/2026",
+                        duration: "01:34:40",
+                        video: VIDEO_SAMPLES[2]
+                    }]
+                }, {
+                    title: "Chương 3: Gọi vốn đầu tư và thuyết trình dự án (Pitching)",
+                    theory: [{
+                        title: "Buổi 09 (Record): Các vòng gọi vốn (Pre-seed, Seed, Series A) và định giá Startup",
+                        date: "01/12/2026",
+                        duration: "01:46:12",
+                        video: VIDEO_SAMPLES[2]
+                    }, {
+                        title: "Buổi 10 (Record): Cấu trúc Pitch Deck 10 slide chuẩn gọi vốn nhà đầu tư",
+                        date: "03/12/2026",
+                        duration: "01:42:55",
+                        video: VIDEO_SAMPLES[0]
+                    }],
+                    exercises: [{
+                        title: "Buổi 11 (Record Thực hành): Thuyết trình gọi vốn thử (Mock Pitching 7 phút)",
+                        date: "04/12/2026",
+                        duration: "01:55:00",
+                        video: VIDEO_SAMPLES[1]
+                    }, {
+                        title: "Buổi 12 (Record Chữa bài): Giải đáp câu hỏi phản biện từ Hội đồng giám khảo HUSC",
+                        date: "05/12/2026",
+                        duration: "01:40:20",
+                        video: VIDEO_SAMPLES[3]
+                    }]
+                }]
+            },
+            LAW101: {
+                code: "LAW101",
+                name: "Pháp luật đại cương",
+                credits: "2 Tín chỉ",
+                lecturer: "ThS. Hoàng Thị Mai Anh",
+                zoomId: "894 2610 107",
+                zoomPass: "HUSC107",
+                schedule: "Thứ 7 (19:30 - 21:30)",
+                chapters: [{
+                    title: "Chương 1: Những vấn đề cơ bản về Nhà nước và Pháp luật",
+                    theory: [{
+                        title: "Buổi 01 (Record): Nguồn gốc, bản chất, chức năng và hình thức của Nhà nước",
+                        date: "10/10/2026",
+                        duration: "01:39:15",
+                        video: VIDEO_SAMPLES[0]
+                    }, {
+                        title: "Buổi 02 (Record): Bản chất, thuộc tính và các kiểu pháp luật trong lịch sử",
+                        date: "17/10/2026",
+                        duration: "01:35:40",
+                        video: VIDEO_SAMPLES[1]
+                    }],
+                    exercises: [{
+                        title: "Buổi 03 (Record Bài tập): Phân biệt hình thức chính thể và cấu trúc nhà nước",
+                        date: "24/10/2026",
+                        duration: "01:24:10",
+                        video: VIDEO_SAMPLES[2]
+                    }, {
+                        title: "Buổi 04 (Record Chữa bài): Trắc nghiệm ôn tập Chương 1 Pháp luật đại cương",
+                        date: "31/10/2026",
+                        duration: "01:20:30",
+                        video: VIDEO_SAMPLES[3]
+                    }]
+                }, {
+                    title: "Chương 2: Quy phạm pháp luật và quan hệ pháp luật",
+                    theory: [{
+                        title: "Buổi 05 (Record): Cơ cấu 3 bộ phận của quy phạm pháp luật (Giả định, Quy định, Chế tài)",
+                        date: "07/11/2026",
+                        duration: "01:45:00",
+                        video: VIDEO_SAMPLES[1]
+                    }, {
+                        title: "Buổi 06 (Record): Vi phạm pháp luật và trách nhiệm pháp lý",
+                        date: "14/11/2026",
+                        duration: "01:43:25",
+                        video: VIDEO_SAMPLES[0]
+                    }],
+                    exercises: [{
+                        title: "Buổi 07 (Record Bài tập): Xác định 3 bộ phận của quy phạm pháp luật trong điều luật cụ thể",
+                        date: "21/11/2026",
+                        duration: "01:32:50",
+                        video: VIDEO_SAMPLES[3]
+                    }, {
+                        title: "Buổi 08 (Record Chữa bài): Phân tích 4 dấu hiệu cấu thành vi phạm pháp luật",
+                        date: "28/11/2026",
+                        duration: "01:36:15",
+                        video: VIDEO_SAMPLES[2]
+                    }]
+                }, {
+                    title: "Chương 3: Hệ thống pháp luật Việt Nam và phòng chống tham nhũng",
+                    theory: [{
+                        title: "Buổi 09 (Record): Khái quát Luật Hiến pháp, Dân sự, Hình sự và Lao động Việt Nam",
+                        date: "01/12/2026",
+                        duration: "01:48:20",
+                        video: VIDEO_SAMPLES[2]
+                    }, {
+                        title: "Buổi 10 (Record): Luật Phòng, chống tham nhũng và trách nhiệm công dân",
+                        date: "03/12/2026",
+                        duration: "01:37:00",
+                        video: VIDEO_SAMPLES[0]
+                    }],
+                    exercises: [{
+                        title: "Buổi 11 (Record Bài tập): Giải bài tập tình huống chia thừa kế theo Bộ luật Dân sự",
+                        date: "04/12/2026",
+                        duration: "01:41:45",
+                        video: VIDEO_SAMPLES[1]
+                    }, {
+                        title: "Buổi 12 (Record Tổng ôn): Chữa bộ 80 câu trắc nghiệm thi kết thúc học phần",
+                        date: "05/12/2026",
+                        duration: "01:50:10",
+                        video: VIDEO_SAMPLES[3]
+                    }]
+                }]
+            }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        let activeCourseCode = params.get("course") || "MLN101";
+        if (!FULL_COURSES_DB[activeCourseCode]) activeCourseCode = "MLN101";
+        let activeChapterIdx = parseInt(params.get("chapter") || "0", 10);
+        if (isNaN(activeChapterIdx) || activeChapterIdx < 0) activeChapterIdx = 0;
+
+        const videoEl = document.getElementById("recordVideoPlayer");
+        const toastEl = document.getElementById("toastNotice");
+
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.classList.add("show");
+            setTimeout(() => toastEl.classList.remove("show"), 2600);
+        }
+
+        function initCourseSwitcher() {
+            const switcher = document.getElementById("courseSwitcher");
+            switcher.innerHTML = Object.values(FULL_COURSES_DB).map(c =>
+                `<option value="${c.code}" ${c.code === activeCourseCode ? "selected" : ""}>${c.code} - ${c.name}</option>`
+            ).join("");
+
+            switcher.addEventListener("change", (e) => {
+                activeCourseCode = e.target.value;
+                activeChapterIdx = 0;
+                const newUrl = `zoom.html?course=${activeCourseCode}&chapter=0`;
+                window.history.replaceState({}, "", newUrl);
+                renderPage();
+            });
+        }
+
+        function playRecordLesson(chapIdx, sectionType, itemIdx, autoPlay = true) {
+            const course = FULL_COURSES_DB[activeCourseCode];
+            const chapter = course.chapters[chapIdx] || course.chapters[0];
+            const list = sectionType === "theory" ? chapter.theory : chapter.exercises;
+            const item = list[itemIdx] || list[0];
+
+            const typeBadge = document.getElementById("playingTypeBadge");
+            typeBadge.textContent = sectionType === "theory" ? "📘 PHẦN LÝ THUYẾT" : "✍️ PHẦN BÀI TẬP & CHỮA BÀI";
+            typeBadge.className = "tag-pill " + (sectionType === "theory" ? "tag-theory" : "tag-exercise");
+
+            document.getElementById("playingDateBadge").textContent =
+                `Video Record buổi học ngày ${item.date}`;
+            document.getElementById("nowPlayingTitle").textContent = item.title;
+            document.getElementById("nowPlayingSub").textContent =
+                `${chapter.title} • Giảng viên: ${course.lecturer} • Thời lượng: ${item.duration}`;
+
+            videoEl.src = item.video;
+            if (autoPlay) {
+                videoEl.play().catch(() => {});
+                window.scrollTo({
+                    top: 150,
+                    behavior: "smooth"
+                });
+            }
+
+            document.querySelectorAll(".record-item").forEach(el => el.classList.remove("playing"));
+            const activeItemEl = document.getElementById(`rec-${chapIdx}-${sectionType}-${itemIdx}`);
+            if (activeItemEl) activeItemEl.classList.add("playing");
+        }
+
+        function toggleChapter(idx) {
+            const blocks = document.querySelectorAll(".chapter-block");
+            blocks.forEach((b, i) => {
+                if (i === idx) {
+                    b.classList.toggle("open");
+                }
+            });
+            document.querySelectorAll(".quick-chap-btn").forEach((btn, i) => {
+                btn.classList.toggle("active", i === idx);
+            });
+        }
+
+        function openAndScrollChapter(idx) {
+            const blocks = document.querySelectorAll(".chapter-block");
+            blocks.forEach((b, i) => b.classList.toggle("open", i === idx));
+            document.querySelectorAll(".quick-chap-btn").forEach((btn, i) => {
+                btn.classList.toggle("active", i === idx);
+            });
+            if (blocks[idx]) {
+                blocks[idx].scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }
+        }
+
+        function renderPage() {
+            const course = FULL_COURSES_DB[activeCourseCode];
+            if (activeChapterIdx >= course.chapters.length) activeChapterIdx = 0;
+
+            document.getElementById("headerCourseCode").textContent = `${course.code} • ${course.credits}`;
+            document.getElementById("headerCourseName").textContent = course.name;
+
+            document.getElementById("liveRoomTitle").textContent =
+                `Lớp học trực tuyến: ${course.name} (${course.code})`;
+            document.getElementById("liveLecturer").textContent = course.lecturer;
+            document.getElementById("liveZoomId").textContent = course.zoomId;
+            document.getElementById("liveZoomPass").textContent = course.zoomPass;
+
+            document.getElementById("infoCourseCode").textContent = course.code;
+            document.getElementById("infoCredits").textContent = course.credits;
+            document.getElementById("infoSchedule").textContent = course.schedule;
+
+            // Modal Zoom info
+            document.getElementById("modalZoomRoomName").textContent =
+                `🔴 Phòng học Zoom Trực tiếp: ${course.name} (${course.code})`;
+            document.getElementById("modalZoomRoomId").textContent =
+                `ID: ${course.zoomId} | Pass: ${course.zoomPass}`;
+            document.getElementById("modalZoomTeacher").textContent = course.lecturer;
+
+            // Render Quick Chapter Sidebar
+            document.getElementById("quickChapterList").innerHTML = course.chapters.map((chap, idx) => `
+                <button type="button" class="quick-chap-btn ${idx === activeChapterIdx ? "active" : ""}" onclick="openAndScrollChapter(${idx})">
+                    <strong>${chap.title}</strong>
+                    <span>${chap.theory.length} Record Lý thuyết • ${chap.exercises.length} Record Bài tập</span>
+                </button>
+            `).join("");
+
+            // Render Accordion Chapters (Lý thuyết & Bài tập tách riêng, mỗi phần có đầy đủ Video Record)
+            document.getElementById("chapterAccordion").innerHTML = course.chapters.map((chap, cIdx) => `
+                <div class="chapter-block ${cIdx === activeChapterIdx ? "open" : ""}">
+                    <button type="button" class="chapter-head-btn" onclick="toggleChapter(${cIdx})">
+                        <div>
+                            <h4 class="chapter-head-title">${chap.title}</h4>
+                            <span class="chapter-head-sub">
+                                Đầy đủ ${chap.theory.length} buổi Record Lý thuyết + ${chap.exercises.length} buổi Record Bài tập
+                            </span>
+                        </div>
+                        <span style="font-weight: 800; color: #0b4da2;">▼</span>
+                    </button>
+
+                    <div class="chapter-body">
+                        <div class="split-sections">
+                            <!-- CỘT 1: PHẦN LÝ THUYẾT -->
+                            <div class="part-box theory-box">
+                                <div class="part-header">
+                                    <span class="part-title">📘 PHẦN LÝ THUYẾT</span>
+                                    <span class="part-count">${chap.theory.length} Video Record</span>
+                                </div>
+                                <div class="record-list">
+                                    ${chap.theory.map((rec, rIdx) => `
+                                        <div class="record-item" id="rec-${cIdx}-theory-${rIdx}" onclick="playRecordLesson(${cIdx}, 'theory', ${rIdx})">
+                                            <div class="record-top">
+                                                <span class="record-name">${rec.title}</span>
+                                                <span class="rec-badge">● RECORD</span>
+                                            </div>
+                                            <div class="record-meta">
+                                                <span>🗓️ Đã học: ${rec.date}</span>
+                                                <span>⏱️ ${rec.duration}</span>
+                                            </div>
+                                            <div class="record-actions">
+                                                <button type="button" class="btn-watch-rec">▶ Xem lại buổi học</button>
+                                                <button type="button" class="btn-pdf-doc" onclick="event.stopPropagation(); showToast('Đang tải Slide Lý thuyết PDF: ${rec.title}')">📄 Slide PDF</button>
+                                            </div>
+                                        </div>
+                                    `).join("")}
+                                </div>
+                            </div>
+
+                            <!-- CỘT 2: PHẦN BÀI TẬP -->
+                            <div class="part-box exercise-box">
+                                <div class="part-header">
+                                    <span class="part-title">✍️ PHẦN BÀI TẬP &amp; CHỮA ĐỀ</span>
+                                    <span class="part-count">${chap.exercises.length} Video Record</span>
+                                </div>
+                                <div class="record-list">
+                                    ${chap.exercises.map((rec, rIdx) => `
+                                        <div class="record-item" id="rec-${cIdx}-exercises-${rIdx}" onclick="playRecordLesson(${cIdx}, 'exercises', ${rIdx})">
+                                            <div class="record-top">
+                                                <span class="record-name">${rec.title}</span>
+                                                <span class="rec-badge">● RECORD</span>
+                                            </div>
+                                            <div class="record-meta">
+                                                <span>🗓️ Đã học: ${rec.date}</span>
+                                                <span>⏱️ ${rec.duration}</span>
+                                            </div>
+                                            <div class="record-actions">
+                                                <button type="button" class="btn-watch-rec">▶ Xem chữa bài tập</button>
+                                                <button type="button" class="btn-pdf-doc" onclick="event.stopPropagation(); showToast('Đang tải Đề bài tập PDF: ${rec.title}')">📝 Đề bài PDF</button>
+                                            </div>
+                                        </div>
+                                    `).join("")}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+
+            // Nạp sẵn video đầu tiên của chương đang mở
+            playRecordLesson(activeChapterIdx, "theory", 0, false);
+        }
+
+        // Điều chỉnh tốc độ phát video record
+        document.querySelectorAll(".speed-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                videoEl.playbackRate = parseFloat(btn.dataset.speed);
+                showToast(`Đã chỉnh tốc độ xem lại: ${btn.dataset.speed}x`);
+            });
+        });
+
+        // Mở / đóng phòng học Zoom trực tiếp
+        const liveZoomModal = document.getElementById("liveZoomModal");
+        document.getElementById("btnJoinLiveZoom").addEventListener("click", () => {
+            liveZoomModal.classList.add("open");
+        });
+        document.getElementById("btnLeaveZoom").addEventListener("click", () => {
+            liveZoomModal.classList.remove("open");
+            showToast("Bạn đã rời khỏi phòng học trực tiếp Zoom.");
+        });
+        liveZoomModal.addEventListener("click", (e) => {
+            if (e.target === liveZoomModal) liveZoomModal.classList.remove("open");
+        });
+
+        document.getElementById("btnCopyZoomInfo").addEventListener("click", () => {
+            const c = FULL_COURSES_DB[activeCourseCode];
+            const text = `Zoom HUSC - ${c.name} | ID: ${c.zoomId} | Pass: ${c.zoomPass}`;
+            if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+            showToast(`Đã sao chép: ${text}`);
+        });
+
+        initCourseSwitcher();
+        renderPage();
+    </script>
+    <script src="husc-ai-chatbot.js"></script>
+</body>
+
+</html>

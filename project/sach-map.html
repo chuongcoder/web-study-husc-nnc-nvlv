@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nhà sách Giáo trình Map - Đại học Khoa học Huế (HUSC)</title>
+    <link rel="icon" type="image/webp" href="assets/image/Logo-DH-Khoa-Hoc-Hue-HUSC_2.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+        /* ================= BIẾN MÀU & CẤU HÌNH CHUNG ================= */
+        
+         :root {
+            --primary: #15589c;
+            --primary-dark: #0e4175;
+            --primary-light: #e8f2fc;
+            --accent-red: #e11d48;
+            --accent-orange: #f97316;
+            --gold-bg: #fef3c7;
+            --gold-text: #b45309;
+            --bg-page: #f4f6f9;
+            --white: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.04);
+            --shadow-hover: 0 10px 24px rgba(21, 88, 156, 0.12);
+        }
+        
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-page);
+            color: var(--text-main);
+            font-size: 14px;
+            line-height: 1.45;
+            overflow-x: hidden;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        button,
+        input,
+        select,
+        textarea {
+            font-family: inherit;
+        }
+        /* ================= TOP NAVBAR (Y HÌNH MẪU) ================= */
+        
+        .top-navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            height: 64px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        }
+        
+        .nav-container {
+            width: 100%;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .nav-logo {
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .nav-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .nav-quick-search {
+            display: flex;
+            align-items: center;
+            background: #f1f5f9;
+            border-radius: 999px;
+            padding: 7px 14px;
+            width: 225px;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+        
+        .nav-quick-search:focus-within {
+            background: var(--white);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(21, 88, 156, 0.1);
+        }
+        
+        .nav-quick-search input {
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 13px;
+            color: var(--text-main);
+            width: 100%;
+        }
+        
+        .nav-quick-search span {
+            color: var(--text-muted);
+            font-size: 14px;
+            cursor: pointer;
+        }
+        /* Center Navigation Icons */
+        
+        .nav-center-icons {
+            display: flex;
+            align-items: center;
+            height: 64px;
+            gap: 8px;
+        }
+        
+        .nav-icon-link {
+            width: 72px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            position: relative;
+            transition: all 0.18s;
+        }
+        
+        .nav-icon-link:hover {
+            background: #f8fafc;
+            color: var(--primary);
+        }
+        
+        .nav-icon-link.active {
+            color: var(--primary);
+        }
+        
+        .nav-icon-link.active::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 12px;
+            right: 12px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px 3px 0 0;
+        }
+        
+        .nav-icon-link svg {
+            width: 22px;
+            height: 22px;
+        }
+        /* Right Header Pills */
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .pill-btn-cart {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            color: var(--primary);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+        
+        .pill-btn-cart:hover {
+            background: var(--primary-light);
+            border-color: #bfdbfe;
+        }
+        
+        .badge-red {
+            background: #ef4444;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 5px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .pill-btn-orders {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: var(--gold-bg);
+            border: 1px solid #fde68a;
+            color: var(--gold-text);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+        
+        .pill-btn-orders:hover {
+            background: #fde68a;
+        }
+        
+        .badge-amber {
+            background: #f59e0b;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 5px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .user-profile-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 5px 14px 5px 6px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            border-left: 1px solid var(--border);
+        }
+        
+        .avatar-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        /* ================= MAIN LAYOUT (SIDEBAR + CONTENT) ================= */
+        
+        .page-shell {
+            max-width: 1440px;
+            margin: 18px auto 0;
+            padding: 0 22px;
+            display: grid;
+            grid-template-columns: 265px minmax(0, 1fr);
+            gap: 20px;
+            align-items: start;
+        }
+        /* Left Sidebar Card */
+        
+        .left-sidebar {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: var(--shadow-card);
+            border: 1px solid #edf2f7;
+            position: sticky;
+            top: 80px;
+        }
+        
+        .sidebar-user-box {
+            background: #f1f6fc;
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 14px;
+        }
+        
+        .sidebar-user-box .avatar-circle {
+            width: 38px;
+            height: 38px;
+            font-size: 15px;
+        }
+        
+        .sidebar-user-name {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.25;
+        }
+        
+        .sidebar-user-id {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+        
+        .sidebar-nav-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-bottom: 16px;
+        }
+        
+        .sb-link {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 9px 11px;
+            border-radius: 11px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #334155;
+            cursor: pointer;
+            transition: all 0.16s;
+            border: none;
+            background: transparent;
+            width: 100%;
+            text-align: left;
+        }
+        
+        .sb-link:hover {
+            background: #f8fafc;
+            color: var(--primary);
+        }
+        
+        .sb-link.active {
+            background: #e8f2fc;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        .sb-icon-sq {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            color: #ffffff;
+            flex-shrink: 0;
+        }
+        
+        .sidebar-section-label {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #64748b;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            padding: 8px 6px 6px;
+            border-top: 1px solid var(--border);
+        }
+        /* Promo Box at bottom of Sidebar (Matching image_84b93b.png) */
+        
+        .sidebar-promo-box {
+            margin-top: 12px;
+            padding: 13px;
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            font-size: 12px;
+            color: #334155;
+        }
+        
+        .sidebar-promo-title {
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 7px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12.5px;
+        }
+        
+        .sidebar-promo-box ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            line-height: 1.4;
+        }
+        /* ================= RIGHT MAIN CONTENT ================= */
+        
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        /* Blue Gradient Hero Banner */
+        
+        .hero-banner {
+            background: linear-gradient(110deg, #0d3b66 0%, #165b9c 55%, #0284c7 100%);
+            border-radius: 18px;
+            padding: 26px 30px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            box-shadow: 0 10px 25px rgba(13, 59, 102, 0.16);
+        }
+        
+        .hero-info {
+            max-width: 630px;
+        }
+        
+        .hero-tag-pill {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #e0f2fe;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 5px 13px;
+            border-radius: 999px;
+            letter-spacing: 0.4px;
+            margin-bottom: 12px;
+        }
+        
+        .hero-info h1 {
+            font-size: 24px;
+            font-weight: 900;
+            line-height: 1.28;
+            margin-bottom: 10px;
+            letter-spacing: -0.2px;
+        }
+        
+        .hero-info p {
+            font-size: 13.5px;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.55;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+        
+        .stat-glass-card {
+            width: 112px;
+            height: 92px;
+            background: rgba(255, 255, 255, 0.13);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8px;
+        }
+        
+        .stat-num {
+            font-size: 22px;
+            font-weight: 900;
+            color: #facc15;
+            line-height: 1.15;
+        }
+        
+        .stat-lbl {
+            font-size: 11.5px;
+            color: rgba(255, 255, 255, 0.92);
+            margin-top: 4px;
+            font-weight: 600;
+        }
+        /* Filter & Category Card */
+        
+        .filter-panel {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 16px 18px;
+            box-shadow: var(--shadow-card);
+            border: 1px solid #edf2f7;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .filter-top-row {
+            display: grid;
+            grid-template-columns: 1fr 205px 215px;
+            gap: 12px;
+        }
+        
+        .main-search-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 0 12px;
+            height: 40px;
+        }
+        
+        .main-search-box:focus-within {
+            border-color: var(--primary);
+            background: #ffffff;
+        }
+        
+        .main-search-box input {
+            border: none;
+            background: transparent;
+            outline: none;
+            width: 100%;
+            font-size: 13px;
+            color: var(--text-main);
+        }
+        
+        .filter-select {
+            height: 40px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 0 12px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            background: #ffffff;
+            outline: none;
+            cursor: pointer;
+        }
+        
+        .filter-select:focus {
+            border-color: var(--primary);
+        }
+        
+        .cat-pills-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .cat-pill {
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #334155;
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.16s;
+        }
+        
+        .cat-pill:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .cat-pill.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+        }
+        /* Sub-category pills row (Mục con từng môn học) */
+        
+        .subcat-panel {
+            padding-top: 10px;
+            border-top: 1px dashed var(--border);
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+        
+        .subcat-title {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-right: 4px;
+        }
+        
+        .subcat-chip {
+            border: 1px solid #dbeafe;
+            background: #f0f7ff;
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        
+        .subcat-chip:hover {
+            background: #dbeafe;
+        }
+        
+        .subcat-chip.active {
+            background: #ee4d2d;
+            border-color: #ee4d2d;
+            color: #ffffff;
+        }
+        /* Results Bar */
+        
+        .results-header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .results-count-label {
+            font-size: 13.5px;
+            color: #475569;
+        }
+        
+        .results-count-label strong {
+            color: #0f172a;
+            font-weight: 800;
+        }
+        
+        .btn-view-cart-inline {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: background 0.18s;
+        }
+        
+        .btn-view-cart-inline:hover {
+            background: var(--primary-dark);
+        }
+        /* ================= 5-COLUMN HORIZONTAL BOOK CARDS (Y HÌNH MẪU) ================= */
+        
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 12px;
+        }
+        
+        .book-card {
+            background: var(--white);
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 10px;
+            display: grid;
+            grid-template-columns: 76px minmax(0, 1fr);
+            gap: 10px;
+            align-items: stretch;
+            position: relative;
+            transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+        }
+        
+        .book-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+            border-color: #93c5fd;
+        }
+        
+        .card-ribbon {
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            z-index: 3;
+            font-size: 8.5px;
+            font-weight: 900;
+            color: #ffffff;
+            padding: 2px 5px;
+            border-radius: 4px;
+            letter-spacing: 0.2px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .ribbon-fav {
+            background: #dc2626;
+        }
+        
+        .ribbon-hot {
+            background: #f97316;
+        }
+        
+        .book-thumb {
+            width: 76px;
+            height: 106px;
+            border-radius: 4px 8px 8px 4px;
+            background: var(--bk-bg, linear-gradient(155deg, #165b9c, #0f3c68));
+            color: #ffffff;
+            padding: 22px 6px 6px 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            position: relative;
+            box-shadow: -2px 3px 8px rgba(15, 23, 42, 0.18), inset 4px 0 0 rgba(0, 0, 0, 0.22);
+            flex-shrink: 0;
+        }
+        
+        .bk-mini-title {
+            font-size: 9.5px;
+            font-weight: 900;
+            line-height: 1.2;
+            text-transform: uppercase;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .bk-mini-code {
+            font-size: 7.5px;
+            opacity: 0.85;
+            font-weight: 700;
+            border-top: 1px solid rgba(255, 255, 255, 0.25);
+            padding-top: 3px;
+        }
+        
+        .book-details {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-width: 0;
+        }
+        
+        .bk-cat-tag {
+            font-size: 10.5px;
+            color: var(--text-muted);
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .bk-title {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.32;
+            margin: 2px 0 4px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .bk-title:hover {
+            color: var(--primary);
+        }
+        
+        .bk-price-line {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        
+        .bk-price {
+            font-size: 13px;
+            font-weight: 900;
+            color: #dc2626;
+        }
+        
+        .bk-old {
+            font-size: 10.5px;
+            color: #94a3b8;
+            text-decoration: line-through;
+        }
+        
+        .bk-pct {
+            font-size: 10px;
+            font-weight: 800;
+            color: #dc2626;
+        }
+        
+        .bk-meta-line {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 10.5px;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+        
+        .bk-star {
+            color: #f59e0b;
+            font-weight: 700;
+        }
+        
+        .bk-actions {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 6px;
+        }
+        
+        .btn-buy-sm {
+            flex: 1;
+            border: none;
+            background: var(--primary-dark);
+            color: #ffffff;
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 4px 6px;
+            border-radius: 6px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        
+        .btn-buy-sm:hover {
+            background: var(--primary);
+        }
+        
+        .btn-cart-sm {
+            flex: 1;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #334155;
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 4px 6px;
+            border-radius: 6px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        
+        .btn-cart-sm:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+        /* ================= FOOTER MAPSTUDY (Y HÌNH MẪU) ================= */
+        
+        .mapstudy-footer {
+            background: #125699;
+            color: #ffffff;
+            margin-top: 44px;
+            padding: 42px 0 24px;
+            font-size: 13.5px;
+        }
+        
+        .footer-container {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        .footer-cols {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr 1fr 1.25fr;
+            gap: 32px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        
+        .footer-col h4 {
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 16px;
+            color: #ffffff;
+        }
+        
+        .footer-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            color: rgba(255, 255, 255, 0.92);
+        }
+        
+        .footer-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            line-height: 1.45;
+        }
+        
+        .footer-list a:hover {
+            text-decoration: underline;
+            color: #fde047;
+        }
+        
+        .footer-copyright {
+            text-align: center;
+            padding-top: 20px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+        /* ================= MODALS & CART DRAWER ================= */
+        
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 3000;
+        }
+        
+        .modal-backdrop.open {
+            display: flex;
+        }
+        
+        .modal-card {
+            background: #ffffff;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 860px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+        }
+        
+        .modal-head {
+            position: sticky;
+            top: 0;
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 5;
+        }
+        
+        .modal-head h3 {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+        
+        .btn-x {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: #f1f5f9;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        /* Cart Drawer */
+        
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            display: none;
+            justify-content: flex-end;
+            z-index: 3200;
+        }
+        
+        .drawer-backdrop.open {
+            display: flex;
+        }
+        
+        .drawer-panel {
+            width: 430px;
+            max-width: 100vw;
+            height: 100vh;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 14px;
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .drawer-foot {
+            border-top: 1px solid var(--border);
+            padding: 14px 16px;
+            background: #ffffff;
+        }
+        
+        .toast-msg {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(18px);
+            background: #0f172a;
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.2s;
+            z-index: 5000;
+        }
+        
+        .toast-msg.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        /* ================= RESPONSIVE ================= */
+        
+        @media (max-width: 1340px) {
+            .books-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+        
+        @media (max-width: 1120px) {
+            .books-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+            .hero-banner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+        
+        @media (max-width: 880px) {
+            .page-shell {
+                grid-template-columns: 1fr;
+            }
+            .left-sidebar {
+                position: static;
+            }
+            .filter-top-row {
+                grid-template-columns: 1fr;
+            }
+            .books-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .footer-cols {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .nav-center-icons {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 540px) {
+            .books-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-cols {
+                grid-template-columns: 1fr;
+            }
+            .user-profile-pill span {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= TOP NAVIGATION BAR ================= -->
+    <header class="top-navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="index2.html" class="nav-logo" title="Mapstudy HUSC">
+                    <img src="assets/image/Logo-DH-Khoa-Hoc-Hue-HUSC_2.webp" alt="Logo HUSC"
+                        onerror="this.style.display='none';this.parentNode.innerHTML='<div style=&quot;width:36px;height:36px;border-radius:8px;background:#15589c;color:#fff;font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center;&quot;>HUSC</div>';" />
+                </a>
+                <div class="nav-quick-search">
+                    <input type="text" id="topQuickSearch" placeholder="Tìm nhanh giáo trình, sách..." />
+                    <span id="topSearchIcon">🔍</span>
+                </div>
+            </div>
+
+            <nav class="nav-center-icons" aria-label="Điều hướng nhanh">
+                <a href="index2.html" class="nav-icon-link" title="Trang chủ học tập">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+                </a>
+                <a href="khoa-hoc.html" class="nav-icon-link" title="Khóa học trực tuyến">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12.5v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>
+                </a>
+                <a href="thi-online.html" class="nav-icon-link" title="Phòng Thi Online">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="3" height="10" rx="1"/><rect x="10.5" y="5" width="3" height="15" rx="1"/><rect x="17" y="13" width="3" height="7" rx="1"/></svg>
+                </a>
+                <a href="kho-vat-pham.html" class="nav-icon-link" title="Kho vật phẩm">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+                </a>
+                <a href="sach-map.html" class="nav-icon-link active" title="Nhà sách Giáo trình Map">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>
+                </a>
+            </nav>
+
+            <div class="nav-right">
+                <button type="button" class="pill-btn-cart" id="btnHeaderCart">
+                    🛒 Giỏ sách <span class="badge-red" id="headerCartCount">0</span>
+                </button>
+                <button type="button" class="pill-btn-orders" id="btnHeaderOrders">
+                    📦 Đơn hàng <span class="badge-amber" id="headerOrderCount">6</span>
+                </button>
+                <a href="thong-tin-ca-nhan.html" class="user-profile-pill">
+                    <div class="avatar-circle">N</div>
+                    <span>Nguyễn Ngọc Chương</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= MAIN WORKSPACE ================= -->
+    <div class="page-shell">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="left-sidebar">
+            <div class="sidebar-user-box">
+                <div class="avatar-circle">N</div>
+                <div>
+                    <div class="sidebar-user-name">Nguyễn Ngọc Chương</div>
+                    <div class="sidebar-user-id">@26t1050011</div>
+                </div>
+            </div>
+
+            <div class="sidebar-nav-list">
+                <a href="index2.html" class="sb-link">
+                    <span class="sb-icon-sq" style="background:#165b9c;">🏠</span>
+                    <span>Trang chủ khóa học</span>
+                </a>
+                <button type="button" class="sb-link active" onclick="selectMainCategory('all')">
+                    <span class="sb-icon-sq" style="background:#0ea5e9;">📖</span>
+                    <span>Nhà sách Giáo trình Map</span>
+                </button>
+                <button type="button" class="sb-link" id="btnSidebarOrders">
+                    <span class="sb-icon-sq" style="background:#f59e0b;">📦</span>
+                    <span>Đơn hàng &amp; Hóa đơn</span>
+                </button>
+            </div>
+
+            <div class="sidebar-section-label">DANH MỤC NGÀNH &amp; MÔN</div>
+            <div class="sidebar-nav-list" id="sidebarCategoryList"></div>
+
+            <div class="sidebar-promo-box">
+                <div class="sidebar-promo-title">🎁 Mã ưu đãi sinh viên</div>
+                <ul>
+                    <li>• Nhập <strong>HUSC20</strong>: Giảm ngay 20%</li>
+                    <li>• Nhập <strong>SINHVIEN</strong>: Giảm 30.000đ</li>
+                    <li>• Miễn phí giao hàng cho đơn từ 300.000đ</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- RIGHT CONTENT -->
+        <main class="main-content">
+
+            <!-- HERO BANNER -->
+            <section class="hero-banner">
+                <div class="hero-info">
+                    <span class="hero-tag-pill">NHÀ SÁCH ĐẠI HỌC &amp; NGOẠI NGỮ MAPSTUDY</span>
+                    <h1>GIÁO TRÌNH CHUYÊN NGÀNH • ĐẠI CƯƠNG • NGOẠI NGỮ</h1>
+                    <p>Đầy đủ giáo trình chuẩn học phần tín chỉ các ngành (CNTT, Kinh tế, Y Dược, Kỹ thuật, Luật, Sư phạm) và trọn bộ luyện thi JLPT, HSK, IELTS, TOPIK, Tiếng Đức kèm Audio &amp; Đề giải chi tiết.</p>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-glass-card">
+                        <span class="stat-num">124</span>
+                        <span class="stat-lbl">Đầu sách chuẩn</span>
+                    </div>
+                    <div class="stat-glass-card">
+                        <span class="stat-num">5</span>
+                        <span class="stat-lbl">Khối ngành học</span>
+                    </div>
+                    <div class="stat-glass-card">
+                        <span class="stat-num">-25%</span>
+                        <span class="stat-lbl">Trợ giá SV</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEARCH, FILTER & SUB-CATEGORIES -->
+            <section class="filter-panel">
+                <div class="filter-top-row">
+                    <div class="main-search-box">
+                        <span>🔍</span>
+                        <input type="text" id="mainSearchInput" placeholder="Tìm theo tên sách, môn học (Giải tích, C++, JLPT N5, HSK 3, Kinh tế vi mô...) hoặc tác giả..." />
+                    </div>
+                    <select class="filter-select" id="formatSelect">
+                        <option value="all">Tất cả hình thức sách</option>
+                        <option value="print">Sách in truyền thống</option>
+                        <option value="audio">Sách in + QR Audio/Video</option>
+                        <option value="exam">Kèm Đề thi &amp; Lời giải</option>
+                    </select>
+                    <select class="filter-select" id="sortSelect">
+                        <option value="bestseller">Sắp xếp: Bán chạy nhất</option>
+                        <option value="rating">Sắp xếp: Đánh giá cao nhất</option>
+                        <option value="discount">Sắp xếp: Giảm giá sâu nhất</option>
+                        <option value="price-asc">Sắp xếp: Giá thấp → cao</option>
+                        <option value="price-desc">Sắp xếp: Giá cao → thấp</option>
+                    </select>
+                </div>
+
+                <!-- Main Category Pills -->
+                <div class="cat-pills-row" id="mainCatPills"></div>
+
+                <!-- Sub-category Pills (Mục con từng môn học) -->
+                <div class="subcat-panel" id="subCatPills"></div>
+            </section>
+
+            <!-- RESULTS COUNT + VIEW CART -->
+            <div class="results-header-bar">
+                <div class="results-count-label" id="resultsCountLabel">
+                    Hiển thị <strong>124</strong> đầu sách phù hợp
+                </div>
+                <button type="button" class="btn-view-cart-inline" id="btnInlineViewCart">
+                    🛒 Xem giỏ hàng (<span id="inlineCartCount">0</span>)
+                </button>
+            </div>
+
+            <!-- 5-COLUMN BOOK CARDS GRID -->
+            <section class="books-grid" id="booksGrid"></section>
+
+        </main>
+    </div>
+
+    <!-- ================= FOOTER ĐẦY ĐỦ NHƯ ẢNH MẪU ================= -->
+    <footer class="mapstudy-footer">
+        <div class="footer-container">
+            <div class="footer-cols">
+                <div class="footer-col">
+                    <h4>LIÊN HỆ</h4>
+                    <ul class="footer-list">
+                        <li><span>🌐</span><span>Mapstudy.edu.vn - Định vị tri thức - dẫn lối tư duy</span></li>
+                        <li><span>📍</span><span>LK29, KĐT Hạ Đình, phường Thanh Liệt, Hà Nội</span></li>
+                        <li><span>✉️</span><span>info@mapstudy.vn</span></li>
+                        <li><span>📞</span><span>0965.625.966</span></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>DANH MỤC SÁCH</h4>
+                    <ul class="footer-list">
+                        <li><a href="#top" onclick="selectMainCategory('dai-cuong')">Giáo trình Đại cương</a></li>
+                        <li><a href="#top" onclick="selectMainCategory('cntt')">Sách Công nghệ thông tin</a></li>
+                        <li><a href="#top" onclick="selectMainCategory('kinh-te')">Giáo trình Kinh tế - Luật</a></li>
+                        <li><a href="#top" onclick="selectMainCategory('ngoai-ngu')">Sách Ngoại ngữ JLPT / HSK / IELTS</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>HỖ TRỢ SINH VIÊN</h4>
+                    <ul class="footer-list">
+                        <li><a href="javascript:void(0)" onclick="openOrdersModal()">Tra cứu Đơn hàng &amp; Hóa đơn</a></li>
+                        <li><a href="khoa-hoc.html">Khóa học Trực tuyến</a></li>
+                        <li><a href="thi-online.html">Luyện đề Thi Online</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>THÔNG TIN TRA CỨU</h4>
+                    <ul class="footer-list">
+                        <li><span>Công ty TNHH Đầu tư giáo dục Mapuni</span></li>
+                        <li><span>Mã số thuế: 0110747161 do Sở Kế hoạch và Đầu tư TP Hà Nội cấp lần đầu ngày 12/06/2024</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-copyright">
+                © Bản quyền thuộc về Mapstudy
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= MODAL CHI TIẾT SÁCH ================= -->
+    <div class="modal-backdrop" id="detailModal">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3>📖 Thông tin chi tiết Giáo trình</h3>
+                <button type="button" class="btn-x" onclick="closeModal('detailModal')">✕</button>
+            </div>
+            <div id="detailModalBody" style="padding:20px;"></div>
+        </div>
+    </div>
+
+    <!-- ================= DRAWER GIỎ SÁCH ================= -->
+    <div class="drawer-backdrop" id="cartDrawer">
+        <div class="drawer-panel">
+            <div class="modal-head">
+                <h3>🛒 Giỏ sách của bạn (<span id="drawerCartCount">0</span>)</h3>
+                <button type="button" class="btn-x" id="btnCloseDrawer">✕</button>
+            </div>
+            <div class="drawer-body" id="drawerCartItems"></div>
+            <div class="drawer-foot">
+                <div style="display:flex;gap:8px;margin-bottom:8px;">
+                    <input type="text" id="voucherInput" placeholder="Nhập mã: HUSC20 hoặc SINHVIEN" style="flex:1;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:12.5px;text-transform:uppercase;" />
+                    <button type="button" id="btnApplyVoucher" style="border:none;background:var(--primary);color:#fff;padding:0 14px;border-radius:8px;font-weight:700;cursor:pointer;">Áp dụng</button>
+                </div>
+                <div id="voucherNote" style="font-size:11.5px;margin-bottom:8px;font-weight:600;"></div>
+                <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>Tạm tính:</span><strong id="sumSub">0đ</strong></div>
+                <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>Giảm giá:</span><strong style="color:#16a34a;" id="sumDisc">-0đ</strong></div>
+                <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;"><span>Phí vận chuyển:</span><strong id="sumShip">0đ</strong></div>
+                <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:900;color:#dc2626;border-top:1px dashed #cbd5e1;padding-top:8px;margin-bottom:10px;">
+                    <span>Tổng thanh toán:</span><span id="sumTotal">0đ</span>
+                </div>
+                <button type="button" id="btnOpenCheckout" style="width:100%;border:none;background:#dc2626;color:#fff;padding:11px;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer;">
+                    Tiến hành Đặt mua Sách →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL THANH TOÁN ================= -->
+    <div class="modal-backdrop" id="checkoutModal">
+        <div class="modal-card" style="max-width:760px;">
+            <div class="modal-head">
+                <h3>💳 Xác nhận Đặt mua Giáo trình</h3>
+                <button type="button" class="btn-x" onclick="closeModal('checkoutModal')">✕</button>
+            </div>
+            <form id="checkoutForm" style="padding:20px;display:grid;grid-template-columns:1.2fr 1fr;gap:18px;">
+                <div>
+                    <div style="margin-bottom:10px;">
+                        <label style="display:block;font-size:12.5px;font-weight:700;margin-bottom:4px;">Họ tên sinh viên *</label>
+                        <input type="text" id="ckName" value="Nguyễn Ngọc Chương" required style="width:100%;padding:8px 11px;border:1px solid #cbd5e1;border-radius:8px;" />
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+                        <div>
+                            <label style="display:block;font-size:12.5px;font-weight:700;margin-bottom:4px;">Mã sinh viên</label>
+                            <input type="text" id="ckMsv" value="26t1050011" style="width:100%;padding:8px 11px;border:1px solid #cbd5e1;border-radius:8px;" />
+                        </div>
+                        <div>
+                            <label style="display:block;font-size:12.5px;font-weight:700;margin-bottom:4px;">Số điện thoại *</label>
+                            <input type="tel" id="ckPhone" value="0965625966" required style="width:100%;padding:8px 11px;border:1px solid #cbd5e1;border-radius:8px;" />
+                        </div>
+                    </div>
+                    <div style="margin-bottom:10px;">
+                        <label style="display:block;font-size:12.5px;font-weight:700;margin-bottom:4px;">Địa chỉ nhận sách *</label>
+                        <input type="text" id="ckAddr" value="77 Nguyễn Huệ, TP. Huế (Quầy Sách Mapstudy HUSC)" required style="width:100%;padding:8px 11px;border:1px solid #cbd5e1;border-radius:8px;" />
+                    </div>
+                    <div>
+                        <label style="display:block;font-size:12.5px;font-weight:700;margin-bottom:4px;">Hình thức thanh toán</label>
+                        <select id="ckPay" style="width:100%;padding:8px 11px;border:1px solid #cbd5e1;border-radius:8px;">
+                            <option value="COD - Thanh toán khi nhận sách">💵 Thanh toán tiền mặt khi nhận sách (COD)</option>
+                            <option value="VietQR - Chuyển khoản ngân hàng">📱 Chuyển khoản nhanh VietQR (Miễn phí)</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:14px;display:flex;flex-direction:column;">
+                    <h4 style="margin-bottom:10px;color:var(--primary-dark);">Tóm tắt đơn hàng</h4>
+                    <div id="ckSummaryList" style="flex:1;max-height:190px;overflow-y:auto;font-size:12px;display:flex;flex-direction:column;gap:6px;margin-bottom:10px;"></div>
+                    <div style="border-top:1px dashed #cbd5e1;padding-top:8px;font-size:14px;font-weight:900;color:#dc2626;display:flex;justify-content:space-between;margin-bottom:12px;">
+                        <span>Thanh toán:</span><span id="ckFinalAmount">0đ</span>
+                    </div>
+                    <button type="submit" style="width:100%;border:none;background:#15589c;color:#fff;padding:11px;border-radius:9px;font-weight:800;cursor:pointer;">
+                        ✅ XÁC NHẬN ĐẶT HÀNG
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL ĐƠN HÀNG & HÓA ĐƠN ================= -->
+    <div class="modal-backdrop" id="ordersModal">
+        <div class="modal-card" style="max-width:740px;">
+            <div class="modal-head">
+                <h3>📦 Lịch sử Đơn hàng &amp; Hóa đơn Sách Map</h3>
+                <button type="button" class="btn-x" onclick="closeModal('ordersModal')">✕</button>
+            </div>
+            <div id="ordersModalBody" style="padding:20px;"></div>
+        </div>
+    </div>
+
+    <div class="toast-msg" id="toastEl"></div>
+
+    <!-- ================= DỮ LIỆU ĐỦ 124 ĐẦU SÁCH & LOGIC MUA BÁN ================= -->
+    <script>
+        (function() {
+                "use strict";
+
+                // 1. CẤU TRÚC 5 KHỐI NGÀNH + 20 MỤC CON (TỔNG ĐÚNG 124 CUỐN SÁCH)
+                const CATEGORIES = [{
+                    id: "all",
+                    name: "Tất cả đầu sách",
+                    pillLabel: "Tất cả ngành & môn",
+                    icon: "📚",
+                    bgIcon: "#15589c",
+                    subs: []
+                }, {
+                    id: "dai-cuong",
+                    name: "Học phần Đại cương",
+                    pillLabel: "📐 Đại cương (Toán - Lý - Triết)",
+                    icon: "📐",
+                    bgIcon: "#f97316",
+                    subs: [{
+                        id: "toan-dc",
+                        name: "Toán Đại cương"
+                    }, {
+                        id: "ly-hoa-dc",
+                        name: "Vật lý & Hóa đại cương"
+                    }, {
+                        id: "llct",
+                        name: "Lý luận Chính trị"
+                    }, {
+                        id: "phap-luat-kn",
+                        name: "Pháp luật & Kỹ năng chung"
+                    }]
+                }, {
+                    id: "cntt",
+                    name: "Công nghệ thông tin",
+                    pillLabel: "💻 Công nghệ thông tin",
+                    icon: "💻",
+                    bgIcon: "#0ea5e9",
+                    subs: [{
+                        id: "lap-trinh",
+                        name: "Lập trình & Giải thuật"
+                    }, {
+                        id: "web-mobile",
+                        name: "Lập trình Web & Mobile"
+                    }, {
+                        id: "csdl-mang",
+                        name: "Cơ sở dữ liệu & Mạng"
+                    }, {
+                        id: "ai-data",
+                        name: "AI & Khoa học dữ liệu"
+                    }]
+                }, {
+                    id: "kinh-te",
+                    name: "Kinh tế – Kế toán – Luật",
+                    pillLabel: "📊 Kinh tế – Kế toán – Luật",
+                    icon: "📊",
+                    bgIcon: "#eab308",
+                    subs: [{
+                        id: "kinh-te-hoc",
+                        name: "Kinh tế học Vi mô & Vĩ mô"
+                    }, {
+                        id: "ke-toan-tc",
+                        name: "Kế toán & Tài chính"
+                    }, {
+                        id: "quan-tri-mkt",
+                        name: "Quản trị & Marketing"
+                    }, {
+                        id: "luat-cn",
+                        name: "Pháp luật & Luật Kinh tế"
+                    }]
+                }, {
+                    id: "y-duoc",
+                    name: "Y Dược – Sinh – Kỹ thuật",
+                    pillLabel: "🔬 Y Dược – Sinh – Kỹ thuật",
+                    icon: "🔬",
+                    bgIcon: "#8b5cf6",
+                    subs: [{
+                        id: "y-duoc-hoc",
+                        name: "Y học & Dược học"
+                    }, {
+                        id: "sinh-hoa",
+                        name: "Sinh học & Hóa học"
+                    }, {
+                        id: "ky-thuat-dien",
+                        name: "Kỹ thuật Điện & Tự động hóa"
+                    }, {
+                        id: "kien-truc-mt",
+                        name: "Kiến trúc, Địa lý & Môi trường"
+                    }]
+                }, {
+                    id: "ngoai-ngu",
+                    name: "Sách Ngoại ngữ Quốc tế",
+                    pillLabel: "🌐 Ngoại ngữ (Nhật - Trung - Anh - Hàn - Đức)",
+                    icon: "🌐",
+                    bgIcon: "#3b82f6",
+                    subs: [{
+                        id: "tieng-anh",
+                        name: "Tiếng Anh VSTEP / IELTS / TOEIC"
+                    }, {
+                        id: "tieng-nhat",
+                        name: "Tiếng Nhật JLPT N5–N2"
+                    }, {
+                        id: "tieng-trung",
+                        name: "Tiếng Trung HSK 1–5"
+                    }, {
+                        id: "tieng-han-duc",
+                        name: "Tiếng Hàn TOPIK & Tiếng Đức"
+                    }]
+                }];
+
+                // Bảng màu bìa sách theo ngành
+                const COVER_COLORS = {
+                    "dai-cuong": ["linear-gradient(155deg,#1d4ed8,#1e3a8a)", "linear-gradient(155deg,#0284c7,#0c4a6e)", "linear-gradient(155deg,#b91c1c,#7f1d1d)"],
+                    "cntt": ["linear-gradient(155deg,#0f172a,#1e3a8a)", "linear-gradient(155deg,#0369a1,#082f49)", "linear-gradient(155deg,#312e81,#1e1b4b)"],
+                    "kinh-te": ["linear-gradient(155deg,#b45309,#78350f)", "linear-gradient(155deg,#047857,#064e3b)", "linear-gradient(155deg,#0369a1,#1e3a8a)"],
+                    "y-duoc": ["linear-gradient(155deg,#0d9488,#134e4a)", "linear-gradient(155deg,#6d28d9,#3b0764)", "linear-gradient(155deg,#15803d,#14532d)"],
+                    "ngoai-ngu": ["linear-gradient(155deg,#dc2626,#991b1b)", "linear-gradient(155deg,#16a34a,#14532d)", "linear-gradient(155deg,#4338ca,#1e1b4b)"]
+                };
+
+                // 2. KHO 124 ĐẦU SÁCH CHUẨN TỪNG MÔN HỌC (28 Đại cương + 32 CNTT + 24 Kinh tế + 22 Y Dược-KT + 18 Ngoại ngữ = 124 cuốn)
+                const RAW_CATALOG = [
+                        // --- I. HỌC PHẦN ĐẠI CƯƠNG (28 cuốn) ---
+                        // 1. Toán Đại cương (8 cuốn)
+                        ["dai-cuong", "Đại cương", "toan-dc", "Toán Đại cương", "Giáo trình Giải tích 1 (HUSC)", "MAT101", 45000, 75000, 4.9, "1.4k", "fav", ["print", "exam"]],
+                        ["dai-cuong", "Đại cương", "toan-dc", "Toán Đại cương", "Giáo trình Đại số tuyến tính", "MAT103", 39000, 65000, 4.8, "920", "fav", ["print", "exam"]],
+                        ["dai-cuong", "Đại cương", "toan-dc", "Toán Đại cương", "Xác suất thống kê & Ứng dụng", "MAT105", 48000, 72000, 4.9, "830", "none", ["print", "exam"]],
+                        ["dai-cuong", "Đại cương", "toan-dc", "Toán Đại cương", "Giáo trình Giải tích 2 (Hàm nhiều biến)", "MAT102", 49000, 78000, 4.8, "760", "none", ["print", "exam"]],
+                        ["dai-cuong", "Đại cương", "toan-dc", "Toán Đại cương", "Giải tích 3 & Chuỗi – Phương trình vi phân", "MAT201", 52000, 80000, 4.7, "540", "none", ["print"]],
+                        ["dai-cuong", "Đại cương", "toan-dc", "Toán Đại cương", "Toán rời rạc & Lý thuyết đồ thị cơ bản", "MAT108", 55000, 85000, 4.8, "690", "hot", ["print", "exam"]],
+                        ["dai-cuong", "Đại cương", "toan-dc", "Toán Đại cương", "Phương pháp tính & Giải số trên máy tính", "MAT204", 46000, 70000, 4.7, "430", "none", ["print"]],
+                        ["dai-cuong", "Đại cương", "toan-dc", "Toán Đại cương", "Bộ 20 Đề thi Toán Đại cương HUSC có lời giải", "MAT999", 42000, 68000, 4.9, "1.1k", "hot", ["print", "exam"]],
+
+                        // 2. Vật lý & Hóa đại cương (7 cuốn)
+                        ["dai-cuong", "Đại cương", "ly-hoa-dc", "Vật lý & Hóa đại cương", "Vật lý đại cương 1 (Cơ – Nhiệt)", "PHY101", 42000, 65000, 4.7, "650", "none", ["print", "exam"]],
+                        ["dai-cuong", "Đại cương", "ly-hoa-dc", "Vật lý & Hóa đại cương", "Vật lý đại cương 2 (Điện – Quang)", "PHY102", 44000, 68000, 4.8, "580", "none", ["print", "exam"]],
+                        ["dai-cuong", "Đại cương", "ly-hoa-dc", "Vật lý & Hóa đại cương", "Hóa học đại cương & Cấu tạo chất", "CHE101", 47000, 72000, 4.8, "620", "fav", ["print", "exam"]],
+                        ["dai-cuong", "Đại cương", "ly-hoa-dc", "Vật lý & Hóa đại cương", "Hướng dẫn Thí nghiệm Vật lý Đại cương", "PHY103", 32000, 50000, 4.7, "490", "none", ["print"]],
+                        ["dai-cuong", "Đại cương", "ly-hoa-dc", "Vật lý & Hóa đại cương", "Bài tập Vật lý Đại cương giải chi tiết", "PHY105", 38000, 58000, 4.8, "510", "none", ["print", "exam"]],
+                        ["dai-cuong", "Đại cương", "ly-hoa-dc", "Vật lý & Hóa đại cương", "Thực hành Hóa học Đại cương & An toàn PTN", "CHE102", 34000, 52000, 4.7, "410", "none", ["print"]],
+                        ["dai-cuong", "Đại cương", "ly-hoa-dc", "Vật lý & Hóa đại cương", "Tin học đại cương & Tin học văn phòng chuẩn", "INF100", 45000, 69000, 4.8, "890", "hot", ["print", "audio"]],
+
+                        // 3. Lý luận Chính trị (8 cuốn)
+                        ["dai-cuong", "Đại cương", "llct", "Lý luận Chính trị", "Giáo trình Triết học Mác – Lênin", "POL101", 35000, 50000, 4.8, "1.1k", "none", ["print", "exam"]],
+                        ["dai-cuong", "Đại cương", "llct", "Lý luận Chính trị", "Giáo trình Kinh tế chính trị Mác – Lênin", "POL102", 34000, 49000, 4.8, "940", "fav", ["print", "exam"]],
+                        ["dai-cuong", "Đại cương", "llct", "Lý luận Chính trị", "Giáo trình Chủ nghĩa xã hội khoa học", "POL103", 33000, 48000, 4.7, "870", "none", ["print", "exam"]],
+                        ["dai-cuong", "Đại cương", "llct", "Lý luận Chính trị", "Giáo trình Tư tưởng Hồ Chí Minh", "POL104", 35000, 52000, 4.9, "1.0k", "fav", ["print", "exam"]],
+                        ["dai-cuong", "Đại cương", "llct", "Lý luận Chính trị", "Giáo trình Lịch sử Đảng Cộng sản Việt Nam", "POL105", 36000, 54000, 4.8, "980", "none", ["print", "exam"]],
+                        ["dai-cuong", "Đại cương", "llct", "Lý luận Chính trị", "Ngân hàng 600 câu trắc nghiệm Triết học Mác-Lênin", "POL201", 39000, 60000, 4.9, "1.3k", "hot", ["print", "exam"]],
+                        ["dai-cuong", "Đại cương", "llct", "Lý luận Chính trị", "Sơ đồ tư duy 5 môn Lý luận Chính trị", "POL202", 45000, 70000, 4.9, "1.2k", "hot", ["print"]],
+                        ["dai-cuong", "Đại cương", "llct", "Lý luận Chính trị", "Hỏi đáp ôn thi Tư tưởng HCM & Lịch sử Đảng", "POL203", 37000, 55000, 4.8, "720", "none", ["print", "exam"]],
+
+                        // 4. Pháp luật & Kỹ năng chung (5 cuốn)
+                        ["dai-cuong", "Đại cương", "phap-luat-kn", "Pháp luật & Kỹ năng chung", "Giáo trình Pháp luật đại cương (Bản 2026)", "LAW101", 38000, 58000, 4.8, "960", "fav", ["print", "exam"]],
+                        ["dai-cuong", "Đại cương", "phap-luat-kn", "Pháp luật & Kỹ năng chung", "Logic học đại cương & Tư duy phản biện", "LOG101", 36000, 54000, 4.7, "530", "none", ["print"]],
+                        ["dai-cuong", "Đại cương", "phap-luat-kn", "Pháp luật & Kỹ năng chung", "Phương pháp nghiên cứu khoa học sinh viên", "RES101", 42000, 64000, 4.8, "610", "none", ["print"]],
+                        ["dai-cuong", "Đại cương", "phap-luat-kn", "Pháp luật & Kỹ năng chung", "Kỹ năng mềm, Thuyết trình & Làm việc nhóm", "SKL101", 40000, 60000, 4.8, "740", "none", ["print"]],
+                        ["dai-cuong", "Đại cương", "phap-luat-kn", "Pháp luật & Kỹ năng chung", "Giáo trình Giáo dục Quốc phòng & An ninh", "DEF101", 44000, 66000, 4.7, "680", "none", ["print", "exam"]],
+
+                        // --- II. CÔNG NGHỆ THÔNG TIN (32 cuốn) ---
+                        // 1. Lập trình & Giải thuật (9 cuốn)
+                        ["cntt", "CNTT", "lap-trinh", "Lập trình & Giải thuật", "Kỹ thuật lập trình C/C++ (HUSC)", "INF101", 65000, 95000, 4.9, "1.5k", "hot", ["print", "exam"]],
+                        ["cntt", "CNTT", "lap-trinh", "Lập trình & Giải thuật", "Cấu trúc dữ liệu & Giải thuật", "INF202", 75000, 110000, 4.9, "1.2k", "fav", ["print", "exam"]],
+                        ["cntt", "CNTT", "lap-trinh", "Lập trình & Giải thuật", "Lập trình hướng đối tượng với Java", "INF204", 72000, 105000, 4.8, "890", "none", ["print", "audio"]],
+                        ["cntt", "CNTT", "lap-trinh", "Lập trình & Giải thuật", "Lập trình Python từ cơ bản đến nâng cao", "INF206", 78000, 115000, 4.9, "1.3k", "hot", ["print", "audio"]],
+                        ["cntt", "CNTT", "lap-trinh", "Lập trình & Giải thuật", "Lập trình C# & Phát triển ứng dụng .NET", "INF208", 74000, 108000, 4.8, "640", "none", ["print"]],
+                        ["cntt", "CNTT", "lap-trinh", "Lập trình & Giải thuật", "Giải thuật nâng cao & Luyện thi Olympic Tin học", "INF305", 82000, 120000, 4.9, "520", "none", ["print", "exam"]],
+                        ["cntt", "CNTT", "lap-trinh", "Lập trình & Giải thuật", "Kiến trúc máy tính & Lập trình Hợp ngữ", "INF209", 62000, 90000, 4.7, "590", "none", ["print"]],
+                        ["cntt", "CNTT", "lap-trinh", "Lập trình & Giải thuật", "Nguyên lý Hệ điều hành (Windows & Linux)", "INF211", 68000, 98000, 4.8, "710", "none", ["print", "exam"]],
+                        ["cntt", "CNTT", "lap-trinh", "Lập trình & Giải thuật", "Ngôn ngữ lập trình Go & Rust hiện đại", "INF312", 85000, 125000, 4.8, "410", "none", ["print"]],
+
+                        // 2. Lập trình Web & Mobile (8 cuốn)
+                        ["cntt", "CNTT", "web-mobile", "Lập trình Web & Mobile", "Lập trình Web (HTML/CSS/JS)", "INF210", 69000, 99000, 4.9, "1.1k", "fav", ["print", "audio"]],
+                        ["cntt", "CNTT", "web-mobile", "Lập trình Web & Mobile", "ReactJS & NextJS Xây dựng Web Fullstack", "INF314", 89000, 129000, 4.9, "940", "hot", ["print", "audio"]],
+                        ["cntt", "CNTT", "web-mobile", "Lập trình Web & Mobile", "NodeJS, Express & Thiết kế RESTful API", "INF316", 84000, 120000, 4.8, "780", "none", ["print", "audio"]],
+                        ["cntt", "CNTT", "web-mobile", "Lập trình Web & Mobile", "Phát triển Web với PHP & Laravel Framework", "INF318", 76000, 110000, 4.7, "670", "none", ["print"]],
+                        ["cntt", "CNTT", "web-mobile", "Lập trình Web & Mobile", "Lập trình di động Android với Kotlin", "INF320", 82000, 118000, 4.8, "590", "none", ["print", "audio"]],
+                        ["cntt", "CNTT", "web-mobile", "Lập trình Web & Mobile", "Lập trình đa nền tảng Flutter & Dart", "INF322", 86000, 124000, 4.9, "720", "none", ["print", "audio"]],
+                        ["cntt", "CNTT", "web-mobile", "Lập trình Web & Mobile", "Thiết kế giao diện UI/UX thực chiến với Figma", "INF225", 72000, 105000, 4.8, "810", "none", ["print"]],
+                        ["cntt", "CNTT", "web-mobile", "Lập trình Web & Mobile", "Kiểm thử phần mềm & Automation Testing", "INF326", 68000, 96000, 4.8, "530", "none", ["print", "exam"]],
+
+                        // 3. Cơ sở dữ liệu & Mạng (8 cuốn)
+                        ["cntt", "CNTT", "csdl-mang", "Cơ sở dữ liệu & Mạng", "Cơ sở dữ liệu & SQL Server", "INF205", 66000, 95000, 4.9, "1.0k", "fav", ["print", "exam"]],
+                        ["cntt", "CNTT", "csdl-mang", "Cơ sở dữ liệu & Mạng", "Hệ quản trị CSDL MySQL & PostgreSQL", "INF215", 68000, 98000, 4.8, "760", "none", ["print"]],
+                        ["cntt", "CNTT", "csdl-mang", "Cơ sở dữ liệu & Mạng", "Mạng máy tính căn bản (TCP/IP & Routing)", "INF301", 72000, 105000, 4.8, "840", "none", ["print", "exam"]],
+                        ["cntt", "CNTT", "csdl-mang", "Cơ sở dữ liệu & Mạng", "An toàn & Bảo mật hệ thống thông tin", "INF308", 79000, 115000, 4.9, "690", "hot", ["print"]],
+                        ["cntt", "CNTT", "csdl-mang", "Cơ sở dữ liệu & Mạng", "Quản trị hệ thống Linux, Docker & CI/CD", "INF330", 88000, 128000, 4.9, "630", "none", ["print", "audio"]],
+                        ["cntt", "CNTT", "csdl-mang", "Cơ sở dữ liệu & Mạng", "Điện toán đám mây (Cloud Computing AWS)", "INF332", 85000, 122000, 4.8, "490", "none", ["print"]],
+                        ["cntt", "CNTT", "csdl-mang", "Cơ sở dữ liệu & Mạng", "Phân tích & Thiết kế hệ thống thông tin UML", "INF230", 64000, 92000, 4.7, "730", "none", ["print"]],
+                        ["cntt", "CNTT", "csdl-mang", "Cơ sở dữ liệu & Mạng", "Công nghệ Phần mềm & Quản lý dự án Agile", "INF302", 67000, 95000, 4.8, "680", "none", ["print"]],
+
+                        // 4. AI & Khoa học dữ liệu (7 cuốn)
+                        ["cntt", "CNTT", "ai-data", "AI & Khoa học dữ liệu", "Nhập môn Trí tuệ nhân tạo (AI)", "INF310", 78000, 112000, 4.9, "950", "fav", ["print", "exam"]],
+                        ["cntt", "CNTT", "ai-data", "AI & Khoa học dữ liệu", "Học máy (Machine Learning) ứng dụng Python", "INF340", 92000, 135000, 5.0, "1.1k", "hot", ["print", "audio"]],
+                        ["cntt", "CNTT", "ai-data", "AI & Khoa học dữ liệu", "Học sâu (Deep Learning) & Thị giác máy tính", "INF342", 96000, 140000, 4.9, "740", "none", ["print", "audio"]],
+                        ["cntt", "CNTT", "ai-data", "AI & Khoa học dữ liệu", "Xử lý ngôn ngữ tự nhiên & Ứng dụng LLM", "INF344", 94000, 138000, 4.9, "680", "none", ["print", "audio"]],
+                        ["cntt", "CNTT", "ai-data", "AI & Khoa học dữ liệu", "Khoa học dữ liệu với Pandas, NumPy & R", "INF346", 84000, 120000, 4.8, "610", "none", ["print"]],
+                        ["cntt", "CNTT", "ai-data", "AI & Khoa học dữ liệu", "Khai phá dữ liệu (Data Mining) & Kho dữ liệu", "INF348", 76000, 110000, 4.8, "520", "none", ["print"]],
+                        ["cntt", "CNTT", "ai-data", "AI & Khoa học dữ liệu", "Xử lý dữ liệu lớn Big Data với Hadoop & Spark", "INF350", 89000, 128000, 4.8, "440", "none", ["print"]],
+
+                        // --- III. KINH TẾ – KẾ TOÁN – LUẬT (24 cuốn) ---
+                        // 1. Kinh tế học Vi mô & Vĩ mô (6 cuốn)
+                        ["kinh-te", "Kinh tế", "kinh-te-hoc", "Kinh tế học Vi mô & Vĩ mô", "Giáo trình Kinh tế học Vi mô", "ECO101", 55000, 82000, 4.9, "1.2k", "fav", ["print", "exam"]],
+                        ["kinh-te", "Kinh tế", "kinh-te-hoc", "Kinh tế học Vi mô & Vĩ mô", "Giáo trình Kinh tế học Vĩ mô", "ECO102", 56000, 84000, 4.8, "980", "fav", ["print", "exam"]],
+                        ["kinh-te", "Kinh tế", "kinh-te-hoc", "Kinh tế học Vi mô & Vĩ mô", "Kinh tế lượng ứng dụng (EViews & Stata)", "ECO204", 68000, 98000, 4.8, "640", "none", ["print", "audio"]],
+                        ["kinh-te", "Kinh tế", "kinh-te-hoc", "Kinh tế học Vi mô & Vĩ mô", "Kinh tế quốc tế & Thương mại toàn cầu", "ECO206", 62000, 90000, 4.7, "570", "none", ["print"]],
+                        ["kinh-te", "Kinh tế", "kinh-te-hoc", "Kinh tế học Vi mô & Vĩ mô", "Kinh tế phát triển & Chính sách công", "ECO208", 58000, 85000, 4.7, "480", "none", ["print"]],
+                        ["kinh-te", "Kinh tế", "kinh-te-hoc", "Kinh tế học Vi mô & Vĩ mô", "Trắc nghiệm ôn thi Kinh tế Vi mô & Vĩ mô", "ECO299", 45000, 68000, 4.9, "890", "hot", ["print", "exam"]],
+
+                        // 2. Kế toán & Tài chính (6 cuốn)
+                        ["kinh-te", "Kinh tế", "ke-toan-tc", "Kế toán & Tài chính", "Nguyên lý Kế toán (Chuẩn Thông tư 200)", "ACC101", 59000, 88000, 4.9, "1.1k", "hot", ["print", "exam"]],
+                        ["kinh-te", "Kinh tế", "ke-toan-tc", "Kế toán & Tài chính", "Kế toán Tài chính Doanh nghiệp (Tập 1 & 2)", "ACC201", 78000, 112000, 4.8, "760", "none", ["print", "exam"]],
+                        ["kinh-te", "Kinh tế", "ke-toan-tc", "Kế toán & Tài chính", "Kế toán Quản trị & Phân tích chi phí", "ACC204", 64000, 92000, 4.8, "590", "none", ["print"]],
+                        ["kinh-te", "Kinh tế", "ke-toan-tc", "Kế toán & Tài chính", "Giáo trình Tài chính – Tiền tệ", "FIN101", 57000, 85000, 4.8, "830", "fav", ["print", "exam"]],
+                        ["kinh-te", "Kinh tế", "ke-toan-tc", "Kế toán & Tài chính", "Quản trị Tài chính Doanh nghiệp hiện đại", "FIN202", 72000, 105000, 4.8, "650", "none", ["print"]],
+                        ["kinh-te", "Kinh tế", "ke-toan-tc", "Kế toán & Tài chính", "Nguyên lý Kiểm toán & Kiểm soát nội bộ", "AUD201", 66000, 95000, 4.7, "510", "none", ["print"]],
+
+                        // 3. Quản trị & Marketing (6 cuốn)
+                        ["kinh-te", "Kinh tế", "quan-tri-mkt", "Quản trị & Marketing", "Giáo trình Quản trị học căn bản", "MGT101", 54000, 80000, 4.8, "910", "none", ["print", "exam"]],
+                        ["kinh-te", "Kinh tế", "quan-tri-mkt", "Quản trị & Marketing", "Nguyên lý Marketing (Philip Kotler)", "MKT101", 69000, 99000, 4.9, "1

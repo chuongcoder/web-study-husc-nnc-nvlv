@@ -1,0 +1,228 @@
+/* ================= HEADER USER & LOGOUT ================= */
+
+.header-user-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--primary-light);
+    padding: 5px 12px 5px 6px;
+    border-radius: 999px;
+}
+
+.header-avatar-circle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-user-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+    max-width: 150px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.btn-logout-header {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid #fecaca;
+    background: #fef2f2;
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 7px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.18s, color 0.18s;
+}
+
+.btn-logout-header:hover {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+.btn-logout-header svg {
+    width: 15px;
+    height: 15px;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    fill: none;
+}
+
+
+/* ================= SIDEBAR PROFILE & LOGOUT ================= */
+
+.sidebar-profile-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: var(--primary-light);
+    border-radius: 10px;
+    margin-bottom: 4px;
+}
+
+.sidebar-avatar-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.sidebar-user-fullname {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.3;
+}
+
+.sidebar-user-handle {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.side-logout-btn {
+    width: 100%;
+    border: none;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    color: #dc2626;
+    font-weight: 600;
+}
+
+.side-logout-btn:hover {
+    background: #fef2f2;
+}
+
+
+/* ================= WELCOME & STATS CARD ================= */
+
+.user-welcome-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+}
+
+.welcome-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.welcome-greeting {
+    font-size: 16px;
+    color: var(--text-main);
+}
+
+.welcome-greeting strong {
+    color: var(--primary);
+    font-weight: 800;
+}
+
+.welcome-date {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: #f1f5f9;
+    padding: 5px 12px;
+    border-radius: 999px;
+}
+
+.welcome-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.stat-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 12px;
+    transition: transform 0.18s;
+}
+
+.stat-box:hover {
+    transform: translateY(-2px);
+}
+
+.stat-blue {
+    background: #317dc9;
+    color: #165b9c;
+}
+
+.stat-orange {
+    background: #fef0e1;
+    color: #c2410c;
+}
+
+.stat-purple {
+    background: #f2ebfe;
+    color: #6d28d9;
+}
+
+.stat-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.stat-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.stat-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-num {
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.stat-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    opacity: 0.88;
+}
+
+@media (max-width: 700px) {
+    .welcome-stats-grid {
+        grid-template-columns: 1fr;
+    }
+    .header-user-name {
+        display: none;
+    }
+}

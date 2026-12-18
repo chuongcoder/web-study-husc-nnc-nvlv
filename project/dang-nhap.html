@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng nhập Hệ thống - Trường Đại học Khoa học, Đại học Huế (HUSC)</title>
+
+    <!-- ============================================================ -->
+    <!-- 👇 1. DÁN LINK LOGO CHO ICON TAB TRÌNH DUYỆT VÀO href 👇     -->
+    <!-- ============================================================ -->
+    <link rel="icon" type="image/webp" href="assets/image/Logo-DH-Khoa-Hoc-Hue-HUSC.webp" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+         :root {
+            --husc-blue: #0b4da2;
+            --husc-blue-dark: #07326c;
+            --husc-blue-soft: #e8f1fc;
+            --husc-gold: #f59e0b;
+            --bg-page: #f0f2f5;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #cbd5e1;
+        }
+        
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #07326c 0%, #0b4da2 55%, #1e40af 100%);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .auth-wrapper {
+            width: 100%;
+            max-width: 960px;
+            background: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            box-shadow: 0 24px 60px rgba(7, 25, 56, 0.38);
+        }
+        /* CỘT TRÁI: GIỚI THIỆU HUSC */
+        
+        .auth-brand-side {
+            background: linear-gradient(160deg, #07326c 0%, #0b4da2 100%);
+            color: #ffffff;
+            padding: 40px 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+        
+        .brand-top {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        /* KHUNG CHỨA LOGO - TỰ ĐỘNG BO TRÒN & CĂN GIỮA ẢNH LOGO */
+        
+        .husc-crest {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 2px solid #fbbf24;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .husc-crest img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Đổi thành contain nếu logo có viền trong suốt */
+            display: block;
+        }
+        
+        .brand-top-text span {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: #fde68a;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        
+        .brand-top-text strong {
+            font-size: 16px;
+            font-weight: 800;
+        }
+        
+        .brand-middle h1 {
+            font-size: 24px;
+            font-weight: 800;
+            line-height: 1.35;
+            margin: 24px 0 12px;
+        }
+        
+        .brand-middle p {
+            font-size: 13.5px;
+            color: #dbeafe;
+            line-height: 1.6;
+            margin: 0 0 20px;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 13px;
+            color: #e0f2fe;
+        }
+        
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .back-index-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #fde68a;
+            text-decoration: none;
+            margin-top: 24px;
+        }
+        
+        .back-index-link:hover {
+            text-decoration: underline;
+        }
+        /* CỘT PHẢI: FORM ĐĂNG NHẬP / ĐĂNG KÝ */
+        
+        .auth-form-side {
+            padding: 38px 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 10px;
+            margin-bottom: 24px;
+        }
+        
+        .auth-tab-btn {
+            border: none;
+            background: transparent;
+            padding: 10px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.16s;
+        }
+        
+        .auth-tab-btn.active {
+            background: #ffffff;
+            color: var(--husc-blue);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+        }
+        
+        .auth-form {
+            display: none;
+        }
+        
+        .auth-form.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            height: 42px;
+            padding: 0 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--text-main);
+            outline: none;
+            transition: border-color 0.16s;
+        }
+        
+        .form-group input:focus {
+            border-color: var(--husc-blue);
+        }
+        
+        .form-row-extra {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+        
+        .btn-submit-auth {
+            width: 100%;
+            height: 44px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #0b4da2, #07326c);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(11, 77, 162, 0.28);
+            transition: transform 0.15s, opacity 0.15s;
+        }
+        
+        .btn-submit-auth:hover {
+            opacity: 0.94;
+            transform: translateY(-1px);
+        }
+        
+        .error-msg {
+            display: none;
+            background: #fee2e2;
+            color: #b91c1c;
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 9px 12px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+        }
+        
+        .error-msg.show {
+            display: block;
+        }
+        
+        .demo-hint {
+            margin-top: 16px;
+            padding: 11px 13px;
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 10px;
+            font-size: 12px;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        
+        .btn-fill-demo {
+            border: none;
+            background: var(--husc-blue-soft);
+            color: var(--husc-blue);
+            font-family: inherit;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        /* ================= LỚP PHỦ AUDITION VIDEO TOÀN MÀN HÌNH ================= */
+        
+        .video-intro-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #000000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .video-intro-overlay.active {
+            display: flex;
+            animation: fadeInOverlay 0.25s ease;
+        }
+        
+        @keyframes fadeInOverlay {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .video-intro-overlay video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: #000000;
+        }
+        
+        @media (max-width: 780px) {
+            .auth-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .auth-brand-side {
+                padding: 28px 24px;
+            }
+            .auth-form-side {
+                padding: 28px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="auth-wrapper">
+        <!-- CỘT TRÁI -->
+        <div class="auth-brand-side">
+            <div>
+                <div class="brand-top">
+                    <span class="husc-crest">
+                        <!-- ============================================================ -->
+                        <!-- 👇 2. DÁN LINK LOGO CỦA BẠN VÀO THUỘC TÍNH src BÊN DƯỚI 👇     -->
+                        <!-- Ví dụ: src="assets/img/logo.png" hoặc link ảnh online        -->
+                        <!-- ============================================================ -->
+                        <img
+                            src="./Logo-DH-Khoa-Hoc-Hue-HUSC.webp"
+                            alt="Logo HUSC"
+                            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22><rect width=%2240%22 height=%2240%22 fill=%22%230b4da2%22/><circle cx=%2220%22 cy=%2220%22 r=%2217%22 fill=%22none%22 stroke=%22%23fbbf24%22 stroke-width=%221.8%22/><path d=%22M10 25C13.8 23.3 17.2 23.8 20 26C22.8 23.8 26.2 23.3 30 25V14C26.2 12.3 22.8 12.8 20 15C17.2 12.8 13.8 12.3 10 14V25Z%22 fill=%22%23ffffff%22/><polygon points=%2220,6.5 21.2,9.2 24.1,9.5 21.9,11.4 22.5,14.2 20,12.7 17.5,14.2 18.1,11.4 15.9,9.5 18.8,9.2%22 fill=%22%23fbbf24%22/></svg>';"
+                        />
+                    </span>
+                    <div class="brand-top-text">
+                        <span>Đại học Huế • HUSC</span>
+                        <strong>ĐẠI HỌC KHOA HỌC HUẾ</strong>
+                    </div>
+                </div>
+
+                <div class="brand-middle">
+                    <h1>Cổng Đào tạo Trực tuyến &amp; Học phần HUSC</h1>
+                    <p>Đăng nhập bằng tài khoản sinh viên hoặc học viên để truy cập bài giảng, phòng Zoom trực tuyến và hệ thống thi online.</p>
+
+                    <ul class="feature-list">
+                        <li>✔ Kho bài giảng &amp; Video Record đầy đủ các chương</li>
+                        <li>✔ Phòng học trực tuyến Zoom tích hợp theo từng môn</li>
+                        <li>✔ Luyện đề trắc nghiệm &amp; chuẩn đầu ra ngoại ngữ HUSC</li>
+                    </ul>
+                </div>
+            </div>
+
+            <a href="index.html" class="back-index-link">← Quay lại trang giới thiệu (index.html)</a>
+        </div>
+
+        <!-- CỘT PHẢI: FORM ĐĂNG NHẬP / ĐĂNG KÝ -->
+        <div class="auth-form-side">
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab-btn active" id="tabLoginBtn">Đăng nhập</button>
+                <button type="button" class="auth-tab-btn" id="tabRegisterBtn">Đăng ký tài khoản</button>
+            </div>
+
+            <!-- FORM ĐĂNG NHẬP -->
+            <form class="auth-form active" id="loginForm">
+                <div class="error-msg" id="loginError"></div>
+
+                <div class="form-group">
+                    <label for="loginAccount">Email HUSC hoặc Mã sinh viên</label>
+                    <input type="text" id="loginAccount" placeholder="Ví dụ: 26t1050011@husc.edu.vn" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Mật khẩu</label>
+                    <input type="password" id="loginPassword" placeholder="Nhập mật khẩu của bạn" required />
+                </div>
+
+                <div class="form-row-extra">
+                    <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
+                        <input type="checkbox" checked /> Ghi nhớ đăng nhập
+                    </label>
+                    <span>Hỗ trợ kỹ thuật: (0234) 3823290</span>
+                </div>
+
+                <button type="submit" class="btn-submit-auth">Đăng nhập vào hệ thống</button>
+
+                <div class="demo-hint">
+                    <span>Tài khoản mẫu: <strong>26t1050011@husc.edu.vn</strong> / <strong>123456</strong></span>
+                    <button type="button" class="btn-fill-demo" id="btnFillDemo">Điền nhanh</button>
+                </div>
+            </form>
+
+            <!-- FORM ĐĂNG KÝ -->
+            <form class="auth-form" id="registerForm">
+                <div class="error-msg" id="registerError"></div>
+
+                <div class="form-group">
+                    <label for="regFullName">Họ và tên sinh viên</label>
+                    <input type="text" id="regFullName" placeholder="Nhập họ và tên đầy đủ" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="regEmail">Email sinh viên HUSC</label>
+                    <input type="email" id="regEmail" placeholder="26t1050011@husc.edu.vn" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="regPassword">Tạo mật khẩu</label>
+                    <input type="password" id="regPassword" placeholder="Tối thiểu 4 ký tự" required />
+                </div>
+
+                <button type="submit" class="btn-submit-auth">Đăng ký &amp; Vào học ngay</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- LỚP PHỦ AUDITION VIDEO SẠCH TOÀN MÀN HÌNH                             -->
+    <!-- ===================================================================== -->
+    <div class="video-intro-overlay" id="videoIntroOverlay">
+        <!-- ============================================================ -->
+        <!-- 👇 DÁN LINK VIDEO AUDITION CỦA BẠN VÀO THUỘC TÍNH src 👇      -->
+        <!-- ============================================================ -->
+        <video id="auditionVideo" playsinline preload="auto">
+            <source src="./Video Project.mp4" type="video/mp4" />
+        </video>
+    </div>
+
+    <script>
+        (function() {
+            const tabLoginBtn = document.getElementById("tabLoginBtn");
+            const tabRegisterBtn = document.getElementById("tabRegisterBtn");
+            const loginForm = document.getElementById("loginForm");
+            const registerForm = document.getElementById("registerForm");
+            const loginError = document.getElementById("loginError");
+            const registerError = document.getElementById("registerError");
+
+            function switchTab(tab) {
+                const isRegister = tab === "register";
+                tabLoginBtn.classList.toggle("active", !isRegister);
+                tabRegisterBtn.classList.toggle("active", isRegister);
+                loginForm.classList.toggle("active", !isRegister);
+                registerForm.classList.toggle("active", isRegister);
+            }
+
+            tabLoginBtn.addEventListener("click", () => switchTab("login"));
+            tabRegisterBtn.addEventListener("click", () => switchTab("register"));
+
+            const params = new URLSearchParams(window.location.search);
+            if (params.get("tab") === "register") {
+                switchTab("register");
+            }
+
+            document.getElementById("btnFillDemo").addEventListener("click", () => {
+                document.getElementById("loginAccount").value = "26t1050011@husc.edu.vn";
+                document.getElementById("loginPassword").value = "123456";
+                loginError.classList.remove("show");
+            });
+
+            const overlay = document.getElementById("videoIntroOverlay");
+            const video = document.getElementById("auditionVideo");
+
+            function goToIndex2() {
+                window.location.href = "index2.html";
+            }
+
+            function startAuditionVideoThenRedirect(accountName) {
+                localStorage.setItem("husc_logged_in_user", accountName);
+                overlay.classList.add("active");
+
+                video.addEventListener("ended", goToIndex2);
+
+                video.addEventListener("error", () => {
+                    setTimeout(goToIndex2, 2500);
+                }, true);
+
+                video.muted = false;
+                const playPromise = video.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(() => {
+                        video.muted = true;
+                        video.play().catch(() => {
+                            setTimeout(goToIndex2, 2500);
+                        });
+                    });
+                }
+            }
+
+            loginForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const account = document.getElementById("loginAccount").value.trim();
+                const password = document.getElementById("loginPassword").value.trim();
+
+                if (account.length < 3 || password.length < 4) {
+                    loginError.textContent = "Vui lòng nhập đúng tài khoản HUSC và mật khẩu (tối thiểu 4 ký tự).";
+                    loginError.classList.add("show");
+                    return;
+                }
+
+                loginError.classList.remove("show");
+                startAuditionVideoThenRedirect(account);
+            });
+
+            registerForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const fullName = document.getElementById("regFullName").value.trim();
+                const email = document.getElementById("regEmail").value.trim();
+                const password = document.getElementById("regPassword").value.trim();
+
+                if (!fullName || !email || password.length < 4) {
+                    registerError.textContent = "Vui lòng điền đầy đủ thông tin và mật khẩu tối thiểu 4 ký tự.";
+                    registerError.classList.add("show");
+                    return;
+                }
+
+                registerError.classList.remove("show");
+                startAuditionVideoThenRedirect(email);
+            });
+        })();
+    </script>
+</body>
+
+</html>
