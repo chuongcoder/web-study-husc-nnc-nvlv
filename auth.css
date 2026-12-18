@@ -358,8 +358,13 @@ input {
 .auth-back-home:hover {
     color: var(--primary);
 }
+
+
 /* === GHI DE LOGO CHUAN CHO TOAN BO TRANG === */
-.brand-box, .auth-logo, .login-logo {
+
+.brand-box,
+.auth-logo,
+.login-logo {
     width: 42px !important;
     height: 42px !important;
     min-width: 42px !important;
@@ -372,9 +377,13 @@ input {
     overflow: hidden !important;
     box-shadow: none !important;
 }
-.brand-box > *, .auth-logo > *, .login-logo > * {
+
+.brand-box>*,
+.auth-logo>*,
+.login-logo>* {
     display: none !important;
 }
+
 .tab-m-icon {
     font-size: 0 !important;
     width: 18px !important;
